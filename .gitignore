@@ -1,0 +1,19 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Data pribadi hasil export, jangan sampai ikut ter-push
+catat-perjalanan-*.txt
+perjalanan-*.csv
+bensin-*.csv
+
+# Kunci tanda tangan APK, jangan pernah masuk repo
+*.p12
+*.jks
+*.keystore
+KEYSTORE_*
+kunci-apk*/
+!contoh/data-contoh.txt

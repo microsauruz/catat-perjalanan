@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Di GitHub Actions nomor versi naik otomatis, supaya APK baru bisa menimpa yang lama.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'id.catatperjalanan.umum'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'id.catatperjalanan.umum'
+        minSdk 26
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
+    }
+
+    // Kunci tanda tangan TIDAK disimpan di repo. GitHub Actions mengisinya dari Secrets.
+    // Tanpa kunci, build tetap jalan memakai kunci debug bawaan (hanya untuk uji coba).
+    def fileKunci = System.getenv('KEYSTORE_FILE')
+    if (fileKunci) {
+        signingConfigs {
+            rilis {
+                storeFile file(fileKunci)
+                storeType 'PKCS12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'apk'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig = fileKunci ? signingConfigs.rilis : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Lint khusus syarat Play Store tidak relevan untuk pemasangan langsung.
+    lint { checkReleaseBuilds false }
+}

@@ -1,0 +1,11 @@
+<resources>
+    <color name="latar">#F7EFEF</color>
+    <color name="header">#82202F</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:statusBarColor">@color/header</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:colorAccent">#A12C3F</item>
+    </style>
+</resources>

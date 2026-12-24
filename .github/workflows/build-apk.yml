@@ -1,0 +1,57 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ADA_KUNCI: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEYSTORE_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      # Tanpa kunci: hanya memastikan kodenya bisa di-build, tidak ada rilis.
+      - name: Cek build tanpa kunci
+        if: env.ADA_KUNCI != 'true'
+        run: |
+          bash ./gradlew assembleRelease --no-daemon --stacktrace
+          echo "::warning::KEYSTORE_BASE64 atau KEYSTORE_PASSWORD belum diisi, jadi APK tidak dirilis. Lihat README."
+
+      - name: Build APK bertanda tangan
+        if: env.ADA_KUNCI == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/kunci-apk.p12
+        run: |
+          trap 'rm -f "$KEYSTORE_FILE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          bash ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Terbitkan di Releases
+        if: env.ADA_KUNCI == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSI="1.0.${GITHUB_RUN_NUMBER}"
+          APK="CatatPerjalanan-${VERSI}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          if gh release view "v${VERSI}" >/dev/null 2>&1; then
+            gh release upload "v${VERSI}" "$APK" --clobber
+          else
+            gh release create "v${VERSI}" "$APK" --target "$GITHUB_SHA" \
+              --title "Catat Perjalanan ${VERSI}" \
+              --notes "Buka halaman ini di HP, unduh file .apk di bawah, lalu pasang."
+          fi

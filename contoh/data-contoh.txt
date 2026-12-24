@@ -1,0 +1,11489 @@
+{
+ "aplikasi": "catat-perjalanan-umum",
+ "versi": 1,
+ "keterangan": "Data karangan untuk uji coba, bukan catatan orang sungguhan",
+ "days": {
+  "2026-01-02": {
+   "rumah": {
+    "t": "06:51",
+    "odo": 4500.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:26",
+    "odo": 4511.9
+   },
+   "bisPagi": {
+    "t": "07:42",
+    "bus": "AAA.4278",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:56"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "17:25"
+   },
+   "bisSore": {
+    "t": "17:36",
+    "bus": "AAA.3929",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:47"
+   },
+   "motorPulang": {
+    "t": "18:59",
+    "odo": 4511.9
+   },
+   "tiba": {
+    "t": "19:24",
+    "odo": 4524.0
+   }
+  },
+  "2026-01-05": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 4524.0
+   },
+   "singgah": {
+    "t": "06:52",
+    "odo": 4529.2
+   },
+   "parkir": {
+    "t": "07:16",
+    "odo": 4537.1
+   },
+   "bisPagi": {
+    "t": "07:35",
+    "bus": "CCC.3183",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:40"
+   },
+   "masuk": {
+    "t": "08:47"
+   },
+   "keluar": {
+    "t": "18:06"
+   },
+   "bisSore": {
+    "t": "18:27",
+    "bus": "AAA.2418",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:30"
+   },
+   "motorPulang": {
+    "t": "19:39",
+    "odo": 4537.1
+   },
+   "tiba": {
+    "t": "20:04",
+    "odo": 4549.5
+   }
+  },
+  "2026-01-06": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 4551.0
+   },
+   "singgah": {
+    "t": "06:51",
+    "odo": 4556.0
+   },
+   "parkir": {
+    "t": "07:19",
+    "odo": 4563.9
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "BBB.9696",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:38"
+   },
+   "masuk": {
+    "t": "08:42"
+   },
+   "keluar": {
+    "t": "17:54"
+   },
+   "bisSore": {
+    "t": "18:16",
+    "bus": "AAA.9824",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:28"
+   },
+   "motorPulang": {
+    "t": "19:37",
+    "odo": 4563.9
+   },
+   "tiba": {
+    "t": "20:02",
+    "odo": 4576.4
+   }
+  },
+  "2026-01-07": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 4576.4
+   },
+   "singgah": {
+    "t": "07:07",
+    "odo": 4581.4
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 4589.3
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "AAA.4268",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:50"
+   },
+   "masuk": {
+    "t": "08:55"
+   },
+   "keluar": {
+    "t": "17:16"
+   },
+   "bisSore": {
+    "t": "17:20",
+    "bus": "BBB.7908",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:26"
+   },
+   "motorPulang": {
+    "t": "18:33",
+    "odo": 4589.3
+   },
+   "tiba": {
+    "t": "19:04",
+    "odo": 4602.1
+   }
+  },
+  "2026-01-08": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 4603.0
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 4608.5
+   },
+   "parkir": {
+    "t": "07:33",
+    "odo": 4616.2
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "BBB.7127",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:59"
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "17:16"
+   },
+   "bisSore": {
+    "t": "17:42",
+    "bus": "BBB.7358",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:52"
+   },
+   "motorPulang": {
+    "t": "18:58",
+    "odo": 4616.2
+   },
+   "tiba": {
+    "t": "19:23",
+    "odo": 4628.5
+   }
+  },
+  "2026-01-09": {
+   "rumah": {
+    "t": "07:08",
+    "odo": 4628.5
+   },
+   "singgah": {
+    "t": "07:27",
+    "odo": 4633.9
+   },
+   "parkir": {
+    "t": "08:01",
+    "odo": 4641.5
+   },
+   "bisPagi": {
+    "t": "08:24",
+    "bus": "AAA.3494",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:26"
+   },
+   "masuk": {
+    "t": "09:30"
+   },
+   "keluar": {
+    "t": "19:24"
+   },
+   "bisSore": {
+    "t": "19:29",
+    "bus": "AAA.8560",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "20:45"
+   },
+   "motorPulang": {
+    "t": "20:48",
+    "odo": 4641.5
+   },
+   "tiba": {
+    "t": "21:14",
+    "odo": 4653.8
+   }
+  },
+  "2026-01-12": {
+   "rumah": {
+    "t": "06:56",
+    "odo": 4664.7
+   },
+   "singgah": {
+    "t": "07:12",
+    "odo": 4670.1
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 4678.1
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "BBB.6551",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:32"
+   },
+   "masuk": {
+    "t": "08:36"
+   },
+   "keluar": {
+    "t": "16:36"
+   },
+   "bisSore": {
+    "t": "16:47",
+    "bus": "CCC.2359",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:02"
+   },
+   "motorPulang": {
+    "t": "18:07",
+    "odo": 4678.1
+   },
+   "tiba": {
+    "t": "18:39",
+    "odo": 4690.6
+   }
+  },
+  "2026-01-13": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 4690.6
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 4695.7
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 4703.6
+   },
+   "bisPagi": {
+    "t": "07:48",
+    "bus": "AAA.2438",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "17:42"
+   },
+   "bisSore": {
+    "t": "18:10",
+    "bus": "AAA.8684",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:26"
+   },
+   "motorPulang": {
+    "t": "19:31",
+    "odo": 4703.6
+   },
+   "tiba": {
+    "t": "19:59",
+    "odo": 4715.9
+   }
+  },
+  "2026-01-14": {
+   "rumah": {
+    "t": "06:59",
+    "odo": 4716.7
+   },
+   "singgah": {
+    "t": "07:15",
+    "odo": 4722.2
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 4729.9
+   },
+   "bisPagi": {
+    "t": "07:58",
+    "bus": "CCC.1698",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:06"
+   },
+   "masuk": {
+    "t": "09:08"
+   },
+   "keluar": {
+    "t": "18:19"
+   },
+   "bisSore": {
+    "t": "18:23",
+    "bus": "AAA.5413",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:24"
+   },
+   "motorPulang": {
+    "t": "19:27",
+    "odo": 4729.9
+   },
+   "tiba": {
+    "t": "19:59",
+    "odo": 4742.5
+   }
+  },
+  "2026-01-15": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 4742.5
+   },
+   "singgah": {
+    "t": "06:55",
+    "odo": 4747.7
+   },
+   "parkir": {
+    "t": "07:21",
+    "odo": 4755.8
+   },
+   "bisPagi": {
+    "t": "07:36",
+    "bus": "BBB.7966",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:32"
+   },
+   "masuk": {
+    "t": "08:36"
+   },
+   "keluar": {
+    "t": "17:31"
+   },
+   "bisSore": {
+    "t": "18:03",
+    "bus": "BBB.4338",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:25"
+   },
+   "motorPulang": {
+    "t": "19:36",
+    "odo": 4755.8
+   },
+   "tiba": {
+    "t": "20:12",
+    "odo": 4768.4
+   }
+  },
+  "2026-01-19": {
+   "rumah": {
+    "t": "06:52",
+    "odo": 4768.4
+   },
+   "singgah": {
+    "t": "07:09",
+    "odo": 4773.8
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 4781.5
+   },
+   "bisPagi": {
+    "t": "08:01",
+    "bus": "AAA.8570",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:04"
+   },
+   "masuk": {
+    "t": "09:09"
+   },
+   "keluar": {
+    "t": "17:14"
+   },
+   "bisSore": {
+    "t": "17:25",
+    "bus": "AAA.9497",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:34"
+   },
+   "motorPulang": {
+    "t": "18:41",
+    "odo": 4781.5
+   },
+   "tiba": {
+    "t": "19:10",
+    "odo": 4794.1
+   }
+  },
+  "2026-01-20": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 4794.1
+   },
+   "singgah": {
+    "t": "07:07",
+    "odo": 4799.4
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 4807.2
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "BBB.1840",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:23"
+   },
+   "bisSore": {
+    "t": "17:34",
+    "bus": "AAA.6857",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:49"
+   },
+   "motorPulang": {
+    "t": "18:57",
+    "odo": 4807.2
+   },
+   "tiba": {
+    "t": "19:22",
+    "odo": 4819.5
+   }
+  },
+  "2026-01-21": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:08"
+   },
+   "keluar": {
+    "t": "16:57"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-01-22": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "09:08"
+   },
+   "keluar": {
+    "t": "17:14"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-01-23": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-01-26": {
+   "rumah": {
+    "t": "06:34",
+    "odo": 4861.8
+   },
+   "singgah": {
+    "t": "06:57",
+    "odo": 4867.2
+   },
+   "parkir": {
+    "t": "07:18",
+    "odo": 4874.8
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "BBB.9244",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:58"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "17:55"
+   },
+   "bisSore": {
+    "t": "18:04",
+    "bus": "AAA.3883",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:07"
+   },
+   "motorPulang": {
+    "t": "19:15",
+    "odo": 4874.8
+   },
+   "tiba": {
+    "t": "19:47",
+    "odo": 4887.4
+   }
+  },
+  "2026-01-27": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 4887.4
+   },
+   "singgah": {
+    "t": "06:57",
+    "odo": 4892.9
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 4900.7
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "AAA.1381",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:07"
+   },
+   "keluar": {
+    "t": "17:53"
+   },
+   "bisSore": {
+    "t": "17:57",
+    "bus": "BBB.3804",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:19"
+   },
+   "motorPulang": {
+    "t": "19:33",
+    "odo": 4900.7
+   },
+   "tiba": {
+    "t": "20:06",
+    "odo": 4912.8
+   }
+  },
+  "2026-01-28": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 4915.5
+   },
+   "singgah": {
+    "t": "07:02",
+    "odo": 4920.6
+   },
+   "parkir": {
+    "t": "07:27",
+    "odo": 4928.7
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "AAA.2329",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:35"
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "16:09"
+   },
+   "bisSore": {
+    "t": "16:33",
+    "bus": "AAA.7970",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:53"
+   },
+   "motorPulang": {
+    "t": "18:02",
+    "odo": 4928.7
+   },
+   "tiba": {
+    "t": "18:37",
+    "odo": 4941.3
+   }
+  },
+  "2026-01-29": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 4942.2
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 4947.2
+   },
+   "parkir": {
+    "t": "07:31",
+    "odo": 4955.0
+   },
+   "bisPagi": {
+    "t": "07:50",
+    "bus": "ZZZ.3341",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:49"
+   },
+   "masuk": {
+    "t": "08:52"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "t": "17:49",
+    "bus": "AAA.6075",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:04"
+   },
+   "motorPulang": {
+    "t": "19:11",
+    "odo": 4955.0
+   },
+   "tiba": {
+    "t": "19:52",
+    "odo": 4967.7
+   }
+  },
+  "2026-01-30": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 4967.7
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 4972.9
+   },
+   "parkir": {
+    "t": "07:23",
+    "odo": 4981.1
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "AAA.7243",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:41"
+   },
+   "masuk": {
+    "t": "08:45"
+   },
+   "keluar": {
+    "t": "17:36"
+   },
+   "bisSore": {
+    "t": "17:56",
+    "bus": "AAA.6401",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:15"
+   },
+   "motorPulang": {
+    "t": "19:26",
+    "odo": 4981.1
+   },
+   "tiba": {
+    "t": "19:51",
+    "odo": 4993.8
+   }
+  },
+  "2026-02-02": {
+   "rumah": {
+    "t": "06:54",
+    "odo": 5032.1
+   },
+   "singgah": {
+    "t": "07:11",
+    "odo": 5037.3
+   },
+   "parkir": {
+    "t": "07:31",
+    "odo": 5045.1
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "BBB.7640",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:58"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "18:22"
+   },
+   "bisSore": {
+    "t": "18:41",
+    "bus": "BBB.4289",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:45"
+   },
+   "motorPulang": {
+    "t": "19:57",
+    "odo": 5045.1
+   },
+   "tiba": {
+    "t": "20:31",
+    "odo": 5057.5
+   }
+  },
+  "2026-02-03": {
+   "rumah": {
+    "t": "06:45",
+    "odo": 5059.0
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 5064.4
+   },
+   "parkir": {
+    "t": "07:23",
+    "odo": 5072.3
+   },
+   "bisPagi": {
+    "t": "07:37",
+    "bus": "BBB.4464",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:40"
+   },
+   "keluar": {
+    "t": "17:47"
+   },
+   "bisSore": {
+    "t": "17:51",
+    "bus": "BBB.8257",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:49"
+   },
+   "motorPulang": {
+    "t": "18:57",
+    "odo": 5072.3
+   },
+   "tiba": {
+    "t": "19:23",
+    "odo": 5084.7
+   }
+  },
+  "2026-02-04": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 5084.7
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 5089.7
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 5097.3
+   },
+   "bisPagi": {
+    "t": "07:41",
+    "bus": "BBB.3070",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:39"
+   },
+   "masuk": {
+    "t": "08:43"
+   },
+   "keluar": {
+    "t": "17:03"
+   },
+   "bisSore": {
+    "t": "17:22",
+    "bus": "AAA.6796",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:18"
+   },
+   "motorPulang": {
+    "t": "18:24",
+    "odo": 5097.3
+   },
+   "tiba": {
+    "t": "18:53",
+    "odo": 5109.6
+   }
+  },
+  "2026-02-05": {
+   "rumah": {
+    "t": "06:45",
+    "odo": 5109.6
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 5114.8
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 5122.5
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "AAA.1914",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:39"
+   },
+   "masuk": {
+    "t": "08:44"
+   },
+   "keluar": {
+    "t": "17:32"
+   },
+   "bisSore": {
+    "t": "17:55",
+    "bus": "AAA.3145",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:59"
+   },
+   "motorPulang": {
+    "t": "19:04",
+    "odo": 5122.5
+   },
+   "tiba": {
+    "t": "19:32",
+    "odo": 5135.2
+   }
+  },
+  "2026-02-09": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 5158.8
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 5164.0
+   },
+   "parkir": {
+    "t": "07:29",
+    "odo": 5171.7
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "BBB.7689",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:53"
+   },
+   "masuk": {
+    "t": "08:58"
+   },
+   "keluar": {
+    "t": "16:55"
+   },
+   "bisSore": {
+    "t": "17:09",
+    "bus": "AAA.3037",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:01"
+   },
+   "motorPulang": {
+    "t": "18:07",
+    "odo": 5171.7
+   },
+   "tiba": {
+    "t": "18:36",
+    "odo": 5184.4
+   }
+  },
+  "2026-02-10": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 5184.4
+   },
+   "singgah": {
+    "t": "06:43",
+    "odo": 5189.7
+   },
+   "parkir": {
+    "t": "07:05",
+    "odo": 5197.8
+   },
+   "bisPagi": {
+    "t": "07:24",
+    "bus": "AAA.3353",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:35"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "17:09"
+   },
+   "bisSore": {
+    "t": "17:18",
+    "bus": "AAA.5849",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:33"
+   },
+   "motorPulang": {
+    "t": "18:44",
+    "odo": 5197.8
+   },
+   "tiba": {
+    "t": "19:11",
+    "odo": 5210.1
+   }
+  },
+  "2026-02-11": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 5210.1
+   },
+   "singgah": {
+    "t": "07:04",
+    "odo": 5215.4
+   },
+   "parkir": {
+    "t": "07:31",
+    "odo": 5223.5
+   },
+   "bisPagi": {
+    "t": "07:50",
+    "bus": "AAA.7715",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:11"
+   },
+   "masuk": {
+    "t": "09:15"
+   },
+   "keluar": {
+    "t": "18:24"
+   },
+   "bisSore": {
+    "t": "18:40",
+    "bus": "BBB.3384",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:53"
+   },
+   "motorPulang": {
+    "t": "19:59",
+    "odo": 5223.5
+   },
+   "tiba": {
+    "t": "20:29",
+    "odo": 5236.2
+   }
+  },
+  "2026-02-12": {
+   "rumah": {
+    "t": "06:32",
+    "odo": 5236.2
+   },
+   "singgah": {
+    "t": "06:49",
+    "odo": 5241.5
+   },
+   "parkir": {
+    "t": "07:07",
+    "odo": 5249.4
+   },
+   "bisPagi": {
+    "t": "07:26",
+    "bus": "BBB.9177",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:26"
+   },
+   "masuk": {
+    "t": "08:32"
+   },
+   "keluar": {
+    "t": "17:37"
+   },
+   "bisSore": {
+    "t": "17:47",
+    "bus": "AAA.4832",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:59"
+   },
+   "motorPulang": {
+    "t": "19:02",
+    "odo": 5249.4
+   },
+   "tiba": {
+    "t": "19:42",
+    "odo": 5261.7
+   }
+  },
+  "2026-02-13": {
+   "rumah": {
+    "t": "06:45",
+    "odo": 5261.7
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 5266.8
+   },
+   "parkir": {
+    "t": "07:27",
+    "odo": 5274.9
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "BBB.2920",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:36"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "16:48"
+   },
+   "bisSore": {
+    "t": "17:03",
+    "bus": "BBB.6926",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:50"
+   },
+   "motorPulang": {
+    "t": "18:03",
+    "odo": 5274.9
+   },
+   "tiba": {
+    "t": "18:37",
+    "odo": 5287.5
+   }
+  },
+  "2026-02-18": {
+   "rumah": {
+    "t": "06:08",
+    "odo": 5302.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:32",
+    "odo": 5314.7
+   },
+   "bisPagi": {
+    "t": "06:45",
+    "bus": "BBB.9212",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:40"
+   },
+   "masuk": {
+    "t": "07:42"
+   },
+   "keluar": {
+    "t": "15:13"
+   },
+   "bisSore": {
+    "t": "15:35",
+    "bus": "AAA.5713",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:38"
+   },
+   "motorPulang": {
+    "t": "16:41",
+    "odo": 5314.7
+   },
+   "tiba": {
+    "t": "17:23",
+    "odo": 5327.0
+   }
+  },
+  "2026-02-19": {
+   "rumah": {
+    "t": "06:06",
+    "odo": 5328.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:40",
+    "odo": 5340.2
+   },
+   "bisPagi": {
+    "t": "06:51",
+    "bus": "AAA.6528",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "07:45"
+   },
+   "masuk": {
+    "t": "07:51"
+   },
+   "keluar": {
+    "t": "15:34"
+   },
+   "bisSore": {
+    "t": "15:58",
+    "bus": "AAA.4544",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:11"
+   },
+   "motorPulang": {
+    "t": "17:16",
+    "odo": 5340.2
+   },
+   "tiba": {
+    "t": "17:43",
+    "odo": 5352.3
+   }
+  },
+  "2026-02-20": {
+   "rumah": {
+    "t": "06:13",
+    "odo": 5352.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:45",
+    "odo": 5363.8
+   },
+   "bisPagi": {
+    "t": "06:59",
+    "bus": "BBB.6517",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:22"
+   },
+   "masuk": {
+    "t": "08:26"
+   },
+   "keluar": {
+    "t": "16:03"
+   },
+   "bisSore": {
+    "t": "16:29",
+    "bus": "BBB.7543",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:22"
+   },
+   "motorPulang": {
+    "t": "17:29",
+    "odo": 5363.8
+   },
+   "tiba": {
+    "t": "18:06",
+    "odo": 5376.1
+   }
+  },
+  "2026-02-23": {
+   "rumah": {
+    "t": "06:12",
+    "odo": 5393.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:43",
+    "odo": 5405.2
+   },
+   "bisPagi": {
+    "t": "06:56",
+    "bus": "CCC.7078",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:58"
+   },
+   "masuk": {
+    "t": "08:01"
+   },
+   "keluar": {
+    "t": "15:02"
+   },
+   "bisSore": {
+    "t": "15:28",
+    "bus": "CCC.9755",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:44"
+   },
+   "motorPulang": {
+    "t": "16:53",
+    "odo": 5405.2
+   },
+   "tiba": {
+    "t": "17:25",
+    "odo": 5417.6
+   }
+  },
+  "2026-02-24": {
+   "rumah": {
+    "t": "06:07",
+    "odo": 5417.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:30",
+    "odo": 5429.0
+   },
+   "bisPagi": {
+    "t": "06:59",
+    "bus": "CCC.1615",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:10"
+   },
+   "masuk": {
+    "t": "08:14"
+   },
+   "keluar": {
+    "t": "16:09"
+   },
+   "bisSore": {
+    "t": "16:16",
+    "bus": "BBB.7111",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:24"
+   },
+   "motorPulang": {
+    "t": "17:34",
+    "odo": 5429.0
+   },
+   "tiba": {
+    "t": "18:08",
+    "odo": 5441.5
+   }
+  },
+  "2026-02-25": {
+   "rumah": {
+    "t": "06:17",
+    "odo": 5441.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:46",
+    "odo": 5452.9
+   },
+   "bisPagi": {
+    "t": "06:56",
+    "bus": "AAA.8274",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:59"
+   },
+   "masuk": {
+    "t": "08:03"
+   },
+   "keluar": {
+    "t": "15:33"
+   },
+   "bisSore": {
+    "t": "15:39",
+    "bus": "AAA.4771",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:02"
+   },
+   "motorPulang": {
+    "t": "17:12",
+    "odo": 5452.9
+   },
+   "tiba": {
+    "t": "17:40",
+    "odo": 5465.5
+   }
+  },
+  "2026-02-26": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:25"
+   },
+   "keluar": {
+    "t": "16:21"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-02-27": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:47"
+   },
+   "keluar": {
+    "t": "17:58"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-03-02": {
+   "rumah": {
+    "t": "06:07",
+    "odo": 5487.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:27",
+    "odo": 5499.0
+   },
+   "bisPagi": {
+    "t": "06:39",
+    "bus": "BBB.4581",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:45"
+   },
+   "masuk": {
+    "t": "07:50"
+   },
+   "keluar": {
+    "t": "15:25"
+   },
+   "bisSore": {
+    "t": "15:29",
+    "bus": "AAA.5091",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "16:23"
+   },
+   "motorPulang": {
+    "t": "16:28",
+    "odo": 5499.0
+   },
+   "tiba": {
+    "t": "17:04",
+    "odo": 5511.6
+   }
+  },
+  "2026-03-03": {
+   "rumah": {
+    "t": "06:21",
+    "odo": 5511.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:51",
+    "odo": 5523.3
+   },
+   "bisPagi": {
+    "t": "06:56",
+    "bus": "AAA.8178",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:01"
+   },
+   "masuk": {
+    "t": "08:03"
+   },
+   "keluar": {
+    "t": "15:37"
+   },
+   "bisSore": {
+    "t": "15:59",
+    "bus": "BBB.2312",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:03"
+   },
+   "motorPulang": {
+    "t": "17:14",
+    "odo": 5523.3
+   },
+   "tiba": {
+    "t": "17:58",
+    "odo": 5535.9
+   }
+  },
+  "2026-03-04": {
+   "rumah": {
+    "t": "06:26",
+    "odo": 5535.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:59",
+    "odo": 5547.3
+   },
+   "bisPagi": {
+    "t": "07:08",
+    "bus": "BBB.5197",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:11"
+   },
+   "masuk": {
+    "t": "08:15"
+   },
+   "keluar": {
+    "t": "15:23"
+   },
+   "bisSore": {
+    "t": "15:40",
+    "bus": "AAA.2141",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:55"
+   },
+   "motorPulang": {
+    "t": "17:00",
+    "odo": 5547.3
+   },
+   "tiba": {
+    "t": "17:27",
+    "odo": 5559.6
+   }
+  },
+  "2026-03-05": {
+   "rumah": {
+    "t": "06:14",
+    "odo": 5559.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:37",
+    "odo": 5570.9
+   },
+   "bisPagi": {
+    "t": "06:55",
+    "bus": "CCC.6252",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:03"
+   },
+   "masuk": {
+    "t": "08:05"
+   },
+   "keluar": {
+    "t": "15:32"
+   },
+   "bisSore": {
+    "t": "15:57",
+    "bus": "BBB.8816",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:05"
+   },
+   "motorPulang": {
+    "t": "17:16",
+    "odo": 5570.9
+   },
+   "tiba": {
+    "t": "17:49",
+    "odo": 5583.3
+   }
+  },
+  "2026-03-06": {
+   "rumah": {
+    "t": "06:14",
+    "odo": 5583.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:49",
+    "odo": 5595.1
+   },
+   "bisPagi": {
+    "t": "07:01",
+    "bus": "AAA.5207",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:13"
+   },
+   "masuk": {
+    "t": "08:18"
+   },
+   "keluar": {
+    "t": "15:26"
+   },
+   "bisSore": {
+    "t": "15:42",
+    "bus": "BBB.8060",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:53"
+   },
+   "motorPulang": {
+    "t": "17:04",
+    "odo": 5595.1
+   },
+   "tiba": {
+    "t": "17:35",
+    "odo": 5607.4
+   }
+  },
+  "2026-03-07": {
+   "rumah": {
+    "t": "07:49",
+    "odo": 5607.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:30",
+    "odo": 5618.9
+   },
+   "bisPagi": {
+    "t": "08:43",
+    "bus": "AAA.3611",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:34"
+   },
+   "masuk": {
+    "t": "09:39"
+   },
+   "keluar": {
+    "t": "17:31"
+   },
+   "bisSore": {
+    "t": "17:36",
+    "bus": "BBB.5625",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:35"
+   },
+   "motorPulang": {
+    "t": "18:43",
+    "odo": 5618.9
+   },
+   "tiba": {
+    "t": "19:15",
+    "odo": 5631.1
+   }
+  },
+  "2026-03-09": {
+   "rumah": {
+    "t": "06:15",
+    "odo": 5633.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:46",
+    "odo": 5645.2
+   },
+   "bisPagi": {
+    "t": "07:02",
+    "bus": "AAA.4186",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "07:56"
+   },
+   "masuk": {
+    "t": "08:02"
+   },
+   "keluar": {
+    "t": "14:55"
+   },
+   "bisSore": {
+    "t": "15:18",
+    "bus": "AAA.7223",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:26"
+   },
+   "motorPulang": {
+    "t": "16:35",
+    "odo": 5645.2
+   },
+   "tiba": {
+    "t": "17:00",
+    "odo": 5657.8
+   }
+  },
+  "2026-03-10": {
+   "rumah": {
+    "t": "06:15",
+    "odo": 5660.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:48",
+    "odo": 5671.6
+   },
+   "bisPagi": {
+    "t": "07:06",
+    "bus": "AAA.6658",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:15"
+   },
+   "masuk": {
+    "t": "08:19"
+   },
+   "keluar": {
+    "t": "15:19"
+   },
+   "bisSore": {
+    "t": "15:41",
+    "bus": "BBB.1070",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:46"
+   },
+   "motorPulang": {
+    "t": "16:59",
+    "odo": 5671.6
+   },
+   "tiba": {
+    "t": "17:31",
+    "odo": 5683.9
+   }
+  },
+  "2026-03-11": {
+   "rumah": {
+    "t": "06:27",
+    "odo": 5683.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:03",
+    "odo": 5695.7
+   },
+   "bisPagi": {
+    "t": "07:24",
+    "bus": "BBB.5839",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:34"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "16:02"
+   },
+   "bisSore": {
+    "t": "16:19",
+    "bus": "AAA.4166",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:32"
+   },
+   "motorPulang": {
+    "t": "17:35",
+    "odo": 5695.7
+   },
+   "tiba": {
+    "t": "18:15",
+    "odo": 5708.1
+   }
+  },
+  "2026-03-12": {
+   "rumah": {
+    "t": "06:17",
+    "odo": 5708.1
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:46",
+    "odo": 5719.5
+   },
+   "bisPagi": {
+    "t": "07:12",
+    "bus": "AAA.5275",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:09"
+   },
+   "masuk": {
+    "t": "08:12"
+   },
+   "keluar": {
+    "t": "15:39"
+   },
+   "bisSore": {
+    "t": "16:00",
+    "bus": "AAA.7827",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:49"
+   },
+   "motorPulang": {
+    "t": "16:57",
+    "odo": 5719.5
+   },
+   "tiba": {
+    "t": "17:27",
+    "odo": 5732.0
+   }
+  },
+  "2026-03-13": {
+   "rumah": {
+    "t": "06:17",
+    "odo": 5732.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:42",
+    "odo": 5743.9
+   },
+   "bisPagi": {
+    "t": "06:58",
+    "bus": "AAA.7688",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:53"
+   },
+   "masuk": {
+    "t": "07:55"
+   },
+   "keluar": {
+    "t": "15:13"
+   },
+   "bisSore": {
+    "t": "15:42",
+    "bus": "AAA.6661",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:40"
+   },
+   "motorPulang": {
+    "t": "16:53",
+    "odo": 5743.9
+   },
+   "tiba": {
+    "t": "17:24",
+    "odo": 5756.2
+   }
+  },
+  "2026-03-16": {
+   "rumah": {
+    "t": "06:16",
+    "odo": 5776.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:46",
+    "odo": 5787.5
+   },
+   "bisPagi": {
+    "t": "06:51",
+    "bus": "AAA.1059",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:56"
+   },
+   "masuk": {
+    "t": "07:59"
+   },
+   "keluar": {
+    "t": "15:05"
+   },
+   "bisSore": {
+    "t": "15:28",
+    "bus": "BBB.2840",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "16:29"
+   },
+   "motorPulang": {
+    "t": "16:37",
+    "odo": 5787.5
+   },
+   "tiba": {
+    "t": "17:05",
+    "odo": 5800.1
+   }
+  },
+  "2026-03-17": {
+   "rumah": {
+    "t": "06:14",
+    "odo": 5800.1
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:46",
+    "odo": 5811.7
+   },
+   "bisPagi": {
+    "t": "06:57",
+    "bus": "CCC.1021",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "07:45"
+   },
+   "masuk": {
+    "t": "07:49"
+   },
+   "keluar": {
+    "t": "14:53"
+   },
+   "bisSore": {
+    "t": "14:57",
+    "bus": "CCC.9554",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "15:59"
+   },
+   "motorPulang": {
+    "t": "16:07",
+    "odo": 5811.7
+   },
+   "tiba": {
+    "t": "16:43",
+    "odo": 5824.4
+   }
+  },
+  "2026-03-25": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 5826.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:05",
+    "odo": 5838.5
+   },
+   "bisPagi": {
+    "t": "07:11",
+    "bus": "CCC.9374",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:17"
+   },
+   "masuk": {
+    "t": "08:19"
+   },
+   "keluar": {
+    "t": "17:28"
+   },
+   "bisSore": {
+    "t": "17:37",
+    "bus": "BBB.8276",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:53"
+   },
+   "motorPulang": {
+    "t": "18:57",
+    "odo": 5838.5
+   },
+   "tiba": {
+    "t": "19:32",
+    "odo": 5851.2
+   }
+  },
+  "2026-03-26": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 5851.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:20",
+    "odo": 5862.7
+   },
+   "bisPagi": {
+    "t": "07:36",
+    "bus": "BBB.7829",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:35"
+   },
+   "bisSore": {
+    "t": "17:39",
+    "bus": "CCC.8668",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:41"
+   },
+   "motorPulang": {
+    "t": "18:48",
+    "odo": 5862.7
+   },
+   "tiba": {
+    "t": "19:19",
+    "odo": 5875.5
+   }
+  },
+  "2026-03-27": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 5875.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:10",
+    "odo": 5886.8
+   },
+   "bisPagi": {
+    "t": "07:24",
+    "bus": "AAA.5710",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:27"
+   },
+   "masuk": {
+    "t": "08:29"
+   },
+   "keluar": {
+    "t": "16:35"
+   },
+   "bisSore": {
+    "t": "16:50",
+    "bus": "AAA.4281",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:08"
+   },
+   "motorPulang": {
+    "t": "18:19",
+    "odo": 5886.8
+   },
+   "tiba": {
+    "t": "18:48",
+    "odo": 5899.3
+   }
+  },
+  "2026-03-30": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 5906.3
+   },
+   "singgah": {
+    "t": "06:47",
+    "odo": 5911.3
+   },
+   "parkir": {
+    "t": "07:20",
+    "odo": 5919.4
+   },
+   "bisPagi": {
+    "t": "07:40",
+    "bus": "AAA.2722",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:31"
+   },
+   "masuk": {
+    "t": "08:34"
+   },
+   "keluar": {
+    "t": "18:02"
+   },
+   "bisSore": {
+    "t": "18:21",
+    "bus": "BBB.6038",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:28"
+   },
+   "motorPulang": {
+    "t": "19:34",
+    "odo": 5919.4
+   },
+   "tiba": {
+    "t": "20:07",
+    "odo": 5932.0
+   }
+  },
+  "2026-03-31": {
+   "rumah": {
+    "t": "06:51",
+    "odo": 5932.0
+   },
+   "singgah": {
+    "t": "07:12",
+    "odo": 5937.2
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 5945.3
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "BBB.1955",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:12"
+   },
+   "keluar": {
+    "t": "17:53"
+   },
+   "bisSore": {
+    "t": "18:14",
+    "bus": "BBB.7828",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:12"
+   },
+   "motorPulang": {
+    "t": "19:21",
+    "odo": 5945.3
+   },
+   "tiba": {
+    "t": "19:46",
+    "odo": 5957.9
+   }
+  },
+  "2026-04-01": {
+   "rumah": {
+    "t": "07:48",
+    "odo": 5958.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:20",
+    "odo": 5969.7
+   },
+   "bisPagi": {
+    "t": "08:34",
+    "bus": "AAA.5836",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:55"
+   },
+   "masuk": {
+    "t": "10:00"
+   },
+   "keluar": {
+    "t": "18:59"
+   },
+   "bisSore": {
+    "t": "19:23",
+    "bus": "BBB.4178",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:31"
+   },
+   "motorPulang": {
+    "t": "20:45",
+    "odo": 5969.7
+   },
+   "tiba": {
+    "t": "21:20",
+    "odo": 5982.2
+   }
+  },
+  "2026-04-02": {
+   "rumah": {
+    "t": "07:00",
+    "odo": 5982.2
+   },
+   "singgah": {
+    "t": "07:21",
+    "odo": 5987.2
+   },
+   "parkir": {
+    "t": "07:47",
+    "odo": 5995.1
+   },
+   "bisPagi": {
+    "t": "08:06",
+    "bus": "CCC.7466",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "18:19"
+   },
+   "bisSore": {
+    "t": "18:41",
+    "bus": "AAA.7528",
+    "route": "2",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:49"
+   },
+   "motorPulang": {
+    "t": "19:52",
+    "odo": 5995.1
+   },
+   "tiba": {
+    "t": "20:20",
+    "odo": 6007.8
+   }
+  },
+  "2026-04-06": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 6028.1
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 6033.4
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 6041.1
+   },
+   "bisPagi": {
+    "t": "07:35",
+    "bus": "AAA.5338",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:50"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:57"
+   },
+   "bisSore": {
+    "t": "18:20",
+    "bus": "BBB.8550",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:14"
+   },
+   "motorPulang": {
+    "t": "19:18",
+    "odo": 6041.1
+   },
+   "tiba": {
+    "t": "19:50",
+    "odo": 6053.6
+   }
+  },
+  "2026-04-07": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 6053.6
+   },
+   "singgah": {
+    "t": "07:07",
+    "odo": 6058.8
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 6066.6
+   },
+   "bisPagi": {
+    "t": "07:48",
+    "bus": "BBB.3140",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:55"
+   },
+   "masuk": {
+    "t": "08:58"
+   },
+   "keluar": {
+    "t": "17:43"
+   },
+   "bisSore": {
+    "t": "18:09",
+    "bus": "AAA.8316",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:11"
+   },
+   "motorPulang": {
+    "t": "19:16",
+    "odo": 6066.6
+   },
+   "tiba": {
+    "t": "19:46",
+    "odo": 6079.0
+   }
+  },
+  "2026-04-08": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 6079.0
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 6084.5
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 6092.2
+   },
+   "bisPagi": {
+    "t": "07:57",
+    "bus": "AAA.7851",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:08"
+   },
+   "keluar": {
+    "t": "17:35"
+   },
+   "bisSore": {
+    "t": "17:39",
+    "bus": "BBB.3930",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:36"
+   },
+   "motorPulang": {
+    "t": "18:48",
+    "odo": 6092.2
+   },
+   "tiba": {
+    "t": "19:11",
+    "odo": 6104.5
+   }
+  },
+  "2026-04-09": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 6104.5
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 6109.8
+   },
+   "parkir": {
+    "t": "07:26",
+    "odo": 6117.5
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "ZZZ.4401",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:51"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:16"
+   },
+   "bisSore": {
+    "t": "17:26",
+    "bus": "AAA.5482",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:28"
+   },
+   "motorPulang": {
+    "t": "18:31",
+    "odo": 6117.5
+   },
+   "tiba": {
+    "t": "18:58",
+    "odo": 6129.7
+   }
+  },
+  "2026-04-10": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 6129.7
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 6134.7
+   },
+   "parkir": {
+    "t": "07:29",
+    "odo": 6142.6
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "CCC.4009",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:50"
+   },
+   "keluar": {
+    "t": "16:43"
+   },
+   "bisSore": {
+    "t": "17:21",
+    "bus": "ZZZ.8850",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:17"
+   },
+   "motorPulang": {
+    "t": "18:23",
+    "odo": 6142.6
+   },
+   "tiba": {
+    "t": "18:52",
+    "odo": 6155.1
+   }
+  },
+  "2026-04-13": {
+   "rumah": {
+    "t": "06:51",
+    "odo": 6178.4
+   },
+   "singgah": {
+    "t": "07:09",
+    "odo": 6183.5
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 6191.4
+   },
+   "bisPagi": {
+    "t": "07:45",
+    "bus": "ZZZ.3776",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:48"
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "17:52"
+   },
+   "bisSore": {
+    "t": "18:12",
+    "bus": "BBB.2224",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:33"
+   },
+   "motorPulang": {
+    "t": "19:45",
+    "odo": 6191.4
+   },
+   "tiba": {
+    "t": "20:18",
+    "odo": 6203.6
+   }
+  },
+  "2026-04-14": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:41"
+   },
+   "keluar": {
+    "t": "17:13"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-04-15": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:12"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-04-16": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "18:13"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-04-17": {
+   "rumah": {
+    "t": "06:37",
+    "odo": 6203.6
+   },
+   "singgah": {
+    "t": "06:53",
+    "odo": 6209.0
+   },
+   "parkir": {
+    "t": "07:11",
+    "odo": 6216.9
+   },
+   "bisPagi": {
+    "t": "07:34",
+    "bus": "BBB.2182",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:43"
+   },
+   "keluar": {
+    "t": "16:35"
+   },
+   "bisSore": {
+    "t": "16:57",
+    "bus": "AAA.6500",
+    "route": "2",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "17:49"
+   },
+   "motorPulang": {
+    "t": "17:59",
+    "odo": 6216.9
+   },
+   "tiba": {
+    "t": "18:30",
+    "odo": 6229.4
+   }
+  },
+  "2026-04-22": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 6231.7
+   },
+   "singgah": {
+    "t": "07:01",
+    "odo": 6237.2
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 6245.0
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "AAA.9732",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:49"
+   },
+   "masuk": {
+    "t": "08:52"
+   },
+   "keluar": {
+    "t": "17:55"
+   },
+   "bisSore": {
+    "t": "18:14",
+    "bus": "AAA.5511",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:59"
+   },
+   "motorPulang": {
+    "t": "19:05",
+    "odo": 6245.0
+   },
+   "tiba": {
+    "t": "19:41",
+    "odo": 6257.7
+   }
+  },
+  "2026-04-23": {
+   "rumah": {
+    "t": "06:37",
+    "odo": 6257.7
+   },
+   "singgah": {
+    "t": "06:52",
+    "odo": 6263.0
+   },
+   "parkir": {
+    "t": "07:16",
+    "odo": 6270.7
+   },
+   "bisPagi": {
+    "t": "07:25",
+    "bus": "BBB.6227",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:47"
+   },
+   "keluar": {
+    "t": "17:00"
+   },
+   "bisSore": {
+    "t": "17:30",
+    "bus": "BBB.7781",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:20"
+   },
+   "motorPulang": {
+    "t": "18:28",
+    "odo": 6270.7
+   },
+   "tiba": {
+    "t": "18:53",
+    "odo": 6283.4
+   }
+  },
+  "2026-04-24": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 6283.4
+   },
+   "singgah": {
+    "t": "07:13",
+    "odo": 6288.9
+   },
+   "parkir": {
+    "t": "07:44",
+    "odo": 6297.0
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "AAA.3230",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:53"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "17:26"
+   },
+   "bisSore": {
+    "t": "17:42",
+    "bus": "BBB.1778",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:51"
+   },
+   "motorPulang": {
+    "t": "18:57",
+    "odo": 6297.0
+   },
+   "tiba": {
+    "t": "19:19",
+    "odo": 6309.5
+   }
+  },
+  "2026-04-27": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 6317.2
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 6322.4
+   },
+   "parkir": {
+    "t": "07:32",
+    "odo": 6330.4
+   },
+   "bisPagi": {
+    "t": "07:49",
+    "bus": "AAA.1782",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:02"
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "17:25"
+   },
+   "bisSore": {
+    "t": "17:36",
+    "bus": "AAA.6609",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:56"
+   },
+   "motorPulang": {
+    "t": "19:10",
+    "odo": 6330.4
+   },
+   "tiba": {
+    "t": "19:37",
+    "odo": 6342.7
+   }
+  },
+  "2026-04-28": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 6342.7
+   },
+   "singgah": {
+    "t": "07:10",
+    "odo": 6347.7
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 6355.7
+   },
+   "bisPagi": {
+    "t": "07:54",
+    "bus": "BBB.5786",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:56"
+   },
+   "masuk": {
+    "t": "09:03"
+   },
+   "keluar": {
+    "t": "17:00"
+   },
+   "bisSore": {
+    "t": "17:26",
+    "bus": "BBB.3597",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:19"
+   },
+   "motorPulang": {
+    "t": "18:29",
+    "odo": 6355.7
+   },
+   "tiba": {
+    "t": "19:07",
+    "odo": 6367.9
+   }
+  },
+  "2026-04-29": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 6367.9
+   },
+   "singgah": {
+    "t": "06:57",
+    "odo": 6372.9
+   },
+   "parkir": {
+    "t": "07:33",
+    "odo": 6380.7
+   },
+   "bisPagi": {
+    "t": "07:48",
+    "bus": "CCC.1942",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:03"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "17:29"
+   },
+   "bisSore": {
+    "t": "17:45",
+    "bus": "CCC.7843",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:36"
+   },
+   "motorPulang": {
+    "t": "18:47",
+    "odo": 6380.7
+   },
+   "tiba": {
+    "t": "19:16",
+    "odo": 6393.3
+   }
+  },
+  "2026-04-30": {
+   "rumah": {
+    "t": "07:05",
+    "odo": 6393.3
+   },
+   "singgah": {
+    "t": "07:26",
+    "odo": 6398.6
+   },
+   "parkir": {
+    "t": "07:49",
+    "odo": 6406.4
+   },
+   "bisPagi": {
+    "t": "08:05",
+    "bus": "CCC.2919",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:06"
+   },
+   "keluar": {
+    "t": "17:48"
+   },
+   "bisSore": {
+    "t": "18:16",
+    "bus": "BBB.8940",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:29"
+   },
+   "motorPulang": {
+    "t": "19:37",
+    "odo": 6406.4
+   },
+   "tiba": {
+    "t": "20:05",
+    "odo": 6419.1
+   }
+  },
+  "2026-05-01": {
+   "rumah": {
+    "t": "08:07",
+    "odo": 6421.1
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:36",
+    "odo": 6432.5
+   },
+   "bisPagi": {
+    "t": "08:55",
+    "bus": "BBB.5513",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:31"
+   },
+   "masuk": {
+    "t": "09:33"
+   },
+   "keluar": {
+    "t": "13:49"
+   },
+   "bisSore": {
+    "t": "14:24",
+    "bus": "CCC.6982",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "15:05"
+   },
+   "motorPulang": {
+    "t": "15:12",
+    "odo": 6432.5
+   },
+   "tiba": {
+    "t": "15:38",
+    "odo": 6444.7
+   }
+  },
+  "2026-05-04": {
+   "rumah": {
+    "t": "06:39",
+    "odo": 6457.6
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 6462.7
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 6470.8
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "AAA.3844",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:51"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "18:06"
+   },
+   "bisSore": {
+    "t": "18:10",
+    "bus": "AAA.6794",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:21"
+   },
+   "motorPulang": {
+    "t": "19:24",
+    "odo": 6470.8
+   },
+   "tiba": {
+    "t": "19:51",
+    "odo": 6483.0
+   }
+  },
+  "2026-05-05": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 6483.0
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 6488.0
+   },
+   "parkir": {
+    "t": "07:26",
+    "odo": 6495.7
+   },
+   "bisPagi": {
+    "t": "07:45",
+    "bus": "BBB.2860",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:50"
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "16:56"
+   },
+   "bisSore": {
+    "t": "17:02",
+    "bus": "AAA.3059",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:00"
+   },
+   "motorPulang": {
+    "t": "18:04",
+    "odo": 6495.7
+   },
+   "tiba": {
+    "t": "18:35",
+    "odo": 6508.4
+   }
+  },
+  "2026-05-06": {
+   "rumah": {
+    "t": "06:38",
+    "odo": 6511.5
+   },
+   "singgah": {
+    "t": "07:01",
+    "odo": 6516.8
+   },
+   "parkir": {
+    "t": "07:21",
+    "odo": 6524.8
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.3460",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:34"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "16:33"
+   },
+   "bisSore": {
+    "t": "16:37",
+    "bus": "CCC.2417",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:48"
+   },
+   "motorPulang": {
+    "t": "17:56",
+    "odo": 6524.8
+   },
+   "tiba": {
+    "t": "18:37",
+    "odo": 6537.6
+   }
+  },
+  "2026-05-07": {
+   "rumah": {
+    "t": "06:34",
+    "odo": 6537.6
+   },
+   "singgah": {
+    "t": "06:49",
+    "odo": 6543.0
+   },
+   "parkir": {
+    "t": "07:12",
+    "odo": 6551.0
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "BBB.7213",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:33"
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "16:40"
+   },
+   "bisSore": {
+    "t": "17:04",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:12"
+   },
+   "motorPulang": {
+    "t": "18:22",
+    "odo": 6551.0
+   },
+   "tiba": {
+    "t": "18:50",
+    "odo": 6563.3
+   }
+  },
+  "2026-05-08": {
+   "rumah": {
+    "t": "06:22",
+    "odo": 6565.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "06:52",
+    "odo": 6577.0
+   },
+   "bisPagi": {
+    "t": "07:18",
+    "bus": "BBB.4793",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:27"
+   },
+   "masuk": {
+    "t": "08:33"
+   },
+   "keluar": {
+    "t": "17:24"
+   },
+   "bisSore": {
+    "t": "17:41",
+    "bus": "BBB.3639",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:58"
+   },
+   "motorPulang": {
+    "t": "19:07",
+    "odo": 6577.0
+   },
+   "tiba": {
+    "t": "19:46",
+    "odo": 6589.2
+   }
+  },
+  "2026-05-11": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 6628.2
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 6633.6
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 6641.5
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "AAA.6609",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:46"
+   },
+   "keluar": {
+    "t": "17:44"
+   },
+   "bisSore": {
+    "t": "17:49",
+    "bus": "BBB.8145",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:50"
+   },
+   "motorPulang": {
+    "t": "19:00",
+    "odo": 6641.5
+   },
+   "tiba": {
+    "t": "19:30",
+    "odo": 6654.0
+   }
+  },
+  "2026-05-12": {
+   "rumah": {
+    "t": "06:56",
+    "odo": 6654.0
+   },
+   "singgah": {
+    "t": "07:17",
+    "odo": 6659.5
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 6667.7
+   },
+   "bisPagi": {
+    "t": "07:53",
+    "bus": "AAA.3942",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:47"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "18:37"
+   },
+   "bisSore": {
+    "t": "18:41",
+    "bus": "CCC.2820",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:49"
+   },
+   "motorPulang": {
+    "t": "19:56",
+    "odo": 6667.7
+   },
+   "tiba": {
+    "t": "20:35",
+    "odo": 6680.2
+   }
+  },
+  "2026-05-13": {
+   "rumah": {
+    "t": "06:34",
+    "odo": 6680.2
+   },
+   "singgah": {
+    "t": "06:50",
+    "odo": 6685.3
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 6693.3
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "ZZZ.9540",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:38"
+   },
+   "masuk": {
+    "t": "08:41"
+   },
+   "keluar": {
+    "t": "16:50"
+   },
+   "bisSore": {
+    "t": "16:54",
+    "bus": "CCC.1205",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:04"
+   },
+   "motorPulang": {
+    "t": "18:10",
+    "odo": 6693.3
+   },
+   "tiba": {
+    "t": "18:36",
+    "odo": 6705.5
+   }
+  },
+  "2026-05-18": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 6750.4
+   },
+   "singgah": {
+    "t": "06:45",
+    "odo": 6755.6
+   },
+   "parkir": {
+    "t": "07:09",
+    "odo": 6763.3
+   },
+   "bisPagi": {
+    "t": "07:29",
+    "bus": "AAA.2588",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:39"
+   },
+   "masuk": {
+    "t": "08:41"
+   },
+   "keluar": {
+    "t": "17:48"
+   },
+   "bisSore": {
+    "t": "18:02",
+    "bus": "BBB.4856",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:06"
+   },
+   "motorPulang": {
+    "t": "19:14",
+    "odo": 6763.3
+   },
+   "tiba": {
+    "t": "19:38",
+    "odo": 6775.9
+   }
+  },
+  "2026-05-19": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "16:18"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-05-20": {
+   "rumah": {
+    "t": "06:59",
+    "odo": 6775.9
+   },
+   "singgah": {
+    "t": "07:17",
+    "odo": 6781.2
+   },
+   "parkir": {
+    "t": "07:48",
+    "odo": 6788.9
+   },
+   "bisPagi": {
+    "t": "08:03",
+    "bus": "BBB.3644",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:59"
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "19:08"
+   },
+   "bisSore": {
+    "t": "19:31",
+    "bus": "AAA.3727",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:30"
+   },
+   "motorPulang": {
+    "t": "20:42",
+    "odo": 6788.9
+   },
+   "tiba": {
+    "t": "21:17",
+    "odo": 6801.2
+   }
+  },
+  "2026-05-21": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 6801.2
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 6806.5
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 6814.6
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "CCC.7113",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:48"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:24"
+   },
+   "bisSore": {
+    "t": "17:48",
+    "bus": "AAA.5145",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:46"
+   },
+   "motorPulang": {
+    "t": "18:51",
+    "odo": 6814.6
+   },
+   "tiba": {
+    "t": "19:26",
+    "odo": 6827.0
+   }
+  },
+  "2026-05-22": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 6827.0
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 6832.4
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 6840.2
+   },
+   "bisPagi": {
+    "t": "07:49",
+    "bus": "BBB.7496",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:52"
+   },
+   "masuk": {
+    "t": "08:55"
+   },
+   "keluar": {
+    "t": "17:25"
+   },
+   "bisSore": {
+    "t": "17:29",
+    "bus": "AAA.1333",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:31"
+   },
+   "motorPulang": {
+    "t": "18:46",
+    "odo": 6840.2
+   },
+   "tiba": {
+    "t": "19:17",
+    "odo": 6852.4
+   }
+  },
+  "2026-05-25": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 6876.8
+   },
+   "singgah": {
+    "t": "07:01",
+    "odo": 6881.8
+   },
+   "parkir": {
+    "t": "07:32",
+    "odo": 6889.7
+   },
+   "bisPagi": {
+    "t": "07:58",
+    "bus": "BBB.3174",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:55"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "18:09"
+   },
+   "bisSore": {
+    "t": "18:27",
+    "bus": "BBB.1184",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:36"
+   },
+   "motorPulang": {
+    "t": "19:44",
+    "odo": 6889.7
+   },
+   "tiba": {
+    "t": "20:10",
+    "odo": 6902.1
+   }
+  },
+  "2026-05-26": {
+   "rumah": {
+    "t": "06:56",
+    "odo": 6905.4
+   },
+   "singgah": {
+    "t": "07:11",
+    "odo": 6910.7
+   },
+   "parkir": {
+    "t": "07:43",
+    "odo": 6918.7
+   },
+   "bisPagi": {
+    "t": "07:49",
+    "bus": "CCC.5753",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:43"
+   },
+   "masuk": {
+    "t": "08:45"
+   },
+   "keluar": {
+    "t": "16:08"
+   },
+   "bisSore": {
+    "t": "16:21",
+    "bus": "AAA.3025",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:26"
+   },
+   "motorPulang": {
+    "t": "17:38",
+    "odo": 6918.7
+   },
+   "tiba": {
+    "t": "18:11",
+    "odo": 6931.1
+   }
+  },
+  "2026-05-29": {
+   "rumah": {
+    "t": "06:36",
+    "odo": 6932.7
+   },
+   "singgah": {
+    "t": "06:52",
+    "odo": 6938.1
+   },
+   "parkir": {
+    "t": "07:24",
+    "odo": 6946.2
+   },
+   "bisPagi": {
+    "t": "07:34",
+    "bus": "BBB.2184",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:41"
+   },
+   "masuk": {
+    "t": "08:45"
+   },
+   "keluar": {
+    "t": "17:37"
+   },
+   "bisSore": {
+    "t": "18:09",
+    "bus": "BBB.1660",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:10"
+   },
+   "motorPulang": {
+    "t": "19:17",
+    "odo": 6946.2
+   },
+   "tiba": {
+    "t": "19:52",
+    "odo": 6958.5
+   }
+  },
+  "2026-06-02": {
+   "rumah": {
+    "t": "06:36",
+    "odo": 6958.5
+   },
+   "singgah": {
+    "t": "06:51",
+    "odo": 6963.8
+   },
+   "parkir": {
+    "t": "07:15",
+    "odo": 6971.8
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "CCC.6199",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:30"
+   },
+   "masuk": {
+    "t": "08:33"
+   },
+   "keluar": {
+    "t": "17:06"
+   },
+   "bisSore": {
+    "t": "17:17",
+    "bus": "BBB.6481",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:26"
+   },
+   "motorPulang": {
+    "t": "18:39",
+    "odo": 6971.8
+   },
+   "tiba": {
+    "t": "19:14",
+    "odo": 6983.9
+   }
+  },
+  "2026-06-03": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 6983.9
+   },
+   "singgah": {
+    "t": "06:53",
+    "odo": 6989.1
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 6997.0
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "CCC.1566",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:45"
+   },
+   "masuk": {
+    "t": "08:47"
+   },
+   "keluar": {
+    "t": "18:14"
+   },
+   "bisSore": {
+    "t": "18:18",
+    "bus": "AAA.7171",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:25"
+   },
+   "motorPulang": {
+    "t": "19:29",
+    "odo": 6997.0
+   },
+   "tiba": {
+    "t": "20:04",
+    "odo": 7009.1
+   }
+  },
+  "2026-06-04": {
+   "rumah": {
+    "t": "07:03",
+    "odo": 7009.1
+   },
+   "singgah": {
+    "t": "07:20",
+    "odo": 7014.4
+   },
+   "parkir": {
+    "t": "07:46",
+    "odo": 7022.4
+   },
+   "bisPagi": {
+    "t": "08:04",
+    "bus": "AAA.4713",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:07"
+   },
+   "keluar": {
+    "t": "17:43"
+   },
+   "bisSore": {
+    "t": "18:01",
+    "bus": "AAA.3469",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:13"
+   },
+   "motorPulang": {
+    "t": "19:21",
+    "odo": 7022.4
+   },
+   "tiba": {
+    "t": "19:53",
+    "odo": 7034.7
+   }
+  },
+  "2026-06-05": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 7037.7
+   },
+   "singgah": {
+    "t": "07:04",
+    "odo": 7043.2
+   },
+   "parkir": {
+    "t": "07:20",
+    "odo": 7050.8
+   },
+   "bisPagi": {
+    "t": "07:41",
+    "bus": "BBB.5731",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:40"
+   },
+   "keluar": {
+    "t": "17:51"
+   },
+   "bisSore": {
+    "t": "17:57",
+    "bus": "AAA.7546",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:14"
+   },
+   "motorPulang": {
+    "t": "19:26",
+    "odo": 7050.8
+   },
+   "tiba": {
+    "t": "19:51",
+    "odo": 7063.1
+   }
+  },
+  "2026-06-08": {
+   "rumah": {
+    "t": "07:52",
+    "odo": 7096.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:12",
+    "odo": 7107.7
+   },
+   "bisPagi": {
+    "t": "08:34",
+    "bus": "AAA.4732",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:32"
+   },
+   "masuk": {
+    "t": "09:36"
+   },
+   "keluar": {
+    "t": "18:23"
+   },
+   "bisSore": {
+    "t": "18:41",
+    "bus": "BBB.3853",
+    "route": "2",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:34"
+   },
+   "motorPulang": {
+    "t": "19:44",
+    "odo": 7107.7
+   },
+   "tiba": {
+    "t": "20:20",
+    "odo": 7120.1
+   }
+  },
+  "2026-06-09": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:36"
+   },
+   "keluar": {
+    "t": "18:04"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-06-10": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:45"
+   },
+   "keluar": {
+    "t": "17:53"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-06-11": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:30"
+   },
+   "keluar": {
+    "t": "17:28"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-06-12": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "17:46"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-06-15": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 7152.5
+   },
+   "singgah": {
+    "t": "06:48",
+    "odo": 7157.5
+   },
+   "parkir": {
+    "t": "07:15",
+    "odo": 7165.1
+   },
+   "bisPagi": {
+    "t": "07:26",
+    "bus": "AAA.1470",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:20"
+   },
+   "masuk": {
+    "t": "08:26"
+   },
+   "keluar": {
+    "t": "17:07"
+   },
+   "bisSore": {
+    "t": "17:13",
+    "bus": "AAA.4310",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:15"
+   },
+   "motorPulang": {
+    "t": "18:21",
+    "odo": 7165.1
+   },
+   "tiba": {
+    "t": "18:56",
+    "odo": 7177.5
+   }
+  },
+  "2026-06-17": {
+   "rumah": {
+    "t": "06:30",
+    "odo": 7177.5
+   },
+   "singgah": {
+    "t": "06:50",
+    "odo": 7182.6
+   },
+   "parkir": {
+    "t": "07:14",
+    "odo": 7190.4
+   },
+   "bisPagi": {
+    "t": "07:40",
+    "bus": "BBB.5922",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:43"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:19",
+    "bus": "AAA.2003",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:24"
+   },
+   "motorPulang": {
+    "t": "18:35",
+    "odo": 7190.4
+   },
+   "tiba": {
+    "t": "19:05",
+    "odo": 7202.7
+   }
+  },
+  "2026-06-18": {
+   "rumah": {
+    "t": "06:35",
+    "odo": 7204.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:05",
+    "odo": 7215.3
+   },
+   "bisPagi": {
+    "t": "07:19",
+    "bus": "AAA.8055",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:31"
+   },
+   "masuk": {
+    "t": "08:34"
+   },
+   "keluar": {
+    "t": "17:28"
+   },
+   "bisSore": {
+    "t": "17:45",
+    "bus": "AAA.3438",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:07"
+   },
+   "motorPulang": {
+    "t": "19:10",
+    "odo": 7215.3
+   },
+   "tiba": {
+    "t": "19:42",
+    "odo": 7228.0
+   }
+  },
+  "2026-06-19": {
+   "rumah": {
+    "t": "06:32",
+    "odo": 7228.0
+   },
+   "singgah": {
+    "t": "06:44",
+    "odo": 7233.4
+   },
+   "parkir": {
+    "t": "07:03",
+    "odo": 7241.2
+   },
+   "bisPagi": {
+    "t": "07:14",
+    "bus": "AAA.9240",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:24"
+   },
+   "masuk": {
+    "t": "08:28"
+   },
+   "keluar": {
+    "t": "17:08"
+   },
+   "bisSore": {
+    "t": "17:14",
+    "bus": "AAA.7485",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:03"
+   },
+   "motorPulang": {
+    "t": "18:14",
+    "odo": 7241.2
+   },
+   "tiba": {
+    "t": "18:55",
+    "odo": 7253.4
+   }
+  },
+  "2026-06-22": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 7259.8
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:11",
+    "odo": 7271.2
+   },
+   "bisPagi": {
+    "t": "07:35",
+    "bus": "AAA.3713",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:41"
+   },
+   "keluar": {
+    "t": "16:44"
+   },
+   "bisSore": {
+    "t": "16:48",
+    "bus": "BBB.4822",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:00"
+   },
+   "motorPulang": {
+    "t": "18:12",
+    "odo": 7271.2
+   },
+   "tiba": {
+    "t": "18:36",
+    "odo": 7283.4
+   }
+  },
+  "2026-06-23": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 7283.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:15",
+    "odo": 7295.1
+   },
+   "bisPagi": {
+    "t": "07:34",
+    "bus": "AAA.3164",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:32"
+   },
+   "masuk": {
+    "t": "08:36"
+   },
+   "keluar": {
+    "t": "17:02"
+   },
+   "bisSore": {
+    "t": "17:12",
+    "bus": "BBB.8834",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:36"
+   },
+   "motorPulang": {
+    "t": "18:41",
+    "odo": 7295.1
+   },
+   "tiba": {
+    "t": "19:03",
+    "odo": 7307.2
+   }
+  },
+  "2026-06-24": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 7307.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:21",
+    "odo": 7318.9
+   },
+   "bisPagi": {
+    "t": "07:45",
+    "bus": "CCC.7055",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:38"
+   },
+   "masuk": {
+    "t": "08:46"
+   },
+   "keluar": {
+    "t": "17:02"
+   },
+   "bisSore": {
+    "t": "17:18",
+    "bus": "BBB.9224",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:02"
+   },
+   "motorPulang": {
+    "t": "18:09",
+    "odo": 7318.9
+   },
+   "tiba": {
+    "t": "18:48",
+    "odo": 7331.7
+   }
+  },
+  "2026-06-25": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 7331.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:21",
+    "odo": 7343.0
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.8940",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:29"
+   },
+   "masuk": {
+    "t": "08:32"
+   },
+   "keluar": {
+    "t": "17:23"
+   },
+   "bisSore": {
+    "t": "17:27",
+    "bus": "AAA.4414",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:37"
+   },
+   "motorPulang": {
+    "t": "18:42",
+    "odo": 7343.0
+   },
+   "tiba": {
+    "t": "19:13",
+    "odo": 7355.7
+   }
+  },
+  "2026-06-26": {
+   "rumah": {
+    "t": "07:47",
+    "odo": 7355.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:17",
+    "odo": 7367.1
+   },
+   "bisPagi": {
+    "t": "08:28",
+    "bus": "ZZZ.8148",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:37"
+   },
+   "masuk": {
+    "t": "09:42"
+   },
+   "keluar": {
+    "t": "18:19"
+   },
+   "bisSore": {
+    "t": "18:27",
+    "bus": "BBB.4304",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:40"
+   },
+   "motorPulang": {
+    "t": "19:49",
+    "odo": 7367.1
+   },
+   "tiba": {
+    "t": "20:13",
+    "odo": 7379.3
+   }
+  },
+  "2026-06-27": {
+   "rumah": {
+    "t": "07:40",
+    "odo": 7379.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:09",
+    "odo": 7391.0
+   },
+   "bisPagi": {
+    "t": "08:34",
+    "bus": "AAA.3205",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:29"
+   },
+   "masuk": {
+    "t": "09:34"
+   },
+   "keluar": {
+    "t": "14:01"
+   },
+   "bisSore": {
+    "t": "14:05",
+    "bus": "AAA.8789",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "15:13"
+   },
+   "motorPulang": {
+    "t": "15:25",
+    "odo": 7391.0
+   },
+   "tiba": {
+    "t": "15:56",
+    "odo": 7403.7
+   }
+  },
+  "2026-06-29": {
+   "rumah": {
+    "t": "07:10",
+    "odo": 7406.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:37",
+    "odo": 7418.8
+   },
+   "bisPagi": {
+    "t": "07:48",
+    "bus": "BBB.3824",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:49"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "18:03"
+   },
+   "bisSore": {
+    "t": "18:21",
+    "bus": "AAA.5202",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:18"
+   },
+   "motorPulang": {
+    "t": "19:21",
+    "odo": 7418.8
+   },
+   "tiba": {
+    "t": "19:52",
+    "odo": 7431.0
+   }
+  },
+  "2026-06-30": {
+   "rumah": {
+    "t": "06:45",
+    "odo": 7431.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:12",
+    "odo": 7442.4
+   },
+   "bisPagi": {
+    "t": "07:28",
+    "bus": "CCC.9265",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:21"
+   },
+   "masuk": {
+    "t": "08:25"
+   },
+   "keluar": {
+    "t": "17:01"
+   },
+   "bisSore": {
+    "t": "17:25",
+    "bus": "AAA.2265",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:23"
+   },
+   "motorPulang": {
+    "t": "18:34",
+    "odo": 7442.4
+   },
+   "tiba": {
+    "t": "19:06",
+    "odo": 7454.7
+   }
+  },
+  "2026-07-01": {
+   "rumah": {
+    "t": "06:38",
+    "odo": 7454.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:08",
+    "odo": 7466.2
+   },
+   "bisPagi": {
+    "t": "07:24",
+    "bus": "AAA.9593",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:25"
+   },
+   "masuk": {
+    "t": "08:27"
+   },
+   "keluar": {
+    "t": "17:04"
+   },
+   "bisSore": {
+    "t": "17:15",
+    "bus": "AAA.4715",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:27"
+   },
+   "motorPulang": {
+    "t": "18:30",
+    "odo": 7466.2
+   },
+   "tiba": {
+    "t": "19:00",
+    "odo": 7478.6
+   }
+  },
+  "2026-07-06": {
+   "rumah": {
+    "t": "06:58",
+    "odo": 7497.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:27",
+    "odo": 7508.7
+   },
+   "bisPagi": {
+    "t": "07:53",
+    "bus": "AAA.7478",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:02"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:17",
+    "bus": "BBB.9591",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:32"
+   },
+   "motorPulang": {
+    "t": "18:35",
+    "odo": 7508.7
+   },
+   "tiba": {
+    "t": "19:08",
+    "odo": 7521.3
+   }
+  },
+  "2026-07-07": {
+   "rumah": {
+    "t": "06:45",
+    "odo": 7521.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:08",
+    "odo": 7533.1
+   },
+   "bisPagi": {
+    "t": "07:28",
+    "bus": "BBB.4958",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:43"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "16:51"
+   },
+   "bisSore": {
+    "t": "17:08",
+    "bus": "ZZZ.5104",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:16"
+   },
+   "motorPulang": {
+    "t": "18:27",
+    "odo": 7533.1
+   },
+   "tiba": {
+    "t": "18:59",
+    "odo": 7545.8
+   }
+  },
+  "2026-07-08": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 7545.8
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:06",
+    "odo": 7557.2
+   },
+   "bisPagi": {
+    "t": "07:19",
+    "bus": "BBB.9121",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:20"
+   },
+   "masuk": {
+    "t": "08:25"
+   },
+   "keluar": {
+    "t": "17:33"
+   },
+   "bisSore": {
+    "t": "17:40",
+    "bus": "AAA.4098",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:43"
+   },
+   "motorPulang": {
+    "t": "18:52",
+    "odo": 7557.2
+   },
+   "tiba": {
+    "t": "19:21",
+    "odo": 7569.4
+   }
+  },
+  "2026-07-09": {
+   "rumah": {
+    "t": "06:44",
+    "odo": 7569.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 7581.3
+   },
+   "bisPagi": {
+    "t": "07:37",
+    "bus": "AAA.1626",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:42"
+   },
+   "masuk": {
+    "t": "08:48"
+   },
+   "keluar": {
+    "t": "18:04"
+   },
+   "bisSore": {
+    "t": "18:22",
+    "bus": "AAA.8155",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:29"
+   },
+   "motorPulang": {
+    "t": "19:35",
+    "odo": 7581.3
+   },
+   "tiba": {
+    "t": "20:07",
+    "odo": 7593.6
+   }
+  },
+  "2026-07-10": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 7593.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:06",
+    "odo": 7605.3
+   },
+   "bisPagi": {
+    "t": "07:13",
+    "bus": "AAA.4106",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:21"
+   },
+   "masuk": {
+    "t": "08:27"
+   },
+   "keluar": {
+    "t": "17:04"
+   },
+   "bisSore": {
+    "t": "17:26",
+    "bus": "AAA.1818",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:30"
+   },
+   "motorPulang": {
+    "t": "18:39",
+    "odo": 7605.3
+   },
+   "tiba": {
+    "t": "19:10",
+    "odo": 7617.9
+   }
+  },
+  "2026-07-13": {
+   "rumah": {
+    "t": "06:37",
+    "odo": 7617.9
+   },
+   "singgah": {
+    "t": "06:52",
+    "odo": 7623.0
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 7631.1
+   },
+   "bisPagi": {
+    "t": "07:37",
+    "bus": "BBB.4032",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "17:24"
+   },
+   "bisSore": {
+    "t": "17:53",
+    "bus": "BBB.5394",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:05"
+   },
+   "motorPulang": {
+    "t": "19:14",
+    "odo": 7631.1
+   },
+   "tiba": {
+    "t": "19:37",
+    "odo": 7643.9
+   }
+  },
+  "2026-07-14": {
+   "rumah": {
+    "t": "07:05",
+    "odo": 7643.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:40",
+    "odo": 7655.3
+   },
+   "bisPagi": {
+    "t": "07:51",
+    "bus": "AAA.1166",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:50"
+   },
+   "masuk": {
+    "t": "08:58"
+   },
+   "keluar": {
+    "t": "16:26"
+   },
+   "bisSore": {
+    "t": "16:35",
+    "bus": "BBB.9688",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:52"
+   },
+   "motorPulang": {
+    "t": "17:55",
+    "odo": 7655.3
+   },
+   "tiba": {
+    "t": "18:23",
+    "odo": 7667.9
+   }
+  },
+  "2026-07-15": {
+   "rumah": {
+    "t": "06:55",
+    "odo": 7667.9
+   },
+   "singgah": {
+    "t": "07:19",
+    "odo": 7673.0
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 7681.1
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "BBB.6972",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:48"
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "18:25"
+   },
+   "bisSore": {
+    "t": "18:29",
+    "bus": "AAA.2869",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:33"
+   },
+   "motorPulang": {
+    "t": "19:44",
+    "odo": 7681.1
+   },
+   "tiba": {
+    "t": "20:13",
+    "odo": 7693.5
+   }
+  },
+  "2026-07-16": {
+   "rumah": {
+    "t": "07:08",
+    "odo": 7693.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:40",
+    "odo": 7705.3
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "AAA.7377",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:09"
+   },
+   "keluar": {
+    "t": "18:29"
+   },
+   "bisSore": {
+    "t": "18:38",
+    "bus": "BBB.3331",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:26"
+   },
+   "motorPulang": {
+    "t": "19:29",
+    "odo": 7705.3
+   },
+   "tiba": {
+    "t": "19:53",
+    "odo": 7718.0
+   }
+  },
+  "2026-07-17": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 7718.0
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 7723.4
+   },
+   "parkir": {
+    "t": "07:14",
+    "odo": 7731.1
+   },
+   "bisPagi": {
+    "t": "07:25",
+    "bus": "AAA.9697",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:24"
+   },
+   "masuk": {
+    "t": "08:26"
+   },
+   "keluar": {
+    "t": "16:23"
+   },
+   "bisSore": {
+    "t": "16:42",
+    "bus": "BBB.5266",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "17:53"
+   },
+   "motorPulang": {
+    "t": "18:03",
+    "odo": 7731.1
+   },
+   "tiba": {
+    "t": "18:41",
+    "odo": 7743.7
+   }
+  },
+  "2026-07-20": {
+   "rumah": {
+    "t": "06:43",
+    "odo": 7743.7
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 7748.8
+   },
+   "parkir": {
+    "t": "07:29",
+    "odo": 7756.7
+   },
+   "bisPagi": {
+    "t": "07:37",
+    "bus": "AAA.1913",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:48"
+   },
+   "keluar": {
+    "t": "17:13"
+   },
+   "bisSore": {
+    "t": "17:31",
+    "bus": "AAA.1445",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:32"
+   },
+   "motorPulang": {
+    "t": "18:42",
+    "odo": 7756.7
+   },
+   "tiba": {
+    "t": "19:17",
+    "odo": 7769.0
+   }
+  },
+  "2026-07-21": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 7769.0
+   },
+   "singgah": {
+    "t": "07:11",
+    "odo": 7774.3
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 7782.1
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "AAA.3312",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:47"
+   },
+   "keluar": {
+    "t": "17:15"
+   },
+   "bisSore": {
+    "t": "17:19",
+    "bus": "AAA.2283",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:21"
+   },
+   "motorPulang": {
+    "t": "18:27",
+    "odo": 7782.1
+   },
+   "tiba": {
+    "t": "18:52",
+    "odo": 7794.3
+   }
+  },
+  "2026-07-22": {
+   "rumah": {
+    "t": "07:03",
+    "odo": 7794.3
+   },
+   "singgah": {
+    "t": "07:21",
+    "odo": 7799.8
+   },
+   "parkir": {
+    "t": "07:39",
+    "odo": 7807.5
+   },
+   "bisPagi": {
+    "t": "08:00",
+    "bus": "BBB.1295",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:13"
+   },
+   "masuk": {
+    "t": "09:16"
+   },
+   "keluar": {
+    "t": "18:06"
+   },
+   "bisSore": {
+    "t": "18:10",
+    "bus": "CCC.6879",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:16"
+   },
+   "motorPulang": {
+    "t": "19:21",
+    "odo": 7807.5
+   },
+   "tiba": {
+    "t": "19:49",
+    "odo": 7820.1
+   }
+  },
+  "2026-07-23": {
+   "rumah": {
+    "t": "06:44",
+    "odo": 7823.0
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 7828.1
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 7836.2
+   },
+   "bisPagi": {
+    "t": "07:56",
+    "bus": "AAA.5013",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:09"
+   },
+   "masuk": {
+    "t": "09:13"
+   },
+   "keluar": {
+    "t": "18:41"
+   },
+   "bisSore": {
+    "t": "18:47",
+    "bus": "BBB.9819",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:52"
+   },
+   "motorPulang": {
+    "t": "20:00",
+    "odo": 7836.2
+   },
+   "tiba": {
+    "t": "20:33",
+    "odo": 7848.3
+   }
+  },
+  "2026-07-24": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 7848.3
+   },
+   "singgah": {
+    "t": "07:08",
+    "odo": 7853.7
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 7861.5
+   },
+   "bisPagi": {
+    "t": "07:41",
+    "bus": "CCC.1352",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "18:26"
+   },
+   "bisSore": {
+    "t": "18:40",
+    "bus": "AAA.1475",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:53"
+   },
+   "motorPulang": {
+    "t": "19:58",
+    "odo": 7861.5
+   },
+   "tiba": {
+    "t": "20:30",
+    "odo": 7873.9
+   }
+  },
+  "2026-07-27": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 7920.7
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 7926.1
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 7933.8
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "BBB.4639",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:50"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:24"
+   },
+   "bisSore": {
+    "t": "17:37",
+    "bus": "CCC.6628",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:40"
+   },
+   "motorPulang": {
+    "t": "18:50",
+    "odo": 7933.8
+   },
+   "tiba": {
+    "t": "19:12",
+    "odo": 7946.3
+   }
+  },
+  "2026-07-28": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-07-29": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "09:01"
+   },
+   "keluar": {
+    "t": "18:37"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-07-30": {
+   "rumah": {
+    "t": "06:44",
+    "odo": 7949.2
+   },
+   "singgah": {
+    "t": "07:02",
+    "odo": 7954.2
+   },
+   "parkir": {
+    "t": "07:35",
+    "odo": 7962.4
+   },
+   "bisPagi": {
+    "t": "08:01",
+    "bus": "AAA.8111",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:07"
+   },
+   "masuk": {
+    "t": "09:12"
+   },
+   "keluar": {
+    "t": "18:48"
+   },
+   "bisSore": {
+    "t": "19:20",
+    "bus": "BBB.2867",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:16"
+   },
+   "motorPulang": {
+    "t": "20:25",
+    "odo": 7962.4
+   },
+   "tiba": {
+    "t": "20:54",
+    "odo": 7974.6
+   }
+  },
+  "2026-07-31": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 7975.5
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 7980.6
+   },
+   "parkir": {
+    "t": "07:32",
+    "odo": 7988.4
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "BBB.2326",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:53"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "16:49"
+   },
+   "bisSore": {
+    "t": "16:58",
+    "bus": "AAA.7058",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:14"
+   },
+   "motorPulang": {
+    "t": "18:20",
+    "odo": 7988.4
+   },
+   "tiba": {
+    "t": "18:56",
+    "odo": 8000.6
+   }
+  },
+  "2026-08-03": {
+   "rumah": {
+    "t": "07:45",
+    "odo": 8042.5
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:11",
+    "odo": 8054.2
+   },
+   "bisPagi": {
+    "t": "08:16",
+    "bus": "BBB.7157",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:25"
+   },
+   "masuk": {
+    "t": "09:29"
+   },
+   "keluar": {
+    "t": "18:13"
+   },
+   "bisSore": {
+    "t": "18:27",
+    "bus": "BBB.5306",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:23"
+   },
+   "motorPulang": {
+    "t": "19:26",
+    "odo": 8054.2
+   },
+   "tiba": {
+    "t": "19:55",
+    "odo": 8066.9
+   }
+  },
+  "2026-08-04": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 8066.9
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 8071.9
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 8079.5
+   },
+   "bisPagi": {
+    "t": "07:45",
+    "bus": "AAA.2911",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:35"
+   },
+   "masuk": {
+    "t": "08:42"
+   },
+   "keluar": {
+    "t": "17:57"
+   },
+   "bisSore": {
+    "t": "18:35",
+    "bus": "AAA.5477",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:52"
+   },
+   "motorPulang": {
+    "t": "20:02",
+    "odo": 8079.5
+   },
+   "tiba": {
+    "t": "20:32",
+    "odo": 8092.0
+   }
+  },
+  "2026-08-05": {
+   "rumah": {
+    "t": "06:39",
+    "odo": 8092.0
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 8097.1
+   },
+   "parkir": {
+    "t": "07:31",
+    "odo": 8105.1
+   },
+   "bisPagi": {
+    "t": "07:59",
+    "bus": "AAA.2055",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:51"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:08",
+    "bus": "BBB.1544",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:30"
+   },
+   "motorPulang": {
+    "t": "18:41",
+    "odo": 8105.1
+   },
+   "tiba": {
+    "t": "19:07",
+    "odo": 8117.5
+   }
+  },
+  "2026-08-06": {
+   "rumah": {
+    "t": "06:55",
+    "odo": 8117.5
+   },
+   "singgah": {
+    "t": "07:13",
+    "odo": 8122.7
+   },
+   "parkir": {
+    "t": "07:37",
+    "odo": 8130.7
+   },
+   "bisPagi": {
+    "t": "08:01",
+    "bus": "AAA.6342",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:57"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "18:16"
+   },
+   "bisSore": {
+    "t": "18:33",
+    "bus": "BBB.2678",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:52"
+   },
+   "motorPulang": {
+    "t": "19:58",
+    "odo": 8130.7
+   },
+   "tiba": {
+    "t": "20:34",
+    "odo": 8143.1
+   }
+  },
+  "2026-08-07": {
+   "rumah": {
+    "t": "06:32",
+    "odo": 8143.1
+   },
+   "singgah": {
+    "t": "06:48",
+    "odo": 8148.1
+   },
+   "parkir": {
+    "t": "07:10",
+    "odo": 8155.8
+   },
+   "bisPagi": {
+    "t": "07:26",
+    "bus": "AAA.4983",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:25"
+   },
+   "masuk": {
+    "t": "08:27"
+   },
+   "keluar": {
+    "t": "18:00"
+   },
+   "bisSore": {
+    "t": "18:15",
+    "bus": "BBB.4483",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:29"
+   },
+   "motorPulang": {
+    "t": "19:41",
+    "odo": 8155.8
+   },
+   "tiba": {
+    "t": "20:12",
+    "odo": 8168.1
+   }
+  },
+  "2026-08-10": {
+   "rumah": {
+    "t": "06:52",
+    "odo": 8169.7
+   },
+   "singgah": {
+    "t": "07:12",
+    "odo": 8175.1
+   },
+   "parkir": {
+    "t": "07:39",
+    "odo": 8182.8
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "AAA.9552",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:39"
+   },
+   "masuk": {
+    "t": "08:42"
+   },
+   "keluar": {
+    "t": "17:44"
+   },
+   "bisSore": {
+    "t": "17:48",
+    "bus": "AAA.1276",
+    "route": "2",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:43"
+   },
+   "motorPulang": {
+    "t": "18:52",
+    "odo": 8182.8
+   },
+   "tiba": {
+    "t": "19:14",
+    "odo": 8195.5
+   }
+  },
+  "2026-08-11": {
+   "rumah": {
+    "t": "06:58",
+    "odo": 8195.5
+   },
+   "singgah": {
+    "t": "07:11",
+    "odo": 8200.6
+   },
+   "parkir": {
+    "t": "07:39",
+    "odo": 8208.2
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "CCC.2271",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:57"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "16:55"
+   },
+   "bisSore": {
+    "t": "17:13",
+    "bus": "BBB.7282",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:15"
+   },
+   "motorPulang": {
+    "t": "18:19",
+    "odo": 8208.2
+   },
+   "tiba": {
+    "t": "18:54",
+    "odo": 8220.4
+   }
+  },
+  "2026-08-12": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 8222.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 8234.3
+   },
+   "bisPagi": {
+    "t": "07:41",
+    "bus": "BBB.5625",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:54"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "17:23"
+   },
+   "bisSore": {
+    "t": "17:57",
+    "bus": "AAA.9096",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:54"
+   },
+   "motorPulang": {
+    "t": "19:07",
+    "odo": 8234.3
+   },
+   "tiba": {
+    "t": "19:40",
+    "odo": 8247.0
+   }
+  },
+  "2026-08-13": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 8247.0
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 8252.2
+   },
+   "parkir": {
+    "t": "07:29",
+    "odo": 8260.2
+   },
+   "bisPagi": {
+    "t": "07:47",
+    "bus": "BBB.7976",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:56"
+   },
+   "masuk": {
+    "t": "09:01"
+   },
+   "keluar": {
+    "t": "18:19"
+   },
+   "bisSore": {
+    "t": "18:23",
+    "bus": "AAA.6257",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:35"
+   },
+   "motorPulang": {
+    "t": "19:42",
+    "odo": 8260.2
+   },
+   "tiba": {
+    "t": "20:08",
+    "odo": 8272.7
+   }
+  },
+  "2026-08-14": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 8272.7
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 8278.1
+   },
+   "parkir": {
+    "t": "07:32",
+    "odo": 8285.8
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "BBB.9758",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:59"
+   },
+   "masuk": {
+    "t": "09:01"
+   },
+   "keluar": {
+    "t": "18:25"
+   },
+   "bisSore": {
+    "t": "18:48",
+    "bus": "AAA.2734",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:50"
+   },
+   "motorPulang": {
+    "t": "19:57",
+    "odo": 8285.8
+   },
+   "tiba": {
+    "t": "20:30",
+    "odo": 8298.0
+   }
+  },
+  "2026-08-15": {
+   "rumah": {
+    "t": "08:01",
+    "odo": 8298.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:28",
+    "odo": 8310.1
+   },
+   "bisPagi": {
+    "t": "08:43",
+    "bus": "BBB.4414",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:40"
+   },
+   "masuk": {
+    "t": "09:45"
+   },
+   "keluar": {
+    "t": "15:26"
+   },
+   "bisSore": {
+    "t": "15:37",
+    "bus": "AAA.2116",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "16:15"
+   },
+   "motorPulang": {
+    "t": "16:25",
+    "odo": 8310.1
+   },
+   "tiba": {
+    "t": "16:55",
+    "odo": 8322.6
+   }
+  },
+  "2026-08-18": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 8324.7
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 8330.1
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 8337.9
+   },
+   "bisPagi": {
+    "t": "07:40",
+    "bus": "BBB.8434",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:45"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:05"
+   },
+   "bisSore": {
+    "t": "17:23",
+    "bus": "BBB.9029",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:45"
+   },
+   "motorPulang": {
+    "t": "18:51",
+    "odo": 8337.9
+   },
+   "tiba": {
+    "t": "19:22",
+    "odo": 8350.1
+   }
+  },
+  "2026-08-19": {
+   "rumah": {
+    "t": "06:37",
+    "odo": 8350.1
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:08",
+    "odo": 8361.5
+   },
+   "bisPagi": {
+    "t": "07:31",
+    "bus": "ZZZ.1325",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:30"
+   },
+   "masuk": {
+    "t": "08:34"
+   },
+   "keluar": {
+    "t": "17:27"
+   },
+   "bisSore": {
+    "t": "17:36",
+    "bus": "CCC.1779",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:02"
+   },
+   "motorPulang": {
+    "t": "19:09",
+    "odo": 8361.5
+   },
+   "tiba": {
+    "t": "19:39",
+    "odo": 8374.2
+   }
+  },
+  "2026-08-20": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 8374.2
+   },
+   "singgah": {
+    "t": "06:53",
+    "odo": 8379.4
+   },
+   "parkir": {
+    "t": "07:18",
+    "odo": 8387.6
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.3125",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:40"
+   },
+   "masuk": {
+    "t": "08:44"
+   },
+   "keluar": {
+    "t": "16:56"
+   },
+   "bisSore": {
+    "t": "17:17",
+    "bus": "BBB.7717",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:22"
+   },
+   "motorPulang": {
+    "t": "18:28",
+    "odo": 8387.6
+   },
+   "tiba": {
+    "t": "19:00",
+    "odo": 8400.1
+   }
+  },
+  "2026-08-21": {
+   "rumah": {
+    "t": "06:24",
+    "odo": 8400.1
+   },
+   "singgah": {
+    "t": "06:41",
+    "odo": 8405.4
+   },
+   "parkir": {
+    "t": "07:11",
+    "odo": 8413.2
+   },
+   "bisPagi": {
+    "t": "07:31",
+    "bus": "BBB.1290",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:35"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "16:55"
+   },
+   "bisSore": {
+    "t": "16:59",
+    "bus": "AAA.1320",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:00"
+   },
+   "motorPulang": {
+    "t": "18:12",
+    "odo": 8413.2
+   },
+   "tiba": {
+    "t": "18:44",
+    "odo": 8425.3
+   }
+  },
+  "2026-08-24": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 8430.8
+   },
+   "singgah": {
+    "t": "06:54",
+    "odo": 8435.9
+   },
+   "parkir": {
+    "t": "07:16",
+    "odo": 8444.0
+   },
+   "bisPagi": {
+    "t": "07:33",
+    "bus": "AAA.4572",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:44"
+   },
+   "keluar": {
+    "t": "17:03"
+   },
+   "bisSore": {
+    "t": "17:36",
+    "bus": "AAA.4337",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:15"
+   },
+   "motorPulang": {
+    "t": "18:19",
+    "odo": 8444.0
+   },
+   "tiba": {
+    "t": "18:45",
+    "odo": 8456.4
+   }
+  },
+  "2026-08-26": {
+   "rumah": {
+    "t": "06:55",
+    "odo": 8456.4
+   },
+   "singgah": {
+    "t": "07:16",
+    "odo": 8461.7
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 8469.8
+   },
+   "bisPagi": {
+    "t": "08:01",
+    "bus": "CCC.1208",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:09"
+   },
+   "masuk": {
+    "t": "09:14"
+   },
+   "keluar": {
+    "t": "17:51"
+   },
+   "bisSore": {
+    "t": "17:57",
+    "bus": "BBB.8040",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:56"
+   },
+   "motorPulang": {
+    "t": "19:09",
+    "odo": 8469.8
+   },
+   "tiba": {
+    "t": "19:39",
+    "odo": 8482.2
+   }
+  },
+  "2026-08-27": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "16:05"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-08-28": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:54"
+   },
+   "keluar": {
+    "t": "17:42"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-08-31": {
+   "rumah": {
+    "t": "07:00",
+    "odo": 8487.1
+   },
+   "singgah": {
+    "t": "07:19",
+    "odo": 8492.4
+   },
+   "parkir": {
+    "t": "07:37",
+    "odo": 8500.5
+   },
+   "bisPagi": {
+    "t": "07:50",
+    "bus": "BBB.3903",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:55"
+   },
+   "masuk": {
+    "t": "09:00"
+   },
+   "keluar": {
+    "t": "17:46"
+   },
+   "bisSore": {
+    "t": "17:50",
+    "bus": "AAA.7805",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:56"
+   },
+   "motorPulang": {
+    "t": "19:05",
+    "odo": 8500.5
+   },
+   "tiba": {
+    "t": "19:41",
+    "odo": 8512.9
+   }
+  },
+  "2026-09-01": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:39"
+   },
+   "keluar": {
+    "t": "17:22"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-09-02": {
+   "rumah": {
+    "t": "06:54",
+    "odo": 8512.9
+   },
+   "singgah": {
+    "t": "07:07",
+    "odo": 8518.3
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 8525.9
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "AAA.7858",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:49"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:17"
+   },
+   "bisSore": {
+    "t": "17:33",
+    "bus": "CCC.7326",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:25"
+   },
+   "motorPulang": {
+    "t": "18:34",
+    "odo": 8525.9
+   },
+   "tiba": {
+    "t": "19:05",
+    "odo": 8538.3
+   }
+  },
+  "2026-09-03": {
+   "rumah": {
+    "t": "06:54",
+    "odo": 8539.9
+   },
+   "singgah": {
+    "t": "07:20",
+    "odo": 8545.3
+   },
+   "parkir": {
+    "t": "07:52",
+    "odo": 8553.0
+   },
+   "bisPagi": {
+    "t": "08:10",
+    "bus": "AAA.2272",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:21"
+   },
+   "masuk": {
+    "t": "09:26"
+   },
+   "keluar": {
+    "t": "17:25"
+   },
+   "bisSore": {
+    "t": "17:47",
+    "bus": "AAA.5406",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:58"
+   },
+   "motorPulang": {
+    "t": "19:14",
+    "odo": 8553.0
+   },
+   "tiba": {
+    "t": "19:44",
+    "odo": 8565.7
+   }
+  },
+  "2026-09-04": {
+   "rumah": {
+    "t": "06:39",
+    "odo": 8565.7
+   },
+   "singgah": {
+    "t": "06:53",
+    "odo": 8571.1
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 8579.1
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "AAA.5099",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:38"
+   },
+   "masuk": {
+    "t": "08:46"
+   },
+   "keluar": {
+    "t": "16:49"
+   },
+   "bisSore": {
+    "t": "17:19",
+    "bus": "BBB.3593",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:16"
+   },
+   "motorPulang": {
+    "t": "18:21",
+    "odo": 8579.1
+   },
+   "tiba": {
+    "t": "18:50",
+    "odo": 8591.7
+   }
+  },
+  "2026-09-07": {
+   "rumah": {
+    "t": "07:02",
+    "odo": 8632.6
+   },
+   "singgah": {
+    "t": "07:19",
+    "odo": 8637.8
+   },
+   "parkir": {
+    "t": "07:43",
+    "odo": 8645.6
+   },
+   "bisPagi": {
+    "t": "08:07",
+    "bus": "BBB.3025",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:12"
+   },
+   "masuk": {
+    "t": "09:19"
+   },
+   "keluar": {
+    "t": "17:11"
+   },
+   "bisSore": {
+    "t": "17:37",
+    "bus": "BBB.1575",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:56"
+   },
+   "motorPulang": {
+    "t": "18:59",
+    "odo": 8645.6
+   },
+   "tiba": {
+    "t": "19:24",
+    "odo": 8658.0
+   }
+  },
+  "2026-09-08": {
+   "rumah": {
+    "t": "06:36",
+    "odo": 8660.3
+   },
+   "singgah": {
+    "t": "06:57",
+    "odo": 8665.4
+   },
+   "parkir": {
+    "t": "07:15",
+    "odo": 8673.6
+   },
+   "bisPagi": {
+    "t": "07:31",
+    "bus": "BBB.5109",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:25"
+   },
+   "masuk": {
+    "t": "08:30"
+   },
+   "keluar": {
+    "t": "17:31"
+   },
+   "bisSore": {
+    "t": "17:35",
+    "bus": "AAA.8757",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:50"
+   },
+   "motorPulang": {
+    "t": "18:59",
+    "odo": 8673.6
+   },
+   "tiba": {
+    "t": "19:34",
+    "odo": 8686.4
+   }
+  },
+  "2026-09-09": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 8686.4
+   },
+   "singgah": {
+    "t": "07:02",
+    "odo": 8691.8
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 8699.4
+   },
+   "bisPagi": {
+    "t": "07:48",
+    "bus": "CCC.5763",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:42"
+   },
+   "masuk": {
+    "t": "08:48"
+   },
+   "keluar": {
+    "t": "17:27"
+   },
+   "bisSore": {
+    "t": "17:44",
+    "bus": "BBB.8935",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:48"
+   },
+   "motorPulang": {
+    "t": "18:59",
+    "odo": 8699.4
+   },
+   "tiba": {
+    "t": "19:33",
+    "odo": 8712.2
+   }
+  },
+  "2026-09-10": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 8712.2
+   },
+   "singgah": {
+    "t": "07:09",
+    "odo": 8717.2
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 8725.0
+   },
+   "bisPagi": {
+    "t": "08:09",
+    "bus": "BBB.6023",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:07"
+   },
+   "keluar": {
+    "t": "17:10"
+   },
+   "bisSore": {
+    "t": "17:32",
+    "bus": "ZZZ.8338",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:48"
+   },
+   "motorPulang": {
+    "t": "18:59",
+    "odo": 8725.0
+   },
+   "tiba": {
+    "t": "19:30",
+    "odo": 8737.7
+   }
+  },
+  "2026-09-11": {
+   "rumah": {
+    "t": "06:56",
+    "odo": 8737.7
+   },
+   "singgah": {
+    "t": "07:17",
+    "odo": 8742.7
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 8750.3
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "BBB.5144",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:38"
+   },
+   "masuk": {
+    "t": "08:40"
+   },
+   "keluar": {
+    "t": "16:32"
+   },
+   "bisSore": {
+    "t": "16:54",
+    "bus": "AAA.4020",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:16"
+   },
+   "motorPulang": {
+    "t": "18:19",
+    "odo": 8750.3
+   },
+   "tiba": {
+    "t": "18:48",
+    "odo": 8762.7
+   }
+  },
+  "2026-09-14": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 8808.8
+   },
+   "singgah": {
+    "t": "06:43",
+    "odo": 8813.9
+   },
+   "parkir": {
+    "t": "06:59",
+    "odo": 8821.7
+   },
+   "bisPagi": {
+    "t": "07:15",
+    "bus": "BBB.3441",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:18"
+   },
+   "masuk": {
+    "t": "08:25"
+   },
+   "keluar": {
+    "t": "17:45"
+   },
+   "bisSore": {
+    "t": "18:06",
+    "bus": "AAA.4118",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:05"
+   },
+   "motorPulang": {
+    "t": "19:14",
+    "odo": 8821.7
+   },
+   "tiba": {
+    "t": "19:39",
+    "odo": 8834.1
+   }
+  },
+  "2026-09-15": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 8835.9
+   },
+   "singgah": {
+    "t": "06:59"
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 8848.9
+   },
+   "bisPagi": {
+    "t": "07:33",
+    "bus": "CCC.3109",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:49"
+   },
+   "masuk": {
+    "t": "08:55"
+   },
+   "keluar": {
+    "t": "17:20"
+   },
+   "bisSore": {
+    "t": "17:42",
+    "bus": "BBB.9232",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:51"
+   },
+   "motorPulang": {
+    "t": "18:58",
+    "odo": 8848.9
+   },
+   "tiba": {
+    "t": "19:20",
+    "odo": 8861.2
+   }
+  },
+  "2026-09-16": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 8861.2
+   },
+   "singgah": {
+    "t": "07:06",
+    "odo": 8866.4
+   },
+   "parkir": {
+    "t": "07:41",
+    "odo": 8874.1
+   },
+   "bisPagi": {
+    "t": "07:50",
+    "bus": "CCC.9454",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:40"
+   },
+   "masuk": {
+    "t": "08:42"
+   },
+   "keluar": {
+    "t": "16:43"
+   },
+   "bisSore": {
+    "t": "16:55",
+    "bus": "CCC.2156",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:00"
+   },
+   "motorPulang": {
+    "t": "18:04",
+    "odo": 8874.1
+   },
+   "tiba": {
+    "t": "18:38",
+    "odo": 8886.9
+   }
+  },
+  "2026-09-17": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 8886.9
+   },
+   "singgah": {
+    "t": "07:12",
+    "odo": 8892.3
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 8899.9
+   },
+   "bisPagi": {
+    "t": "07:50",
+    "bus": "BBB.3368",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:45"
+   },
+   "masuk": {
+    "t": "08:50"
+   },
+   "keluar": {
+    "t": "16:46"
+   },
+   "bisSore": {
+    "t": "17:09",
+    "bus": "BBB.1005",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "17:56"
+   },
+   "motorPulang": {
+    "t": "17:59",
+    "odo": 8899.9
+   },
+   "tiba": {
+    "t": "18:28",
+    "odo": 8912.0
+   }
+  },
+  "2026-09-18": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 8913.0
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 8918.1
+   },
+   "parkir": {
+    "t": "07:24",
+    "odo": 8925.9
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "BBB.2349",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:37"
+   },
+   "masuk": {
+    "t": "08:39"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "t": "17:52",
+    "bus": "BBB.1172",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:55"
+   },
+   "motorPulang": {
+    "t": "19:03",
+    "odo": 8925.9
+   },
+   "tiba": {
+    "t": "19:28",
+    "odo": 8938.7
+   }
+  },
+  "2026-09-21": {
+   "rumah": {
+    "t": "06:46",
+    "odo": 8949.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 8960.9
+   },
+   "bisPagi": {
+    "t": "07:31",
+    "bus": "CCC.7975",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:33"
+   },
+   "masuk": {
+    "t": "08:38"
+   },
+   "keluar": {
+    "t": "17:13"
+   },
+   "bisSore": {
+    "t": "17:31",
+    "bus": "BBB.8502",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:25"
+   },
+   "motorPulang": {
+    "t": "18:33",
+    "odo": 8960.9
+   },
+   "tiba": {
+    "t": "19:11",
+    "odo": 8973.0
+   }
+  },
+  "2026-09-22": {
+   "rumah": {
+    "t": "08:00",
+    "odo": 8973.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:36",
+    "odo": 8984.8
+   },
+   "bisPagi": {
+    "t": "08:52",
+    "bus": "BBB.1078",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "10:00"
+   },
+   "masuk": {
+    "t": "10:07"
+   },
+   "keluar": {
+    "t": "18:16"
+   },
+   "bisSore": {
+    "t": "18:20",
+    "bus": "BBB.4196",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:21"
+   },
+   "motorPulang": {
+    "t": "19:30",
+    "odo": 8984.8
+   },
+   "tiba": {
+    "t": "20:00",
+    "odo": 8997.1
+   }
+  },
+  "2026-09-23": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:35"
+   },
+   "keluar": {
+    "t": "17:50"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-09-24": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:58"
+   },
+   "keluar": {
+    "t": "18:18"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-09-25": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "16:57"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-09-28": {
+   "rumah": {
+    "t": "08:01",
+    "odo": 9024.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:36",
+    "odo": 9036.2
+   },
+   "bisPagi": {
+    "t": "08:51",
+    "bus": "BBB.5224",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "10:07"
+   },
+   "masuk": {
+    "t": "10:12"
+   },
+   "keluar": {
+    "t": "18:50"
+   },
+   "bisSore": {
+    "t": "19:11",
+    "bus": "BBB.6087",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:21"
+   },
+   "motorPulang": {
+    "t": "20:30",
+    "odo": 9036.2
+   },
+   "tiba": {
+    "t": "20:53",
+    "odo": 9048.4
+   }
+  },
+  "2026-09-29": {
+   "rumah": {
+    "t": "07:52",
+    "odo": 9048.4
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:21",
+    "odo": 9059.9
+   },
+   "bisPagi": {
+    "t": "08:34",
+    "bus": "BBB.2458",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:45"
+   },
+   "masuk": {
+    "t": "09:50"
+   },
+   "keluar": {
+    "t": "18:27"
+   },
+   "bisSore": {
+    "t": "18:37",
+    "bus": "AAA.2827",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:42"
+   },
+   "motorPulang": {
+    "t": "19:46",
+    "odo": 9059.9
+   },
+   "tiba": {
+    "t": "20:15",
+    "odo": 9072.1
+   }
+  },
+  "2026-09-30": {
+   "rumah": {
+    "t": "06:57",
+    "odo": 9072.1
+   },
+   "singgah": {
+    "t": "07:16",
+    "odo": 9077.2
+   },
+   "parkir": {
+    "t": "07:42",
+    "odo": 9085.3
+   },
+   "bisPagi": {
+    "t": "08:00",
+    "bus": "BBB.4571",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:55"
+   },
+   "masuk": {
+    "t": "08:57"
+   },
+   "keluar": {
+    "t": "18:12"
+   },
+   "bisSore": {
+    "t": "18:18",
+    "bus": "BBB.5878",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:27"
+   },
+   "motorPulang": {
+    "t": "19:32",
+    "odo": 9085.3
+   },
+   "tiba": {
+    "t": "20:01",
+    "odo": 9097.7
+   }
+  },
+  "2026-10-01": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 9101.1
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 9106.2
+   },
+   "parkir": {
+    "t": "07:26",
+    "odo": 9114.0
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "BBB.9256",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:02"
+   },
+   "masuk": {
+    "t": "09:08"
+   },
+   "keluar": {
+    "t": "17:53"
+   },
+   "bisSore": {
+    "t": "17:58",
+    "bus": "BBB.1701",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:06"
+   },
+   "motorPulang": {
+    "t": "19:15",
+    "odo": 9114.0
+   },
+   "tiba": {
+    "t": "19:48",
+    "odo": 9126.3
+   }
+  },
+  "2026-10-02": {
+   "rumah": {
+    "t": "06:52",
+    "odo": 9126.3
+   },
+   "singgah": {
+    "t": "07:11",
+    "odo": 9131.3
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 9139.3
+   },
+   "bisPagi": {
+    "t": "07:56",
+    "bus": "BBB.8856",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "18:13"
+   },
+   "bisSore": {
+    "t": "18:33",
+    "bus": "BBB.9884",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:50"
+   },
+   "motorPulang": {
+    "t": "19:54",
+    "odo": 9139.3
+   },
+   "tiba": {
+    "t": "20:20",
+    "odo": 9151.8
+   }
+  },
+  "2026-10-06": {
+   "rumah": {
+    "t": "06:56",
+    "odo": 9153.5
+   },
+   "singgah": {
+    "t": "07:13",
+    "odo": 9158.6
+   },
+   "parkir": {
+    "t": "07:33",
+    "odo": 9166.4
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "BBB.4575",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:10"
+   },
+   "bisSore": {
+    "t": "17:21",
+    "bus": "BBB.6703",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:20"
+   },
+   "motorPulang": {
+    "t": "18:26",
+    "odo": 9166.4
+   },
+   "tiba": {
+    "t": "19:06",
+    "odo": 9178.8
+   }
+  },
+  "2026-10-07": {
+   "rumah": {
+    "t": "06:55",
+    "odo": 9178.8
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:20",
+    "odo": 9190.5
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "AAA.6326",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:47"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:32"
+   },
+   "bisSore": {
+    "t": "17:55",
+    "bus": "BBB.4793",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:45"
+   },
+   "motorPulang": {
+    "t": "18:53",
+    "odo": 9190.5
+   },
+   "tiba": {
+    "t": "19:25",
+    "odo": 9203.2
+   }
+  },
+  "2026-10-08": {
+   "rumah": {
+    "t": "07:00",
+    "odo": 9206.1
+   },
+   "singgah": {
+    "t": "07:22",
+    "odo": 9211.5
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 9219.2
+   },
+   "bisPagi": {
+    "t": "07:54",
+    "bus": "AAA.9570",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "16:58"
+   },
+   "bisSore": {
+    "t": "17:18",
+    "bus": "AAA.7957",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:12"
+   },
+   "motorPulang": {
+    "t": "18:21",
+    "odo": 9219.2
+   },
+   "tiba": {
+    "t": "18:47",
+    "odo": 9231.8
+   }
+  },
+  "2026-10-09": {
+   "rumah": {
+    "t": "07:03",
+    "odo": 9231.8
+   },
+   "singgah": {
+    "t": "07:15",
+    "odo": 9237.1
+   },
+   "parkir": {
+    "t": "07:50",
+    "odo": 9244.8
+   },
+   "bisPagi": {
+    "t": "08:05",
+    "bus": "AAA.3680",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:05"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "t": "17:57",
+    "bus": "ZZZ.6694",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:06"
+   },
+   "motorPulang": {
+    "t": "19:18",
+    "odo": 9244.8
+   },
+   "tiba": {
+    "t": "19:48",
+    "odo": 9257.4
+   }
+  },
+  "2026-10-12": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 9257.4
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 9262.9
+   },
+   "parkir": {
+    "t": "07:32",
+    "odo": 9270.6
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "BBB.9485",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:54"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "18:13"
+   },
+   "bisSore": {
+    "t": "18:44",
+    "bus": "AAA.9747",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:54"
+   },
+   "motorPulang": {
+    "t": "20:03",
+    "odo": 9270.6
+   },
+   "tiba": {
+    "t": "20:37",
+    "odo": 9283.2
+   }
+  },
+  "2026-10-13": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 9283.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:05",
+    "odo": 9294.8
+   },
+   "bisPagi": {
+    "t": "07:25",
+    "bus": "AAA.1268",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:25"
+   },
+   "masuk": {
+    "t": "08:32"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:06",
+    "bus": "AAA.6636",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:24"
+   },
+   "motorPulang": {
+    "t": "18:31",
+    "odo": 9294.8
+   },
+   "tiba": {
+    "t": "19:07",
+    "odo": 9307.6
+   }
+  },
+  "2026-10-14": {
+   "rumah": {
+    "t": "06:11",
+    "odo": 9307.6
+   },
+   "singgah": {
+    "t": "06:28",
+    "odo": 9312.6
+   },
+   "parkir": {
+    "t": "06:53",
+    "odo": 9320.2
+   },
+   "bisPagi": {
+    "t": "07:17",
+    "bus": "BBB.8145",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:29"
+   },
+   "masuk": {
+    "t": "08:31"
+   },
+   "keluar": {
+    "t": "16:57"
+   },
+   "bisSore": {
+    "t": "17:30",
+    "bus": "AAA.1750",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:31"
+   },
+   "motorPulang": {
+    "t": "18:39",
+    "odo": 9320.2
+   },
+   "tiba": {
+    "t": "19:12",
+    "odo": 9332.9
+   }
+  },
+  "2026-10-15": {
+   "rumah": {
+    "t": "06:52",
+    "odo": 9332.9
+   },
+   "singgah": {
+    "t": "07:04",
+    "odo": 9338.1
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 9346.1
+   },
+   "bisPagi": {
+    "t": "07:56",
+    "bus": "CCC.5798",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:03"
+   },
+   "masuk": {
+    "t": "09:06"
+   },
+   "keluar": {
+    "t": "19:14"
+   },
+   "bisSore": {
+    "t": "19:42",
+    "bus": "BBB.6946",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:54"
+   },
+   "motorPulang": {
+    "t": "21:06",
+    "odo": 9346.1
+   },
+   "tiba": {
+    "t": "21:28",
+    "odo": 9358.4
+   }
+  },
+  "2026-10-16": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 9361.9
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:20",
+    "odo": 9373.6
+   },
+   "bisPagi": {
+    "t": "07:39",
+    "bus": "BBB.2646",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:43"
+   },
+   "masuk": {
+    "t": "08:50"
+   },
+   "keluar": {
+    "t": "17:51"
+   },
+   "bisSore": {
+    "t": "17:55",
+    "bus": "AAA.5842",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:52"
+   },
+   "motorPulang": {
+    "t": "19:01",
+    "odo": 9373.6
+   },
+   "tiba": {
+    "t": "19:31",
+    "odo": 9386.2
+   }
+  },
+  "2026-10-17": {
+   "rumah": {
+    "t": "07:55",
+    "odo": 9386.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:26",
+    "odo": 9398.0
+   },
+   "bisPagi": {
+    "t": "08:47",
+    "bus": "AAA.7940",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:27"
+   },
+   "masuk": {
+    "t": "09:31"
+   },
+   "keluar": {
+    "t": "13:31"
+   },
+   "bisSore": {
+    "t": "13:44",
+    "bus": "AAA.4254",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "14:40"
+   },
+   "motorPulang": {
+    "t": "14:50",
+    "odo": 9398.0
+   },
+   "tiba": {
+    "t": "15:13",
+    "odo": 9410.4
+   }
+  },
+  "2026-10-19": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 9426.7
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 9431.8
+   },
+   "parkir": {
+    "t": "07:24",
+    "odo": 9439.8
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "AAA.1659",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:54"
+   },
+   "masuk": {
+    "t": "08:57"
+   },
+   "keluar": {
+    "t": "17:31"
+   },
+   "bisSore": {
+    "t": "17:51",
+    "bus": "AAA.3876",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:49"
+   },
+   "motorPulang": {
+    "t": "18:53",
+    "odo": 9439.8
+   },
+   "tiba": {
+    "t": "19:25",
+    "odo": 9452.6
+   }
+  },
+  "2026-10-20": {
+   "rumah": {
+    "t": "06:36",
+    "odo": 9452.6
+   },
+   "singgah": {
+    "t": "06:55",
+    "odo": 9458.0
+   },
+   "parkir": {
+    "t": "07:19",
+    "odo": 9466.0
+   },
+   "bisPagi": {
+    "t": "07:36",
+    "bus": "CCC.8779",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:58"
+   },
+   "masuk": {
+    "t": "09:03"
+   },
+   "keluar": {
+    "t": "18:30"
+   },
+   "bisSore": {
+    "t": "18:43",
+    "bus": "BBB.7406",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:48"
+   },
+   "motorPulang": {
+    "t": "19:52",
+    "odo": 9466.0
+   },
+   "tiba": {
+    "t": "20:20",
+    "odo": 9478.7
+   }
+  },
+  "2026-10-21": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 9478.7
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 9483.8
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 9492.0
+   },
+   "bisPagi": {
+    "t": "07:54",
+    "bus": "AAA.7105",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "17:33"
+   },
+   "bisSore": {
+    "t": "18:15",
+    "bus": "AAA.7182",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:28"
+   },
+   "motorPulang": {
+    "t": "19:32",
+    "odo": 9492.0
+   },
+   "tiba": {
+    "t": "19:58",
+    "odo": 9504.4
+   }
+  },
+  "2026-10-22": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 9505.5
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 9510.6
+   },
+   "parkir": {
+    "t": "07:33",
+    "odo": 9518.7
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "BBB.4338",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:55"
+   },
+   "masuk": {
+    "t": "08:58"
+   },
+   "keluar": {
+    "t": "18:02"
+   },
+   "bisSore": {
+    "t": "18:07",
+    "bus": "BBB.6762",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:34"
+   },
+   "motorPulang": {
+    "t": "19:44",
+    "odo": 9518.7
+   },
+   "tiba": {
+    "t": "20:22",
+    "odo": 9531.1
+   }
+  },
+  "2026-10-23": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 9534.6
+   },
+   "singgah": {
+    "t": "07:01",
+    "odo": 9540.0
+   },
+   "parkir": {
+    "t": "07:28",
+    "odo": 9548.1
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "AAA.5288",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:52"
+   },
+   "masuk": {
+    "t": "08:56"
+   },
+   "keluar": {
+    "t": "17:42"
+   },
+   "bisSore": {
+    "t": "17:55",
+    "bus": "AAA.2615",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:55"
+   },
+   "motorPulang": {
+    "t": "19:05",
+    "odo": 9548.1
+   },
+   "tiba": {
+    "t": "19:36",
+    "odo": 9560.6
+   }
+  },
+  "2026-10-26": {
+   "rumah": {
+    "t": "06:51",
+    "odo": 9582.2
+   },
+   "singgah": {
+    "t": "07:08",
+    "odo": 9587.4
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 9595.3
+   },
+   "bisPagi": {
+    "t": "07:54",
+    "bus": "BBB.7396",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:03"
+   },
+   "masuk": {
+    "t": "09:07"
+   },
+   "keluar": {
+    "t": "18:24"
+   },
+   "bisSore": {
+    "t": "19:02",
+    "bus": "AAA.6134",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:09"
+   },
+   "motorPulang": {
+    "t": "20:13",
+    "odo": 9595.3
+   },
+   "tiba": {
+    "t": "20:42",
+    "odo": 9608.0
+   }
+  },
+  "2026-10-27": {
+   "rumah": {
+    "t": "07:10",
+    "odo": 9608.0
+   },
+   "singgah": {
+    "t": "07:31",
+    "odo": 9613.1
+   },
+   "parkir": {
+    "t": "07:56",
+    "odo": 9621.0
+   },
+   "bisPagi": {
+    "t": "08:14",
+    "bus": "ZZZ.3035",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:14"
+   },
+   "masuk": {
+    "t": "09:19"
+   },
+   "keluar": {
+    "t": "18:10"
+   },
+   "bisSore": {
+    "t": "18:32",
+    "bus": "BBB.5740",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:48"
+   },
+   "motorPulang": {
+    "t": "19:55",
+    "odo": 9621.0
+   },
+   "tiba": {
+    "t": "20:19",
+    "odo": 9633.1
+   }
+  },
+  "2026-10-28": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "17:28"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-10-29": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 9636.1
+   },
+   "singgah": {
+    "t": "06:52",
+    "odo": 9641.2
+   },
+   "parkir": {
+    "t": "07:12",
+    "odo": 9649.1
+   },
+   "bisPagi": {
+    "t": "07:22",
+    "bus": "AAA.3124",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:15"
+   },
+   "masuk": {
+    "t": "08:18"
+   },
+   "keluar": {
+    "t": "18:12"
+   },
+   "bisSore": {
+    "t": "18:28",
+    "bus": "ZZZ.5704",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:41"
+   },
+   "motorPulang": {
+    "t": "19:56",
+    "odo": 9649.1
+   },
+   "tiba": {
+    "t": "20:29",
+    "odo": 9661.6
+   }
+  },
+  "2026-10-30": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 9661.6
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 9667.1
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 9675.1
+   },
+   "bisPagi": {
+    "t": "07:53",
+    "bus": "BBB.9320",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:48"
+   },
+   "keluar": {
+    "t": "18:49"
+   },
+   "bisSore": {
+    "t": "19:09",
+    "bus": "AAA.9766",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "20:07"
+   },
+   "motorPulang": {
+    "t": "20:10",
+    "odo": 9675.1
+   },
+   "tiba": {
+    "t": "20:40",
+    "odo": 9687.4
+   }
+  },
+  "2026-11-02": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 9705.2
+   },
+   "singgah": {
+    "t": "07:02",
+    "odo": 9710.3
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 9718.1
+   },
+   "bisPagi": {
+    "t": "07:35",
+    "bus": "ZZZ.5045",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:47"
+   },
+   "masuk": {
+    "t": "08:50"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:15",
+    "bus": "AAA.7738",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:20"
+   },
+   "motorPulang": {
+    "t": "18:26",
+    "odo": 9718.1
+   },
+   "tiba": {
+    "t": "18:59",
+    "odo": 9730.8
+   }
+  },
+  "2026-11-03": {
+   "rumah": {
+    "t": "06:51",
+    "odo": 9732.7
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 9738.0
+   },
+   "parkir": {
+    "t": "07:27",
+    "odo": 9745.8
+   },
+   "bisPagi": {
+    "t": "07:46",
+    "bus": "CCC.5343",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:57"
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "17:20"
+   },
+   "bisSore": {
+    "t": "17:43",
+    "bus": "BBB.5969",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:59"
+   },
+   "motorPulang": {
+    "t": "19:10",
+    "odo": 9745.8
+   },
+   "tiba": {
+    "t": "19:41",
+    "odo": 9758.2
+   }
+  },
+  "2026-11-04": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 9758.2
+   },
+   "singgah": {
+    "t": "07:03",
+    "odo": 9763.6
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 9771.7
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.2515",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:39"
+   },
+   "masuk": {
+    "t": "08:44"
+   },
+   "keluar": {
+    "t": "17:26"
+   },
+   "bisSore": {
+    "t": "17:47",
+    "bus": "BBB.6662",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:00"
+   },
+   "motorPulang": {
+    "t": "19:05",
+    "odo": 9771.7
+   },
+   "tiba": {
+    "t": "19:32",
+    "odo": 9783.9
+   }
+  },
+  "2026-11-05": {
+   "rumah": {
+    "t": "06:40",
+    "odo": 9784.2
+   },
+   "singgah": {
+    "t": "07:01",
+    "odo": 9789.5
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 9797.4
+   },
+   "bisPagi": {
+    "t": "07:40",
+    "bus": "CCC.4743",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:35"
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "17:22"
+   },
+   "bisSore": {
+    "t": "17:40",
+    "bus": "BBB.8833",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:30"
+   },
+   "motorPulang": {
+    "t": "18:38",
+    "odo": 9797.4
+   },
+   "tiba": {
+    "t": "19:01",
+    "odo": 9809.9
+   }
+  },
+  "2026-11-06": {
+   "rumah": {
+    "t": "07:58",
+    "odo": 9812.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:29",
+    "odo": 9824.1
+   },
+   "bisPagi": {
+    "t": "08:50",
+    "bus": "BBB.9188",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:48"
+   },
+   "masuk": {
+    "t": "09:54"
+   },
+   "keluar": {
+    "t": "19:31"
+   },
+   "bisSore": {
+    "t": "19:48",
+    "bus": "AAA.5940",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:55"
+   },
+   "motorPulang": {
+    "t": "21:02",
+    "odo": 9824.1
+   },
+   "tiba": {
+    "t": "21:43",
+    "odo": 9836.8
+   }
+  },
+  "2026-11-09": {
+   "rumah": {
+    "t": "06:44",
+    "odo": 9858.1
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 9863.2
+   },
+   "parkir": {
+    "t": "07:29",
+    "odo": 9871.3
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "BBB.1620",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:52"
+   },
+   "keluar": {
+    "t": "16:53"
+   },
+   "bisSore": {
+    "t": "17:01",
+    "bus": "BBB.3078",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:00"
+   },
+   "motorPulang": {
+    "t": "18:07",
+    "odo": 9871.3
+   },
+   "tiba": {
+    "t": "18:39",
+    "odo": 9883.4
+   }
+  },
+  "2026-11-10": {
+   "rumah": {
+    "t": "06:32",
+    "odo": 9885.0
+   },
+   "singgah": {
+    "t": "06:51",
+    "odo": 9890.3
+   },
+   "parkir": {
+    "t": "07:15",
+    "odo": 9898.0
+   },
+   "bisPagi": {
+    "t": "07:22",
+    "bus": "AAA.6817",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:33"
+   },
+   "masuk": {
+    "t": "08:39"
+   },
+   "keluar": {
+    "t": "16:54"
+   },
+   "bisSore": {
+    "t": "17:14",
+    "bus": "AAA.3112",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:19"
+   },
+   "motorPulang": {
+    "t": "18:25",
+    "odo": 9898.0
+   },
+   "tiba": {
+    "t": "19:08",
+    "odo": 9910.3
+   }
+  },
+  "2026-11-11": {
+   "rumah": {
+    "t": "06:26",
+    "odo": 9910.3
+   },
+   "singgah": {
+    "t": "06:44",
+    "odo": 9915.5
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 9923.1
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "BBB.9775",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:41"
+   },
+   "masuk": {
+    "t": "08:43"
+   },
+   "keluar": {
+    "t": "17:29"
+   },
+   "bisSore": {
+    "t": "17:43",
+    "bus": "AAA.1658",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:48"
+   },
+   "motorPulang": {
+    "t": "18:54",
+    "odo": 9923.1
+   },
+   "tiba": {
+    "t": "19:31",
+    "odo": 9935.3
+   }
+  },
+  "2026-11-12": {
+   "rumah": {
+    "t": "06:50",
+    "odo": 9938.0
+   },
+   "singgah": {
+    "t": "07:09",
+    "odo": 9943.3
+   },
+   "parkir": {
+    "t": "07:30",
+    "odo": 9951.1
+   },
+   "bisPagi": {
+    "t": "07:55",
+    "bus": "AAA.4540",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:09"
+   },
+   "masuk": {
+    "t": "09:12"
+   },
+   "keluar": {
+    "t": "18:18"
+   },
+   "bisSore": {
+    "t": "18:46",
+    "bus": "BBB.1255",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:59"
+   },
+   "motorPulang": {
+    "t": "20:08",
+    "odo": 9951.1
+   },
+   "tiba": {
+    "t": "20:45",
+    "odo": 9963.8
+   }
+  },
+  "2026-11-13": {
+   "rumah": {
+    "t": "06:43",
+    "odo": 9966.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:13",
+    "odo": 9978.1
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.9596",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:23"
+   },
+   "masuk": {
+    "t": "08:29"
+   },
+   "keluar": {
+    "t": "17:44"
+   },
+   "bisSore": {
+    "t": "17:48",
+    "bus": "AAA.8506",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:08"
+   },
+   "motorPulang": {
+    "t": "19:19",
+    "odo": 9978.1
+   },
+   "tiba": {
+    "t": "19:43",
+    "odo": 9990.8
+   }
+  },
+  "2026-11-16": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 9990.8
+   },
+   "singgah": {
+    "t": "06:59",
+    "odo": 9996.2
+   },
+   "parkir": {
+    "t": "07:37",
+    "odo": 10004.0
+   },
+   "bisPagi": {
+    "t": "07:53",
+    "bus": "BBB.4549",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:51"
+   },
+   "masuk": {
+    "t": "08:55"
+   },
+   "keluar": {
+    "t": "17:00"
+   },
+   "bisSore": {
+    "t": "17:37",
+    "bus": "BBB.1731",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:55"
+   },
+   "motorPulang": {
+    "t": "19:05",
+    "odo": 10004.0
+   },
+   "tiba": {
+    "t": "19:37",
+    "odo": 10016.7
+   }
+  },
+  "2026-11-17": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "09:01"
+   },
+   "keluar": {
+    "t": "17:36"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-11-18": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:33"
+   },
+   "keluar": {
+    "t": "18:07"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-11-19": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:25"
+   },
+   "keluar": {
+    "t": "17:10"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-11-20": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 10018.0
+   },
+   "singgah": {
+    "t": "06:49",
+    "odo": 10023.4
+   },
+   "parkir": {
+    "t": "07:12",
+    "odo": 10031.5
+   },
+   "bisPagi": {
+    "t": "07:36",
+    "bus": "CCC.5727",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:46"
+   },
+   "keluar": {
+    "t": "17:42"
+   },
+   "bisSore": {
+    "t": "18:08",
+    "bus": "AAA.1341",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:18"
+   },
+   "motorPulang": {
+    "t": "19:29",
+    "odo": 10031.5
+   },
+   "tiba": {
+    "t": "20:01",
+    "odo": 10044.3
+   }
+  },
+  "2026-11-23": {
+   "rumah": {
+    "t": "06:57",
+    "odo": 10052.4
+   },
+   "singgah": {
+    "t": "07:18",
+    "odo": 10057.5
+   },
+   "parkir": {
+    "t": "07:47",
+    "odo": 10065.5
+   },
+   "bisPagi": {
+    "t": "07:58",
+    "bus": "AAA.5941",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "09:05"
+   },
+   "masuk": {
+    "t": "09:10"
+   },
+   "keluar": {
+    "t": "18:43"
+   },
+   "bisSore": {
+    "t": "19:04",
+    "bus": "BBB.1926",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:05"
+   },
+   "motorPulang": {
+    "t": "20:08",
+    "odo": 10065.5
+   },
+   "tiba": {
+    "t": "20:38",
+    "odo": 10078.3
+   }
+  },
+  "2026-11-24": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 10078.3
+   },
+   "singgah": {
+    "t": "07:04",
+    "odo": 10083.3
+   },
+   "parkir": {
+    "t": "07:27",
+    "odo": 10090.9
+   },
+   "bisPagi": {
+    "t": "07:38",
+    "bus": "ZZZ.5082",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:46"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:26"
+   },
+   "bisSore": {
+    "t": "17:41",
+    "bus": "ZZZ.7446",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:47"
+   },
+   "motorPulang": {
+    "t": "18:54",
+    "odo": 10090.9
+   },
+   "tiba": {
+    "t": "19:26",
+    "odo": 10103.0
+   }
+  },
+  "2026-11-25": {
+   "rumah": {
+    "t": "06:35",
+    "odo": 10103.0
+   },
+   "singgah": {
+    "t": "06:55",
+    "odo": 10108.1
+   },
+   "parkir": {
+    "t": "07:23",
+    "odo": 10116.2
+   },
+   "bisPagi": {
+    "t": "07:36",
+    "bus": "AAA.9163",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:40"
+   },
+   "masuk": {
+    "t": "08:46"
+   },
+   "keluar": {
+    "t": "18:13"
+   },
+   "bisSore": {
+    "t": "18:46",
+    "bus": "AAA.3231",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "20:01"
+   },
+   "motorPulang": {
+    "t": "20:12",
+    "odo": 10116.2
+   },
+   "tiba": {
+    "t": "20:41",
+    "odo": 10129.0
+   }
+  },
+  "2026-11-26": {
+   "rumah": {
+    "t": "06:58",
+    "odo": 10129.0
+   },
+   "singgah": {
+    "t": "07:13",
+    "odo": 10134.2
+   },
+   "parkir": {
+    "t": "07:39",
+    "odo": 10142.1
+   },
+   "bisPagi": {
+    "t": "07:53",
+    "bus": "AAA.3451",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:52"
+   },
+   "masuk": {
+    "t": "08:59"
+   },
+   "keluar": {
+    "t": "16:56"
+   },
+   "bisSore": {
+    "t": "17:06",
+    "bus": "AAA.1522",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:16"
+   },
+   "motorPulang": {
+    "t": "18:19",
+    "odo": 10142.1
+   },
+   "tiba": {
+    "t": "18:48",
+    "odo": 10154.9
+   }
+  },
+  "2026-11-27": {
+   "rumah": {
+    "t": "06:53",
+    "odo": 10157.8
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 10162.9
+   },
+   "parkir": {
+    "t": "07:34",
+    "odo": 10170.8
+   },
+   "bisPagi": {
+    "t": "07:57",
+    "bus": "BBB.7109",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:59"
+   },
+   "masuk": {
+    "t": "09:04"
+   },
+   "keluar": {
+    "t": "17:12"
+   },
+   "bisSore": {
+    "t": "17:22",
+    "bus": "BBB.9786",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:39"
+   },
+   "motorPulang": {
+    "t": "18:48",
+    "odo": 10170.8
+   },
+   "tiba": {
+    "t": "19:21",
+    "odo": 10183.3
+   }
+  },
+  "2026-11-28": {
+   "rumah": {
+    "t": "07:53",
+    "odo": 10183.3
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "08:28",
+    "odo": 10194.6
+   },
+   "bisPagi": {
+    "t": "08:36",
+    "bus": "AAA.7797",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:19"
+   },
+   "masuk": {
+    "t": "09:27"
+   },
+   "keluar": {
+    "t": "13:47"
+   },
+   "bisSore": {
+    "t": "13:58",
+    "bus": "ZZZ.5324",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "14:58"
+   },
+   "motorPulang": {
+    "t": "15:06",
+    "odo": 10194.6
+   },
+   "tiba": {
+    "t": "15:32",
+    "odo": 10206.7
+   }
+  },
+  "2026-11-30": {
+   "rumah": {
+    "t": "06:49",
+    "odo": 10208.8
+   },
+   "singgah": {
+    "t": "07:02",
+    "odo": 10214.3
+   },
+   "parkir": {
+    "t": "07:23",
+    "odo": 10222.1
+   },
+   "bisPagi": {
+    "t": "07:44",
+    "bus": "AAA.5162",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:53"
+   },
+   "masuk": {
+    "t": "08:55"
+   },
+   "keluar": {
+    "t": "18:09"
+   },
+   "bisSore": {
+    "t": "18:23",
+    "bus": "BBB.8841",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:17"
+   },
+   "motorPulang": {
+    "t": "19:22",
+    "odo": 10222.1
+   },
+   "tiba": {
+    "t": "19:48",
+    "odo": 10234.5
+   }
+  },
+  "2026-12-01": {
+   "rumah": {
+    "t": "07:06",
+    "odo": 10237.5
+   },
+   "singgah": {
+    "t": "07:27",
+    "odo": 10242.6
+   },
+   "parkir": {
+    "t": "07:49",
+    "odo": 10250.5
+   },
+   "bisPagi": {
+    "t": "07:54",
+    "bus": "BBB.7375",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:58"
+   },
+   "masuk": {
+    "t": "09:01"
+   },
+   "keluar": {
+    "t": "16:58"
+   },
+   "bisSore": {
+    "t": "17:18",
+    "bus": "BBB.7757",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:25"
+   },
+   "motorPulang": {
+    "t": "18:35",
+    "odo": 10250.5
+   },
+   "tiba": {
+    "t": "19:02",
+    "odo": 10263.0
+   }
+  },
+  "2026-12-02": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:43"
+   },
+   "keluar": {
+    "t": "17:47"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-12-03": {
+   "rumah": {
+    "skip": true
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "skip": true
+   },
+   "bisPagi": {
+    "skip": true
+   },
+   "halteKantor": {
+    "skip": true
+   },
+   "masuk": {
+    "t": "08:35"
+   },
+   "keluar": {
+    "t": "17:04"
+   },
+   "bisSore": {
+    "skip": true
+   },
+   "halteAsal": {
+    "skip": true
+   },
+   "motorPulang": {
+    "skip": true
+   },
+   "tiba": {
+    "skip": true
+   }
+  },
+  "2026-12-04": {
+   "rumah": {
+    "t": "06:34",
+    "odo": 10264.1
+   },
+   "singgah": {
+    "t": "06:53",
+    "odo": 10269.4
+   },
+   "parkir": {
+    "t": "07:24",
+    "odo": 10277.3
+   },
+   "bisPagi": {
+    "t": "07:51",
+    "bus": "BBB.3816",
+    "route": "2",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:07"
+   },
+   "masuk": {
+    "t": "09:12"
+   },
+   "keluar": {
+    "t": "18:20"
+   },
+   "bisSore": {
+    "t": "18:44",
+    "bus": "AAA.1496",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:01"
+   },
+   "motorPulang": {
+    "t": "20:06",
+    "odo": 10277.3
+   },
+   "tiba": {
+    "t": "20:41",
+    "odo": 10289.7
+   }
+  },
+  "2026-12-07": {
+   "rumah": {
+    "t": "06:36",
+    "odo": 10303.7
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:13",
+    "odo": 10315.6
+   },
+   "bisPagi": {
+    "t": "07:19",
+    "bus": "AAA.4797",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:32"
+   },
+   "masuk": {
+    "t": "08:37"
+   },
+   "keluar": {
+    "t": "17:09"
+   },
+   "bisSore": {
+    "t": "17:19",
+    "bus": "CCC.3832",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:37"
+   },
+   "motorPulang": {
+    "t": "18:43",
+    "odo": 10315.6
+   },
+   "tiba": {
+    "t": "19:11",
+    "odo": 10328.4
+   }
+  },
+  "2026-12-08": {
+   "rumah": {
+    "t": "06:52",
+    "odo": 10329.5
+   },
+   "singgah": {
+    "t": "07:13",
+    "odo": 10334.9
+   },
+   "parkir": {
+    "t": "07:38",
+    "odo": 10343.0
+   },
+   "bisPagi": {
+    "t": "07:52",
+    "bus": "CCC.3611",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:08"
+   },
+   "masuk": {
+    "t": "09:10"
+   },
+   "keluar": {
+    "t": "18:53"
+   },
+   "bisSore": {
+    "t": "19:25",
+    "bus": "BBB.9660",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:35"
+   },
+   "motorPulang": {
+    "t": "20:41",
+    "odo": 10343.0
+   },
+   "tiba": {
+    "t": "21:08",
+    "odo": 10355.4
+   }
+  },
+  "2026-12-09": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 10356.4
+   },
+   "singgah": {
+    "t": "07:00",
+    "odo": 10361.6
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 10369.2
+   },
+   "bisPagi": {
+    "t": "07:31",
+    "bus": "BBB.5911",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:48"
+   },
+   "keluar": {
+    "t": "17:40"
+   },
+   "bisSore": {
+    "t": "17:44",
+    "bus": "BBB.5191",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:43"
+   },
+   "motorPulang": {
+    "t": "18:52",
+    "odo": 10369.2
+   },
+   "tiba": {
+    "t": "19:17",
+    "odo": 10381.6
+   }
+  },
+  "2026-12-10": {
+   "rumah": {
+    "t": "06:33",
+    "odo": 10381.6
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:02",
+    "odo": 10393.4
+   },
+   "bisPagi": {
+    "t": "07:23",
+    "bus": "AAA.6873",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:23"
+   },
+   "masuk": {
+    "t": "08:29"
+   },
+   "keluar": {
+    "t": "18:41"
+   },
+   "bisSore": {
+    "t": "19:00",
+    "bus": "AAA.7571",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:52"
+   },
+   "motorPulang": {
+    "t": "19:55",
+    "odo": 10393.4
+   },
+   "tiba": {
+    "t": "20:27",
+    "odo": 10405.7
+   }
+  },
+  "2026-12-11": {
+   "rumah": {
+    "t": "07:00",
+    "odo": 10405.7
+   },
+   "singgah": {
+    "t": "07:22",
+    "odo": 10411.1
+   },
+   "parkir": {
+    "t": "07:48",
+    "odo": 10418.9
+   },
+   "bisPagi": {
+    "t": "07:57",
+    "bus": "AAA.7136",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:01"
+   },
+   "masuk": {
+    "t": "09:03"
+   },
+   "keluar": {
+    "t": "18:44"
+   },
+   "bisSore": {
+    "t": "19:05",
+    "bus": "BBB.3718",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "20:19"
+   },
+   "motorPulang": {
+    "t": "20:27",
+    "odo": 10418.9
+   },
+   "tiba": {
+    "t": "20:58",
+    "odo": 10431.5
+   }
+  },
+  "2026-12-14": {
+   "rumah": {
+    "t": "06:42",
+    "odo": 10445.7
+   },
+   "singgah": {
+    "t": "06:56",
+    "odo": 10451.1
+   },
+   "parkir": {
+    "t": "07:17",
+    "odo": 10459.0
+   },
+   "bisPagi": {
+    "t": "07:30",
+    "bus": "AAA.8596",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:51"
+   },
+   "masuk": {
+    "t": "08:53"
+   },
+   "keluar": {
+    "t": "16:48"
+   },
+   "bisSore": {
+    "t": "17:07",
+    "bus": "AAA.8612",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:19"
+   },
+   "motorPulang": {
+    "t": "18:22",
+    "odo": 10459.0
+   },
+   "tiba": {
+    "t": "18:49",
+    "odo": 10471.4
+   }
+  },
+  "2026-12-15": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 10474.8
+   },
+   "singgah": {
+    "t": "07:07",
+    "odo": 10480.0
+   },
+   "parkir": {
+    "t": "07:36",
+    "odo": 10488.1
+   },
+   "bisPagi": {
+    "t": "08:04",
+    "bus": "BBB.6218",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:03"
+   },
+   "masuk": {
+    "t": "09:10"
+   },
+   "keluar": {
+    "t": "18:26"
+   },
+   "bisSore": {
+    "t": "18:43",
+    "bus": "BBB.3905",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:59"
+   },
+   "motorPulang": {
+    "t": "20:08",
+    "odo": 10488.1
+   },
+   "tiba": {
+    "t": "20:30",
+    "odo": 10500.4
+   }
+  },
+  "2026-12-16": {
+   "rumah": {
+    "t": "06:41",
+    "odo": 10502.4
+   },
+   "singgah": {
+    "t": "06:58",
+    "odo": 10507.6
+   },
+   "parkir": {
+    "t": "07:22",
+    "odo": 10515.2
+   },
+   "bisPagi": {
+    "t": "07:35",
+    "bus": "AAA.1790",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:47"
+   },
+   "masuk": {
+    "t": "08:49"
+   },
+   "keluar": {
+    "t": "17:01"
+   },
+   "bisSore": {
+    "t": "17:17",
+    "bus": "CCC.9247",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "18:24"
+   },
+   "motorPulang": {
+    "t": "18:29",
+    "odo": 10515.2
+   },
+   "tiba": {
+    "t": "19:02",
+    "odo": 10527.7
+   }
+  },
+  "2026-12-17": {
+   "rumah": {
+    "t": "06:31",
+    "odo": 10530.6
+   },
+   "singgah": {
+    "t": "06:46",
+    "odo": 10536.1
+   },
+   "parkir": {
+    "t": "07:09",
+    "odo": 10543.8
+   },
+   "bisPagi": {
+    "t": "07:24",
+    "bus": "AAA.8652",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:30"
+   },
+   "masuk": {
+    "t": "08:34"
+   },
+   "keluar": {
+    "t": "17:52"
+   },
+   "bisSore": {
+    "t": "17:58",
+    "bus": "BBB.4473",
+    "route": "1B",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "19:07"
+   },
+   "motorPulang": {
+    "t": "19:18",
+    "odo": 10543.8
+   },
+   "tiba": {
+    "t": "19:51",
+    "odo": 10556.6
+   }
+  },
+  "2026-12-18": {
+   "rumah": {
+    "t": "06:48",
+    "odo": 10559.8
+   },
+   "singgah": {
+    "t": "07:05",
+    "odo": 10564.9
+   },
+   "parkir": {
+    "t": "07:26",
+    "odo": 10573.1
+   },
+   "bisPagi": {
+    "t": "07:32",
+    "bus": "ZZZ.7500",
+    "route": "1B",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "08:45"
+   },
+   "masuk": {
+    "t": "08:51"
+   },
+   "keluar": {
+    "t": "17:06"
+   },
+   "bisSore": {
+    "t": "17:11",
+    "bus": "BBB.6409",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "18:08"
+   },
+   "motorPulang": {
+    "t": "18:17",
+    "odo": 10573.1
+   },
+   "tiba": {
+    "t": "18:46",
+    "odo": 10585.3
+   }
+  },
+  "2026-12-21": {
+   "rumah": {
+    "t": "06:47",
+    "odo": 10595.0
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:25",
+    "odo": 10606.8
+   },
+   "bisPagi": {
+    "t": "07:43",
+    "bus": "CCC.9715",
+    "route": "1A",
+    "seat": 0
+   },
+   "halteKantor": {
+    "t": "08:44"
+   },
+   "masuk": {
+    "t": "08:50"
+   },
+   "keluar": {
+    "t": "17:56"
+   },
+   "bisSore": {
+    "t": "18:00",
+    "bus": "ZZZ.6181",
+    "route": "2",
+    "seat": 1
+   },
+   "halteAsal": {
+    "t": "19:06"
+   },
+   "motorPulang": {
+    "t": "19:14",
+    "odo": 10606.8
+   },
+   "tiba": {
+    "t": "19:48",
+    "odo": 10619.2
+   }
+  },
+  "2026-12-22": {
+   "rumah": {
+    "t": "07:32",
+    "odo": 10619.2
+   },
+   "singgah": {
+    "skip": true
+   },
+   "parkir": {
+    "t": "07:58",
+    "odo": 10630.7
+   },
+   "bisPagi": {
+    "t": "08:18",
+    "bus": "AAA.2054",
+    "route": "1A",
+    "seat": 1
+   },
+   "halteKantor": {
+    "t": "09:29"
+   },
+   "masuk": {
+    "t": "09:35"
+   },
+   "keluar": {
+    "t": "18:48"
+   },
+   "bisSore": {
+    "t": "19:15",
+    "bus": "AAA.2466",
+    "route": "2",
+    "seat": 0
+   },
+   "halteAsal": {
+    "t": "20:24"
+   },
+   "motorPulang": {
+    "t": "20:34",
+    "odo": 10630.7
+   },
+   "tiba": {
+    "t": "21:04",
+    "odo": 10643.0
+   }
+  }
+ },
+ "fuel": [
+  {
+   "id": 1,
+   "d": "2026-01-07",
+   "v": "Motor A",
+   "odo": 4594.1,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 37000,
+   "liter": 3.7,
+   "full": true
+  },
+  {
+   "id": 2,
+   "d": "2026-01-10",
+   "v": "Motor B",
+   "odo": 6256.0,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 41000,
+   "liter": 3.25,
+   "full": true
+  },
+  {
+   "id": 3,
+   "d": "2026-01-14",
+   "v": "Motor A",
+   "odo": 4734.8,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 18500,
+   "liter": 1.85,
+   "full": false
+  },
+  {
+   "id": 4,
+   "d": "2026-01-15",
+   "v": "Motor A",
+   "odo": 4766.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 21500,
+   "liter": 2.15,
+   "full": true
+  },
+  {
+   "id": 5,
+   "d": "2026-01-17",
+   "v": "Mobil",
+   "odo": 27509.3,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 345000,
+   "liter": 27.38,
+   "full": true
+  },
+  {
+   "id": 6,
+   "d": "2026-01-27",
+   "v": "Motor A",
+   "odo": 4911.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 37000,
+   "liter": 3.7,
+   "full": true
+  },
+  {
+   "id": 7,
+   "d": "2026-02-02",
+   "v": "Motor A",
+   "odo": 5048.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 17500,
+   "liter": 1.75,
+   "full": false
+  },
+  {
+   "id": 8,
+   "d": "2026-02-03",
+   "v": "Motor A",
+   "odo": 5082.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 26000,
+   "liter": 2.6,
+   "full": true
+  },
+  {
+   "id": 9,
+   "d": "2026-02-08",
+   "v": "Motor B",
+   "odo": 6368.7,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 26000,
+   "liter": 2.6,
+   "full": true
+  },
+  {
+   "id": 10,
+   "d": "2026-02-12",
+   "v": "Motor A",
+   "odo": 5253.9,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 43000,
+   "liter": 4.3,
+   "full": true
+  },
+  {
+   "id": 11,
+   "d": "2026-02-14",
+   "v": "Mobil",
+   "odo": 27800.1,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 355000,
+   "liter": 28.17,
+   "full": true
+  },
+  {
+   "id": 12,
+   "d": "2026-02-22",
+   "v": "Motor A",
+   "odo": 5377.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 17000,
+   "liter": 1.7,
+   "full": false
+  },
+  {
+   "id": 13,
+   "d": "2026-02-23",
+   "v": "Motor A",
+   "odo": 5412.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 22500,
+   "liter": 2.25,
+   "full": true
+  },
+  {
+   "id": 14,
+   "d": "2026-02-28",
+   "v": "Motor B",
+   "odo": 6511.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 31000,
+   "liter": 3.1,
+   "full": true
+  },
+  {
+   "id": 15,
+   "d": "2026-03-04",
+   "v": "Motor A",
+   "odo": 5552.9,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33500,
+   "liter": 3.35,
+   "full": true
+  },
+  {
+   "id": 16,
+   "d": "2026-03-12",
+   "v": "Motor A",
+   "odo": 5723.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 42500,
+   "liter": 4.25,
+   "full": true
+  },
+  {
+   "id": 17,
+   "d": "2026-03-20",
+   "v": "Mobil",
+   "odo": 28098.6,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 375000,
+   "liter": 29.76,
+   "full": true
+  },
+  {
+   "id": 18,
+   "d": "2026-03-21",
+   "v": "Motor B",
+   "odo": 6642.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 30000,
+   "liter": 3.0,
+   "full": true
+  },
+  {
+   "id": 19,
+   "d": "2026-03-26",
+   "v": "Motor A",
+   "odo": 5865.1,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 20000,
+   "liter": 2.0,
+   "full": false
+  },
+  {
+   "id": 20,
+   "d": "2026-03-27",
+   "v": "Motor A",
+   "odo": 5898.2,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 24500,
+   "liter": 2.45,
+   "full": true
+  },
+  {
+   "id": 21,
+   "d": "2026-04-05",
+   "v": "Motor A",
+   "odo": 6009.1,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 28500,
+   "liter": 2.85,
+   "full": true
+  },
+  {
+   "id": 22,
+   "d": "2026-04-10",
+   "v": "Motor A",
+   "odo": 6146.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 19500,
+   "liter": 1.95,
+   "full": false
+  },
+  {
+   "id": 23,
+   "d": "2026-04-11",
+   "v": "Motor A",
+   "odo": 6158.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 15500,
+   "liter": 1.55,
+   "full": true
+  },
+  {
+   "id": 24,
+   "d": "2026-04-18",
+   "v": "Motor B",
+   "odo": 6757.1,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 34000,
+   "liter": 2.7,
+   "full": true
+  },
+  {
+   "id": 25,
+   "d": "2026-04-24",
+   "v": "Motor A",
+   "odo": 6307.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 34500,
+   "liter": 3.45,
+   "full": true
+  },
+  {
+   "id": 26,
+   "d": "2026-04-26",
+   "v": "Mobil",
+   "odo": 28438.5,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 455000,
+   "liter": 36.11,
+   "full": true
+  },
+  {
+   "id": 27,
+   "d": "2026-05-01",
+   "v": "Motor A",
+   "odo": 6436.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 17500,
+   "liter": 1.75,
+   "full": false
+  },
+  {
+   "id": 28,
+   "d": "2026-05-03",
+   "v": "Motor A",
+   "odo": 6454.2,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 17000,
+   "liter": 1.7,
+   "full": true
+  },
+  {
+   "id": 29,
+   "d": "2026-05-09",
+   "v": "Motor A",
+   "odo": 6590.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33000,
+   "liter": 3.3,
+   "full": true
+  },
+  {
+   "id": 30,
+   "d": "2026-05-16",
+   "v": "Motor A",
+   "odo": 6707.9,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 27000,
+   "liter": 2.7,
+   "full": true
+  },
+  {
+   "id": 31,
+   "d": "2026-05-18",
+   "v": "Motor B",
+   "odo": 6883.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 29000,
+   "liter": 2.9,
+   "full": true
+  },
+  {
+   "id": 32,
+   "d": "2026-05-22",
+   "v": "Motor A",
+   "odo": 6842.8,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33000,
+   "liter": 3.3,
+   "full": true
+  },
+  {
+   "id": 33,
+   "d": "2026-06-01",
+   "v": "Mobil",
+   "odo": 28764.3,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 415000,
+   "liter": 32.94,
+   "full": true
+  },
+  {
+   "id": 34,
+   "d": "2026-06-02",
+   "v": "Motor A",
+   "odo": 6977.8,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 34000,
+   "liter": 3.4,
+   "full": true
+  },
+  {
+   "id": 35,
+   "d": "2026-06-07",
+   "v": "Motor B",
+   "odo": 7011.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 30000,
+   "liter": 3.0,
+   "full": true
+  },
+  {
+   "id": 36,
+   "d": "2026-06-08",
+   "v": "Motor A",
+   "odo": 7117.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 35000,
+   "liter": 3.5,
+   "full": true
+  },
+  {
+   "id": 37,
+   "d": "2026-06-21",
+   "v": "Motor A",
+   "odo": 7253.9,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 31500,
+   "liter": 3.15,
+   "full": true
+  },
+  {
+   "id": 38,
+   "d": "2026-06-29",
+   "v": "Motor A",
+   "odo": 7423.1,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 40500,
+   "liter": 4.05,
+   "full": true
+  },
+  {
+   "id": 39,
+   "d": "2026-07-03",
+   "v": "Mobil",
+   "odo": 29076.1,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 375000,
+   "liter": 29.76,
+   "full": true
+  },
+  {
+   "id": 40,
+   "d": "2026-07-04",
+   "v": "Motor B",
+   "odo": 7123.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 26000,
+   "liter": 2.6,
+   "full": true
+  },
+  {
+   "id": 41,
+   "d": "2026-07-08",
+   "v": "Motor A",
+   "odo": 7567.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 35500,
+   "liter": 3.55,
+   "full": true
+  },
+  {
+   "id": 42,
+   "d": "2026-07-16",
+   "v": "Motor A",
+   "odo": 7712.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 34000,
+   "liter": 3.4,
+   "full": true
+  },
+  {
+   "id": 43,
+   "d": "2026-07-25",
+   "v": "Motor A",
+   "odo": 7891.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 45500,
+   "liter": 4.55,
+   "full": true
+  },
+  {
+   "id": 44,
+   "d": "2026-08-01",
+   "v": "Motor A",
+   "odo": 8003.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 27500,
+   "liter": 2.75,
+   "full": true
+  },
+  {
+   "id": 45,
+   "d": "2026-08-04",
+   "v": "Motor B",
+   "odo": 7239.9,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 27000,
+   "liter": 2.7,
+   "full": true
+  },
+  {
+   "id": 46,
+   "d": "2026-08-07",
+   "v": "Motor A",
+   "odo": 8161.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 39500,
+   "liter": 3.95,
+   "full": true
+  },
+  {
+   "id": 47,
+   "d": "2026-08-08",
+   "v": "Mobil",
+   "odo": 29329.3,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 300000,
+   "liter": 23.81,
+   "full": true
+  },
+  {
+   "id": 48,
+   "d": "2026-08-15",
+   "v": "Motor A",
+   "odo": 8320.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 39000,
+   "liter": 3.9,
+   "full": true
+  },
+  {
+   "id": 49,
+   "d": "2026-08-26",
+   "v": "Motor A",
+   "odo": 8476.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 37500,
+   "liter": 3.75,
+   "full": true
+  },
+  {
+   "id": 50,
+   "d": "2026-09-04",
+   "v": "Motor B",
+   "odo": 7371.8,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 30000,
+   "liter": 3.0,
+   "full": true
+  },
+  {
+   "id": 51,
+   "d": "2026-09-05",
+   "v": "Motor A",
+   "odo": 8601.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 29500,
+   "liter": 2.95,
+   "full": true
+  },
+  {
+   "id": 52,
+   "d": "2026-09-08",
+   "v": "Mobil",
+   "odo": 29602.6,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 315000,
+   "liter": 25.0,
+   "full": true
+  },
+  {
+   "id": 53,
+   "d": "2026-09-11",
+   "v": "Motor A",
+   "odo": 8760.7,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 38500,
+   "liter": 3.85,
+   "full": true
+  },
+  {
+   "id": 54,
+   "d": "2026-09-17",
+   "v": "Motor A",
+   "odo": 8908.2,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 36500,
+   "liter": 3.65,
+   "full": true
+  },
+  {
+   "id": 55,
+   "d": "2026-09-23",
+   "v": "Motor B",
+   "odo": 7521.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 34000,
+   "liter": 3.4,
+   "full": true
+  },
+  {
+   "id": 56,
+   "d": "2026-09-29",
+   "v": "Motor A",
+   "odo": 9061.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 36000,
+   "liter": 3.6,
+   "full": true
+  },
+  {
+   "id": 57,
+   "d": "2026-10-04",
+   "v": "Mobil",
+   "odo": 29857.4,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 325000,
+   "liter": 25.79,
+   "full": true
+  },
+  {
+   "id": 58,
+   "d": "2026-10-07",
+   "v": "Motor A",
+   "odo": 9193.7,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 32000,
+   "liter": 3.2,
+   "full": true
+  },
+  {
+   "id": 59,
+   "d": "2026-10-15",
+   "v": "Motor A",
+   "odo": 9351.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 38000,
+   "liter": 3.8,
+   "full": true
+  },
+  {
+   "id": 60,
+   "d": "2026-10-20",
+   "v": "Motor A",
+   "odo": 9474.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 30000,
+   "liter": 3.0,
+   "full": true
+  },
+  {
+   "id": 61,
+   "d": "2026-10-24",
+   "v": "Motor B",
+   "odo": 7647.7,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 37000,
+   "liter": 2.94,
+   "full": true
+  },
+  {
+   "id": 62,
+   "d": "2026-10-27",
+   "v": "Motor A",
+   "odo": 9632.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 37000,
+   "liter": 3.7,
+   "full": true
+  },
+  {
+   "id": 63,
+   "d": "2026-10-31",
+   "v": "Mobil",
+   "odo": 30136.6,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 330000,
+   "liter": 26.19,
+   "full": true
+  },
+  {
+   "id": 64,
+   "d": "2026-11-04",
+   "v": "Motor A",
+   "odo": 9775.3,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33000,
+   "liter": 3.3,
+   "full": true
+  },
+  {
+   "id": 65,
+   "d": "2026-11-10",
+   "v": "Motor A",
+   "odo": 9899.6,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 31000,
+   "liter": 3.1,
+   "full": true
+  },
+  {
+   "id": 66,
+   "d": "2026-11-13",
+   "v": "Motor B",
+   "odo": 7762.7,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 32000,
+   "liter": 2.54,
+   "full": true
+  },
+  {
+   "id": 67,
+   "d": "2026-11-20",
+   "v": "Motor A",
+   "odo": 10038.4,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33000,
+   "liter": 3.3,
+   "full": true
+  },
+  {
+   "id": 68,
+   "d": "2026-11-28",
+   "v": "Motor A",
+   "odo": 10204.1,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 39000,
+   "liter": 3.9,
+   "full": true
+  },
+  {
+   "id": 69,
+   "d": "2026-12-02",
+   "v": "Motor B",
+   "odo": 7892.2,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 32000,
+   "liter": 3.2,
+   "full": true
+  },
+  {
+   "id": 70,
+   "d": "2026-12-07",
+   "v": "Mobil",
+   "odo": 30445.0,
+   "bbm": "Pertamax",
+   "harga": 12600,
+   "rp": 375000,
+   "liter": 29.76,
+   "full": true
+  },
+  {
+   "id": 71,
+   "d": "2026-12-09",
+   "v": "Motor A",
+   "odo": 10374.7,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 39500,
+   "liter": 3.95,
+   "full": true
+  },
+  {
+   "id": 72,
+   "d": "2026-12-16",
+   "v": "Motor A",
+   "odo": 10519.0,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "rp": 33500,
+   "liter": 3.35,
+   "full": true
+  }
+ ],
+ "libur": {
+  "2026-01-01": {
+   "jenis": "Libur Nasional",
+   "ket": "Tahun Baru"
+  },
+  "2026-01-16": {
+   "jenis": "Libur Nasional",
+   "ket": "Isra Miraj"
+  },
+  "2026-02-06": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Acara keluarga"
+  },
+  "2026-02-16": {
+   "jenis": "Cuti Bersama",
+   "ket": "Imlek"
+  },
+  "2026-02-17": {
+   "jenis": "Libur Nasional",
+   "ket": "Imlek"
+  },
+  "2026-03-18": {
+   "jenis": "Cuti Bersama",
+   "ket": "Nyepi"
+  },
+  "2026-03-19": {
+   "jenis": "Libur Nasional",
+   "ket": "Nyepi"
+  },
+  "2026-03-20": {
+   "jenis": "Cuti Bersama",
+   "ket": "Idul Fitri"
+  },
+  "2026-03-21": {
+   "jenis": "Libur Nasional",
+   "ket": "Idul Fitri"
+  },
+  "2026-03-22": {
+   "jenis": "Libur Nasional",
+   "ket": "Idul Fitri"
+  },
+  "2026-03-23": {
+   "jenis": "Cuti Bersama",
+   "ket": "Idul Fitri"
+  },
+  "2026-03-24": {
+   "jenis": "Cuti Bersama",
+   "ket": "Idul Fitri"
+  },
+  "2026-04-03": {
+   "jenis": "Libur Nasional",
+   "ket": "Wafat Yesus Kristus"
+  },
+  "2026-04-05": {
+   "jenis": "Libur Nasional",
+   "ket": "Paskah"
+  },
+  "2026-04-20": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Liburan"
+  },
+  "2026-04-21": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Liburan"
+  },
+  "2026-05-01": {
+   "jenis": "Libur Nasional",
+   "ket": "Hari Buruh"
+  },
+  "2026-05-14": {
+   "jenis": "Libur Nasional",
+   "ket": "Kenaikan Yesus Kristus"
+  },
+  "2026-05-15": {
+   "jenis": "Cuti Bersama",
+   "ket": "Kenaikan Yesus Kristus"
+  },
+  "2026-05-27": {
+   "jenis": "Libur Nasional",
+   "ket": "Idul Adha"
+  },
+  "2026-05-28": {
+   "jenis": "Cuti Bersama",
+   "ket": "Idul Adha"
+  },
+  "2026-05-31": {
+   "jenis": "Libur Nasional",
+   "ket": "Waisak"
+  },
+  "2026-06-01": {
+   "jenis": "Libur Nasional",
+   "ket": "Hari Pancasila"
+  },
+  "2026-06-16": {
+   "jenis": "Libur Nasional",
+   "ket": "1 Muharam"
+  },
+  "2026-07-02": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Urusan keluarga"
+  },
+  "2026-07-03": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Urusan keluarga"
+  },
+  "2026-08-17": {
+   "jenis": "Libur Nasional",
+   "ket": "Hari Kemerdekaan"
+  },
+  "2026-08-25": {
+   "jenis": "Libur Nasional",
+   "ket": "Maulid Nabi"
+  },
+  "2026-10-05": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Urus dokumen"
+  },
+  "2026-12-23": {
+   "jenis": "Cuti Tahunan",
+   "ket": "Liburan akhir tahun"
+  },
+  "2026-12-24": {
+   "jenis": "Cuti Bersama",
+   "ket": "Natal"
+  },
+  "2026-12-25": {
+   "jenis": "Libur Nasional",
+   "ket": "Natal"
+  }
+ },
+ "luar": {
+  "2026-01-21": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-01-22": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-01-23": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-02-26": {
+   "jenis": "WFH",
+   "ket": "Banjir, jalan ditutup"
+  },
+  "2026-02-27": {
+   "jenis": "WFH",
+   "ket": "Banjir, jalan ditutup"
+  },
+  "2026-04-14": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-04-15": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-04-16": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-05-19": {
+   "jenis": "WFH",
+   "ket": "Bis tidak beroperasi"
+  },
+  "2026-06-09": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-06-10": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-06-11": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-06-12": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-07-28": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-07-29": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-08-27": {
+   "jenis": "WFH",
+   "ket": "Banjir, jalan ditutup"
+  },
+  "2026-08-28": {
+   "jenis": "WFH",
+   "ket": "Banjir, jalan ditutup"
+  },
+  "2026-09-01": {
+   "jenis": "WFH",
+   "ket": "Kantor ditutup sementara"
+  },
+  "2026-09-23": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-09-24": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-09-25": {
+   "jenis": "Dinas",
+   "ket": "Kunjungan klien di Medan"
+  },
+  "2026-10-28": {
+   "jenis": "WFH",
+   "ket": "Perbaikan jaringan kantor"
+  },
+  "2026-11-17": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-11-18": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-11-19": {
+   "jenis": "Dinas",
+   "ket": "Rapat di kantor cabang"
+  },
+  "2026-12-02": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  },
+  "2026-12-03": {
+   "jenis": "Dinas",
+   "ket": "Pelatihan di Bandung"
+  }
+ }
+}
