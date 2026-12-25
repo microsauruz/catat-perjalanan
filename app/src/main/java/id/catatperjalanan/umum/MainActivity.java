@@ -5,10 +5,13 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.util.AtomicFile;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import org.json.JSONObject;
 
@@ -27,8 +30,9 @@ public class MainActivity extends Activity {
     private static final int MAX_IMPORT = 20 * 1024 * 1024;
 
     private WebView web;
+    private WebView cetak; // disimpan supaya tidak hilang sebelum dialog cetak selesai
     private File dataFile;
-    private volatile String pendingCsv;
+    private volatile String pendingText;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -61,15 +65,15 @@ public class MainActivity extends Activity {
             return;
         }
         if (req != REQ_EXPORT) return;
-        String csv = pendingCsv;
-        pendingCsv = null;
+        String text = pendingText;
+        pendingText = null;
         if (result != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         boolean ok = false;
-        if (csv != null) {
+        if (text != null) {
             try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
                 if (out != null) {
-                    out.write(csv.getBytes(StandardCharsets.UTF_8));
+                    out.write(text.getBytes(StandardCharsets.UTF_8));
                     ok = true;
                 }
             } catch (IOException | SecurityException e) {
@@ -95,7 +99,56 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("importDone(" + (text == null ? "null" : JSONObject.quote(text)) + ")", null);
     }
 
+    /** Membuka dialog cetak Android. Dari sana laporan bisa disimpan sebagai PDF atau dicetak. */
+    private void cetakHtml(String nama, String html) {
+        WebView w = new WebView(this);
+        w.getSettings().setJavaScriptEnabled(true); // laporan membagi halamannya sendiri
+        w.getSettings().setTextZoom(100); // ukuran huruf HP tidak ikut ke kertas
+        w.layout(0, 0, 1240, 1754);
+        w.setWebViewClient(new WebViewClient() {
+            private boolean sudah;
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (sudah || isFinishing()) return;
+                sudah = true;
+                try {
+                    PrintManager pm = (PrintManager) getSystemService(PRINT_SERVICE);
+                    pm.print(nama, view.createPrintDocumentAdapter(nama), new PrintAttributes.Builder()
+                            .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                            .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
+                            .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                            .build());
+                } catch (RuntimeException e) {
+                    web.evaluateJavascript("toast('PDF tidak bisa dibuat di HP ini.')", null);
+                }
+            }
+        });
+        cetak = w;
+        w.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
+    }
+
     private class Bridge {
+        @JavascriptInterface
+        public void print(String name, String html) {
+            runOnUiThread(() -> cetakHtml(name, html));
+        }
+
+        /** Membuka link meeting di aplikasi lain (browser, Zoom, dan sebagainya). Hanya http/https. */
+        @JavascriptInterface
+        public void openLink(String url) {
+            Uri uri = Uri.parse(url);
+            String scheme = uri.getScheme();
+            if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                } catch (ActivityNotFoundException | SecurityException e) {
+                    web.evaluateJavascript("toast('Link tidak bisa dibuka di HP ini.')", null);
+                }
+            });
+        }
+
         @JavascriptInterface
         public void importFile() {
             runOnUiThread(() -> {
@@ -140,17 +193,17 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void exportCsv(String name, String csv) {
-            pendingCsv = csv;
+        public void exportFile(String name, String text) {
+            pendingText = text;
             runOnUiThread(() -> {
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType(name.endsWith(".csv") ? "text/csv" : "text/plain");
+                i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_TITLE, name);
                 try {
                     startActivityForResult(i, REQ_EXPORT);
                 } catch (ActivityNotFoundException e) {
-                    pendingCsv = null;
+                    pendingText = null;
                     web.evaluateJavascript("exportDone(false)", null);
                 }
             });

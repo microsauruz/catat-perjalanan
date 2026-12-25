@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catat Perjalanan</title>
+<title>Jejak Langkah</title>
 <style>
 :root{color-scheme:light;--top:#82202f;--p1:#7a4bb0;--p2:#c77700;--p3:#0f8a78;
  --bg:#f7efef;--card:#fff;--ink:#251619;--mute:#6b5659;--line:#e3d4d6;--field:#fbf6f6;
@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif;padding-bottom:84px}
 main{max-width:560px;margin:auto;padding:12px 16px}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--bus);outline-offset:2px}
 h1{font-size:22px;margin:8px 0 14px;line-height:1.2}
@@ -23,7 +23,7 @@ h1{font-size:22px;margin:8px 0 14px;line-height:1.2}
 .now .tag{color:var(--c);font-weight:700;font-size:14px}
 label,.lbl{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
 .f{margin-bottom:14px}
-input,select{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:0 14px;font-size:20px}
+input,select,textarea{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:0 14px;font-size:20px}
 input.odo{font-size:28px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 input::placeholder{color:var(--mute);opacity:.7;font-weight:400;letter-spacing:0;font-size:18px}
 .chip{min-height:44px;margin-top:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:22px;font-size:15px}
@@ -35,10 +35,10 @@ input::placeholder{color:var(--mute);opacity:.7;font-weight:400;letter-spacing:0
 .two{display:flex;justify-content:space-between;margin-top:6px}
 .link{min-height:48px;padding:0 6px;color:var(--mute);font-weight:500}
 .err{color:var(--bad);font-size:15px;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
-.stats>div{background:var(--card);padding:7px 12px;font-size:13px;line-height:1.35}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+.stats>div{flex:1 1 calc(50% - 1px);background:var(--card);padding:7px 12px;font-size:13px;line-height:1.35}
 .stats b{display:block;font-size:15px}
-.stats>div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.stats>div:last-child{flex-basis:100%;display:flex;justify-content:space-between;align-items:baseline}
 .bad{color:var(--bad)}.good{color:var(--good)}
 .judul{display:flex;gap:12px;align-items:center;margin-bottom:16px}.now .judul h2{margin:0}
 .judul .bulat{width:52px;height:52px}.judul .bulat svg{width:35px;height:35px}
@@ -76,10 +76,12 @@ nav[hidden]{display:none}
 .liter{display:flex;align-items:center;min-height:54px;font-size:18px;font-weight:700}
 .top :focus-visible{outline-color:#fff}
 .scene{display:block;width:calc(100% + 32px);margin:-2px -16px 0}
-.kendaraan{fill:none;stroke:#ffd166;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.pos{fill:none;stroke:#fff;stroke-opacity:.6;color:#fff;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.pos.lewat{stroke:#ffd166;stroke-opacity:1;color:#ffd166}
+.kendaraan{color:#ffd166;fill:none;stroke:#ffd166;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 .lengkap{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:14px;font-weight:600;color:var(--good)}
 .lengkap svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 .porsi{padding:14px 16px}
+.porsi>h2{margin:0}.porsi>.small{margin:0 0 10px;font-size:13px}
 .dua{display:grid;grid-template-columns:1fr 1fr}.dua>div:last-child{text-align:right}
 .dua span{display:block;font-size:13px}.dua b{font-size:32px;line-height:1.15}
 .bar{display:flex;gap:2px;height:22px;margin:10px 0 8px}.bar i{min-width:3px;flex-basis:0}
@@ -88,11 +90,18 @@ nav[hidden]{display:none}
 .porsi table{width:100%;border-collapse:collapse;font-size:15px}
 .porsi th{text-align:left;font-weight:400;padding:5px 0}.porsi td{text-align:right}.porsi td:last-child{width:52px;font-weight:700}
 .porsi th i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
-.stats.dash>div:last-child{grid-column:auto;display:block}.stats.dash b{font-size:18px}
+.stats.dash>div:last-child{flex-basis:calc(50% - 1px);display:block}.stats.dash b{font-size:18px}
 .catatan{margin:0 4px 8px;font-size:13px}
 #app>section.card,#app>form.card{margin-bottom:12px}
 .card>h2{font-size:18px;margin:0 0 10px}
-.spek{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px 10px;align-items:center;margin-bottom:14px}.spek input{min-height:48px;font-size:18px;min-width:0}
+.spek{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:6px 0 0;min-width:0}.spek legend{font-weight:700;padding:0 8px 0 0}
+.spek input{min-height:50px;font-size:18px;min-width:0}.spek label,.spek .lbl{line-height:1.25;font-size:13px}
+.spekatas{display:grid;grid-template-columns:1fr 116px;gap:10px;margin:4px 0 10px}.spekatas>*{min-width:0}
+.spek .pil{gap:6px}.spek .pil button{min-height:50px;padding:0;display:grid;place-items:center}
+.spek .pil svg,.kend svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spek .pil svg{width:32px;height:32px}
+.spek .pasang{align-items:end;margin-bottom:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hari .kend{display:flex;align-items:center;gap:8px}.kend svg{width:24px;height:24px;flex:none;color:var(--motor)}.kend b{overflow-wrap:anywhere}
 .tglbtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:0 10px 0 12px;font-size:18px}
 .tglbtn svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .isi .pred{color:var(--bus);font-weight:600;font-size:13px}
@@ -114,6 +123,55 @@ nav[hidden]{display:none}
 .rekap .small{display:block;font-weight:400;font-size:13px}.rekap b{font-size:17px;white-space:nowrap}
 .biru{color:var(--bus)}.btn.biru{border-color:var(--bus)}.libur.biru{border-left-color:var(--bus);color:inherit}.libur.biru>.small:first-child{color:var(--bus);font-weight:700}
 .lengkap+.rute{margin-top:12px}
+textarea{padding:12px;font-size:17px;line-height:1.4;resize:vertical;display:block}
+.lblrow{display:flex;justify-content:space-between;align-items:center}.lblrow label{margin:0;padding:6px 0}
+.mini{min-height:36px;padding:0 10px;font-size:14px;font-weight:600;color:var(--c)}
+.pil{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pil.n3{grid-template-columns:repeat(3,1fr)}
+.pil button{min-height:48px;padding:4px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);font-size:15px;font-weight:500;line-height:1.2}
+.pil button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.s-done{--c:var(--good);color:var(--good)}.s-jalan{--c:var(--bus);color:var(--bus)}.s-ulang{--c:#8a5200;color:#8a5200}.s-besok{--c:var(--kantor);color:var(--kantor)}
+.pil button[class^=s-]{color:var(--ink)}.pil button[class^=s-][aria-pressed=true]{color:#fff}
+.logatas{align-items:center;margin-bottom:10px}.logatas>span{flex:1}
+.buku{padding:8px 0}.buku .bagian{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--mute);margin:0;padding:12px 16px 2px}
+.logs,.bawa ul{list-style:none;margin:0;padding:0}
+.log{display:flex;gap:4px;padding:4px 16px 8px 6px}
+.cek{flex:none;width:48px;height:48px;display:grid;place-items:center}
+.cek svg{width:26px;height:26px;padding:3px;border:2px solid var(--mute);border-radius:8px;fill:none;stroke:transparent;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.cek[aria-checked=true] svg{background:var(--good);border-color:var(--good);stroke:#fff}
+.isilog{flex:1;min-width:0;padding-top:8px}.isilog>button{display:block;width:100%;text-align:left;min-height:32px}
+.isilog span,.isilog b{display:block;overflow-wrap:anywhere}.isilog b{font-weight:600;line-height:1.35}
+.isilog .small{font-size:13px}.isilog .rinci{font-size:14px;color:var(--mute);white-space:pre-wrap;margin-top:2px}
+.beres b{color:var(--mute);text-decoration:line-through}
+.isilog .label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px}
+.tautan{min-height:40px;font-size:14px;font-weight:600;color:var(--bus);text-decoration:underline;overflow-wrap:anywhere;text-align:left}
+.absen{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;margin:4px 0;font-weight:600;background:#f5eff8}.absen b{margin-left:auto}
+.absen.mute{background:none;font-weight:400}.absen .bulat{width:36px;height:36px}.absen .bulat svg{width:23px;height:23px}
+.kosongan{border-style:dashed;--c:var(--mute)}.kosonglog{margin:0;padding:10px 16px 12px 60px;font-size:15px}
+.bawa{border-left:6px solid var(--kantor);padding:14px 14px 10px 14px}.bawa li{display:flex;align-items:center;gap:10px;padding:4px 0}
+.bawa li>button:first-child{flex:1;text-align:left;min-height:44px;min-width:0}.bawa li b,.bawa li span{display:block;overflow-wrap:anywhere}.bawa li b{font-weight:600}
+.tengah{justify-content:center;margin-top:8px}
+.daftarbis{margin:0 0 18px}.daftarbis:last-child{margin:0}.daftarbis .row input{min-width:0;flex:1;text-transform:uppercase}.daftarbis .row .btn{flex:none}.daftarbis ::placeholder{text-transform:none}
+.keping{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}.keping p{margin:0}.keping span{display:flex;align-items:center;border:1.500px solid var(--line);border-radius:22px;padding-left:14px;font-weight:600}.keping button{width:44px;height:44px;font-size:22px;color:var(--mute)}
+.go.bahaya{background:var(--bad);color:#fff}.hapus{margin-top:12px}
+iframe.cetak{position:fixed;left:-300mm;top:0;width:210mm;height:297mm;border:0}
+.kepala{padding:16px 16px 10px}.kepala h2{font-size:18px;margin:0 0 4px}.kepala p{margin:0}
+#aturtitik{scroll-margin-top:8px}
+.titik{display:flex;align-items:center;border-top:1px solid var(--line);padding-right:14px}
+.titik>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;padding:8px 8px 8px 16px}
+.titik b,.titik span span{display:block;overflow-wrap:anywhere}.titik b{font-weight:500}.titik .small{font-size:13px}
+.titik .bulat{background:var(--c);color:var(--on)}.mati .bulat{background:none;color:var(--mute);border:2px dashed var(--mute)}.mati b{color:var(--mute)}
+.saklar{flex:none;width:52px;height:48px;display:grid;place-items:center}
+.saklar i{width:48px;height:28px;border-radius:14px;background:var(--mute);position:relative}
+.saklar i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .12s}
+.saklar[aria-checked=true] i{background:var(--good)}.saklar[aria-checked=true] i:after{left:23px}
+@media(prefers-reduced-motion:reduce){.saklar i:after{transition:none}}
+.ikon{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ikon button{min-height:48px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--field)}
+.ikon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ikon button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.rata{flex:1;font-size:14px;text-decoration:underline}
+.salah{background:#fff4d6;color:#4a3600;border-radius:12px;padding:10px 14px;font-size:14px;margin:8px 0}.salah ul{margin:6px 0 0;padding-left:18px}.salah li{margin-bottom:4px;overflow-wrap:anywhere}.salah p{margin:4px 0 0}
+.btn[data-impor]{padding:0 6px}
 /* rute: warna garis = moda ruas berikutnya */
 .rute{list-style:none;margin:0;padding:6px 0}
 .rute button{display:grid;grid-template-columns:44px 40px 1fr;gap:8px;width:100%;text-align:left;min-height:66px;padding:0 8px}
@@ -130,7 +188,7 @@ nav[hidden]{display:none}
 .rute .d span{display:block}.rute .d .small{font-size:13px}.rute .d .ruas{font-size:13px;font-weight:600;color:var(--motor)}
 .rute .todo .d>span:first-child{color:var(--mute)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center}
-nav button{flex:1;max-width:280px;font-size:15px;min-height:64px;font-weight:500;color:var(--mute)}
+nav button{flex:1;max-width:280px;min-width:0;font-size:clamp(12px,3.6vw,15px);min-height:64px;font-weight:500;color:var(--mute)}
 nav button[aria-current=page]{color:var(--motor);font-weight:700;box-shadow:inset 0 3px var(--motor)}
 .hari{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 16px;border-top:1px solid var(--line)}
 .hari:first-child{border-top:0}
@@ -153,6 +211,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 <main id="app"></main>
 <nav>
  <button data-tab="today">Catat</button>
+ <button data-tab="log">Logbook</button>
  <button data-tab="history">Riwayat</button>
  <button data-tab="dash">Dashboard</button>
  <button data-tab="fuel">Bensin</button>
@@ -165,6 +224,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 // ==== Pengaturan yang mungkin mau kamu ubah ====
 const JAM_MASUK = "09:00";
 const JAM_KERJA_NORMAL = 8; // jam per hari; selebihnya dihitung over
+const STATUS_LOG = ["Done", "On Progress", "Rescheduled", "Bring to Tomorrow"];
 const JENIS_LUAR = ["WFH", "Dinas"];
 const JENIS_LIBUR = ["Libur Nasional", "Cuti Bersama", "Cuti Tahunan"];
 // mode = moda ruas SETELAH titik ini (menentukan warna garis rute)
@@ -172,7 +232,7 @@ const STEPS = [
  {id:"rumah",      icon:"pergi",        ask:"Berangkat dari rumah",    odo:1, mode:"motor", same:1},
  {id:"singgah",    icon:"singgah",      ask:"Sampai di tempat singgah", odo:1, mode:"motor", dist:["rumah","Rumah → Singgah"]},
  {id:"parkir",     icon:"sampai",       ask:"Sampai di parkiran",      odo:1, mode:"motor", next:"bus", dist:["rumah","Rumah → Parkiran"]},
- {id:"bisPagi",    icon:"bis",          ask:"Naik bis berangkat",      bus:1, rute:"1A", mode:"bus"},
+ {id:"bisPagi",    icon:"bis",          ask:"Naik bis berangkat",      bus:1, berangkat:1, mode:"bus"},
  {id:"halteKantor",icon:"bis",          ask:"Sampai di halte kantor",         mode:"bus", next:"kantor"},
  {id:"masuk",      icon:"masuk",        ask:"Absen check in",                 mode:"kantor"},
  {id:"keluar",     icon:"keluar",       ask:"Absen check out",                mode:"kantor"},
@@ -181,10 +241,11 @@ const STEPS = [
  {id:"motorPulang",icon:"pergiPulang",  ask:"Naik motor dari parkiran",odo:1, mode:"motor", from:"parkir"},
  {id:"tiba",       icon:"sampaiPulang", ask:"Sampai di rumah",         odo:1, mode:"motor", dist:["motorPulang","Parkiran → Rumah"]},
 ];
-const RUTE_BIS = ["1A", "1B", "2"];
-const KODE_BIS = ["AAA", "BBB", "CCC"]; // selain ini = "Lainnya"
-// kml = km per liter, tangki = liter. Bisa diubah juga di Setting.
-const SPEK = {"Motor A":{kml:45, tangki:5}, "Motor B":{kml:50, tangki:4}, "Mobil":{kml:12, tangki:40}};
+// Pilihan bis bawaan. Pengguna bisa mengubahnya di Setting (db.bis). awal = rute yang terpilih otomatis saat berangkat.
+const BIS = {rute:["1A", "1B", "2"], kode:["AAA", "BBB", "CCC"], awal:"1A"}; // kode di luar daftar = "Lainnya"
+// kml = km per liter, tangki = liter. Nama, ikon, dan angkanya bisa diubah di Setting.
+// Kuncinya ("Motor A") tersimpan di catatan bensin, jadi jangan diubah setelah dipakai.
+const SPEK = {"Motor A":{kml:45, tangki:5, ikon:"motor"}, "Motor B":{kml:50, tangki:4, ikon:"motor"}, "Mobil":{kml:12, tangki:40, ikon:"mobil"}};
 const KENDARAAN = Object.keys(SPEK);
 const JENIS_BBM = ["Pertalite", "Pertamax"];
 // ===============================================
@@ -199,7 +260,33 @@ const ICONS = {
  masuk:`<path d="M17 5h8a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2h-8M4 16h14M13 10.500l5.500 5.500-5.500 5.500"/>`,
  keluar:`<path d="M15 5H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h8M13 16h14M22 10.500l5.500 5.500-5.500 5.500"/>`,
 };
-const icon = s => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[s.icon]}</svg>`;
+Object.assign(ICONS, {
+ motor: MOTOR,
+ rumah:`<path d="M4 15.500L16 5l12 10.500M7.500 13v14h17V13M13 27v-8h6v8"/>`,
+ gedung:`<path d="M7 28V5h12v23M19 12h6v16M4 28h24M11 10h4M11 15h4M11 20h4"/>`,
+ halte:`<path d="M3 10l3-5h20l3 5zM7 10v18M25 10v18M10.500 20h11M12 20v8M20 20v8"/>`,
+ kereta:`<rect x="7" y="4" width="18" height="19" rx="4"/><path d="M7 14.500h18M13 8.500h6M10.500 28l2.500-5M21.500 28L19 23"/><circle cx="12" cy="18.800" r="1"/><circle cx="20" cy="18.800" r="1"/>`,
+ mobil:`<path d="M7 22.500H4V16l3.500-1.500L10.500 9h11l4 5.500 3 1.500v6.500H26M12.600 22.500h8M10.500 14.500h13"/><circle cx="9.800" cy="22.500" r="2.700"/><circle cx="23.300" cy="22.500" r="2.700"/>`,
+ sepeda:`<circle cx="7.500" cy="21" r="5"/><circle cx="24.500" cy="21" r="5"/><path d="M7.500 21l5-9h8.500l3.500 9M12.500 12l4 9h-9M16.500 21l4.500-9M10.500 9h4M21 12l-1-4h3.500"/>`,
+ jalan:`<circle cx="17.500" cy="5.500" r="2.500"/><path d="M17 11l-3 8.500 5 3 1 6.500M14 19.500L12 24l-4 4M17 11l-6 3-1 5M17 11l3.500 4.500 4.500 1"/>`,
+ pesawat:`<path d="M28 4L3 14l9.500 4L17 28zM12.500 18L28 4"/>`,
+ parkirP:`<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M13 23V10h4.500a4 4 0 0 1 0 8H13"/>`,
+ sekolah:`<path d="M2 12.500L16 6l14 6.500L16 19zM8 15.500V22c4 4 12 4 16 0v-6.500M30 12.500V20"/>`,
+ belanja:`<path d="M6 10h20l-2 18H8zM11 13V9a5 5 0 0 1 10 0v4"/>`,
+ makan:`<path d="M9 4v24M5 4v7c0 4 8 4 8 0V4M22.500 28V4c-4 2-5 8.500-4 15h4"/>`,
+ kopi:`<path d="M5 11h18v8a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7zM23 13h1.500a3.500 3.500 0 0 1 0 7H23M10 3.500v3.500M15 3.500v3.500"/>`,
+ olahraga:`<path d="M4 12.500v7M8 9v14M24 9v14M28 12.500v7M8 16h16"/>`,
+ bintang:`<path d="M16 4l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900L8.600 27 10 18.700l-6-5.900 8.300-1.200z"/>`,
+});
+// Pilihan ikon di Setting, beserta namanya untuk pembaca layar.
+const IKON = {pergi:"Motor berangkat", sampai:"Motor sampai", pergiPulang:"Motor berangkat, arah pulang", sampaiPulang:"Motor sampai, arah pulang", bis:"Bis", halte:"Halte", kereta:"Kereta", mobil:"Mobil", sepeda:"Sepeda", jalan:"Jalan kaki", pesawat:"Pesawat", rumah:"Rumah", gedung:"Gedung", singgah:"Lokasi", parkirP:"Parkir", sekolah:"Sekolah", belanja:"Belanja", makan:"Makan", kopi:"Kopi", olahraga:"Olahraga", bintang:"Bintang", masuk:"Masuk", keluar:"Keluar"};
+const gambar = id => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[id]}</svg>`;
+// Titik bisa diganti nama, diganti ikon, atau disembunyikan pengguna (db.titik). id-nya tetap, jadi hitungan tidak berubah.
+const titik = id => (db.titik && db.titik[id]) || {};
+const namaTitik = s => titik(s.id).nama || s.ask;
+const ikonTitik = s => titik(s.id).ikon || s.icon;
+const tampil = id => !titik(id).sembunyi;
+const icon = s => gambar(ikonTitik(s));
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const p2 = n => String(n).padStart(2,"0");
@@ -237,10 +324,14 @@ try {
 db.fuel = db.fuel || [];
 db.libur = db.libur || {};
 db.luar = db.luar || {}; // tanda WFH / Dinas per tanggal
+db.log = db.log || []; // logbook kerja
 // Versi sebelumnya hanya menyimpan keterangan, tanpa jenis.
 const normalLibur = x => typeof x === "string" ? {jenis:JENIS_LIBUR[0], ket:x} : x;
 for (const k in db.libur) db.libur[k] = normalLibur(db.libur[k]);
 const spek = v => (db.spek && db.spek[v]) || SPEK[v];
+const namaKend = v => (spek(v) || {}).nama || v;
+const ikonKend = v => { const i = (spek(v) || {}).ikon || (SPEK[v] || {}).ikon; return i === "mobil" ? "mobil" : "motor"; };
+const bis = () => db.bis || BIS;
 const akun = () => db.user || {nama:"", sandi:""}; // dibuat pengguna saat pertama membuka aplikasi
 
 function save() {
@@ -296,37 +387,57 @@ function prevOdo(k, i) {
     }
   return null;
 }
-function nextStep(day) {
+function lastStep(day) {
   let last = -1;
   STEPS.forEach((s,i) => { if (day[s.id]) last = i; });
-  return last + 1;
+  return last;
+}
+function nextStep(day) {
+  let i = lastStep(day) + 1;
+  while (i < STEPS.length && !tampil(STEPS[i].id)) i++;
+  return i;
+}
+// Nama ruas bawaan dipakai selama kedua ujungnya belum diganti nama.
+function namaRuas(s) {
+  const a = STEPS.find(x => x.id === s.dist[0]);
+  return titik(s.id).nama || titik(a.id).nama ? `Dari “${namaTitik(a)}”` : s.dist[1];
 }
 
 let view = {tab:"today"}, shownDay = today(), auto = true;
 const shift = (k,n) => { const d = asDate(k); d.setDate(d.getDate()+n); return iso(d); };
-function openDay(k, fromHistory) { shownDay = k; auto = k === today(); view = {tab:"today", fromHistory}; render(); scrollTo(0,0); }
+// Catat dan Logbook memakai tanggal yang sama.
+function openDay(k, fromHistory) { shownDay = k; auto = k === today(); view = {tab: !fromHistory && view.tab === "log" ? "log" : "today", fromHistory}; render(); scrollTo(0,0); }
 
 // Kolom jam 12 jam + AM/PM. Titik sampai check in mulai dari AM, titik mulai check out dari PM.
 const PULANG = STEPS.findIndex(s => s.id === "keluar");
-function timeField(id, i, t) {
-  let txt = "", ap = i >= PULANG ? "PM" : "AM";
+function timeField(id, i, t, o = {}) {
+  let txt = "", ap = o.ap || (i >= PULANG ? "PM" : "AM");
   if (t) { const h = +t.slice(0,2); ap = h >= 12 ? "PM" : "AM"; txt = p2(h % 12 || 12) + t.slice(2); }
-  return `<div class="f"><label for="${id}">Jam</label><div class="jam">
-    <input id="${id}" name="t" class="num" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="${now12()}" value="${txt}">
+  return `<div class="f waktu"${o.bagian ? ` data-bagian="${o.bagian}"` : ""}${t ? " data-pasti" : ""}><div class="lblrow"><label for="${id}">${o.label || "Jam"}</label>${o.sekarang ? `<button type="button" class="mini" data-now>Sekarang</button>` : ""}</div><div class="jam">
+    <input id="${id}" name="${o.name || "t"}" class="num" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="${now12()}" value="${txt}">
     <div class="ap" data-ap="${ap}">${["AM","PM"].map(x => `<button type="button" data-setap="${x}" aria-pressed="${x === ap}">${x}</button>`).join("")}</div></div>
     <p class="small mute hint num" data-hasil></p></div>`;
 }
-function setAp(form, ap) {
-  const g = form.querySelector(".ap"); g.dataset.ap = ap;
+// w = elemen .waktu yang membungkus satu kolom jam
+const jamInput = w => w.querySelector(".jam input");
+function setAp(w, ap) {
+  const g = w.querySelector(".ap"); g.dataset.ap = ap;
   g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.setap === ap));
 }
-function readTime(form) {
-  const m = /^(\d\d):(\d\d)$/.exec(form.t.value); if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] > 59) return null;
-  return p2(+m[1] % 12 + (form.querySelector(".ap").dataset.ap === "PM" ? 12 : 0)) + ":" + m[2];
+function readTime(w) {
+  const m = /^(\d\d):(\d\d)$/.exec(jamInput(w).value); if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] > 59) return null;
+  return p2(+m[1] % 12 + (w.querySelector(".ap").dataset.ap === "PM" ? 12 : 0)) + ":" + m[2];
 }
-function showTime(form) { const t = readTime(form); form.querySelector("[data-hasil]").textContent = t ? "Dicatat sebagai " + t : ""; }
+function showTime(w) { const t = readTime(w); w.querySelector("[data-hasil]").textContent = t ? "Dicatat sebagai " + t : ""; }
+function isiJam(w, t) { const h = +t.slice(0,2); jamInput(w).value = p2(h % 12 || 12) + t.slice(2); setAp(w, h >= 12 ? "PM" : "AM"); w.dataset.pasti = ""; showTime(w); }
+// Tebakan AM/PM di Logbook, selama pengguna belum memilih sendiri.
+function tebakAp(w) {
+  const h = parseInt(jamInput(w).value, 10), b = w.dataset.bagian;
+  if (!b || "pasti" in w.dataset || !(h >= 1 && h <= 12)) return;
+  setAp(w, b === "pagi" ? "AM" : b === "malam" ? (h >= 5 && h <= 11 ? "PM" : "AM") : (h >= 7 && h <= 11 ? "AM" : "PM"));
+}
 function typeTime(el, type) {
-  const f = el.form;
+  const w = el.closest(".waktu");
   if (!(type || "").startsWith("delete")) {
     let v = el.value.replace(/[.]/g, ":");
     if (/^\d:/.test(v) || /^[3-9]/.test(v)) v = "0" + v;
@@ -334,26 +445,35 @@ function typeTime(el, type) {
     if (v.length === 4) {
       const h = +v.slice(0,2);
       // Ketikan 24 jam (17:05, 00:40) langsung diubah ke AM/PM yang sesuai; 12:xx dianggap siang.
-      if (h < 24) { if (h >= 12) setAp(f,"PM"); else if (h === 0) setAp(f,"AM"); v = p2(h % 12 || 12) + v.slice(2); }
+      if (h < 24) {
+        if (h >= 12) setAp(w,"PM"); else if (h === 0) setAp(w,"AM");
+        v = p2(h % 12 || 12) + v.slice(2);
+        if (h > 12 || h === 0) w.dataset.pasti = "";
+      }
     }
     el.value = v.slice(0,2) + (v.length >= 2 ? ":" : "") + v.slice(2);
-  }
-  showTime(f);
+    if (v.length === 4) tebakAp(w);
+  } else if (!el.value) delete w.dataset.pasti;
+  showTime(w);
+  w.dispatchEvent(new Event("jam"));
 }
 function needTime(form) {
-  const t = readTime(form); if (t) return t;
-  const el = form.querySelector(".err"); el.textContent = "Isi jam dulu, contohnya " + form.t.placeholder + "."; el.hidden = false; form.t.focus();
+  const w = form.querySelector(".waktu"), t = readTime(w); if (t) return t;
+  const el = form.querySelector(".err"); el.textContent = "Isi jam dulu, contohnya " + jamInput(w).placeholder + "."; el.hidden = false; jamInput(w).focus();
   return null;
 }
 // Nomor bis disimpan sebagai KODE.NOMOR, misalnya AAA.240. Tanpa kode yang dikenal berarti "Lainnya".
 function pisahBis(b) {
-  const m = new RegExp(`^(${KODE_BIS.join("|")})(?:[.\\s-]+|(?=\\d))(.*)$`).exec((b || "").trim().toUpperCase());
+  const kode = [...bis().kode].sort((a,b) => b.length - a.length); // yang panjang dulu, supaya B1 tidak terbaca sebagai B
+  const m = kode.length && new RegExp(`^(${kode.join("|")})(?:[.\\s-]+|(?=\\d))(.*)$`).exec((b || "").trim().toUpperCase());
   return m ? [m[1], m[2].trim()] : ["Lainnya", (b || "").trim().toUpperCase()];
 }
 function kodeTerakhir() {
   for (const k of Object.keys(db.days).sort().reverse())
-    for (const id of ["bisSore","bisPagi"]) { const e = db.days[k][id]; if (e && e.bus) return pisahBis(e.bus)[0]; }
-  return KODE_BIS[0];
+    for (const id of ["bisSore","bisPagi"]) { const e = db.days[k][id]; if (!e || !e.bus) continue;
+      // Kode yang sudah dihapus dari daftar tidak dipakai lagi, jadi kembali ke kode pertama.
+      const kode = pisahBis(e.bus)[0]; return kode === "Lainnya" && /^[A-Z][A-Z0-9]*\./.test(e.bus) ? bis().kode[0] || kode : kode; }
+  return bis().kode[0] || "Lainnya";
 }
 function fields(s, k, i, e, pre) {
   let h = "";
@@ -366,15 +486,16 @@ function fields(s, k, i, e, pre) {
      <input class="odo" id="${pre}odo" name="odo" inputmode="decimal" autocomplete="off"
       placeholder="${p != null ? "Terakhir " + fmt(p) : "Contoh: 12.345,6"}" value="${txt}" data-prev="${txt}">
      <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button></div>
-     ${isNew && copy != null ? `<p class="small mute hint">Disamakan dengan saat sampai parkiran. Ubah kalau beda.</p>` : ""}
+     ${isNew && copy != null ? `<p class="small mute hint">Disamakan dengan “${esc(namaTitik(STEPS.find(x => x.id === s.from)))}”. Ubah kalau beda.</p>` : ""}
      ${s.same && p != null ? `<button type="button" class="chip num" data-odo="${fmt(p)}">Masih ${fmt(p)}</button>` : ""}</div>`;
   }
   if (s.bus) {
-    const [kode, no] = e.bus ? pisahBis(e.bus) : [kodeTerakhir(), ""], rute = e.t || e.skip ? e.route : s.rute;
-    const opsi = (l, v) => l.map(x => `<option${x === v ? " selected" : ""}>${x}</option>`).join("");
+    const [kode, no] = e.bus ? pisahBis(e.bus) : [kodeTerakhir(), ""], rute = e.t || e.skip ? e.route : s.berangkat ? bis().awal : "";
+    const opsi = (l, v) => l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("");
+    const daftar = rute && !bis().rute.includes(rute) ? [...bis().rute, rute] : bis().rute; // rute lama yang sudah dihapus tetap terbaca
     h += `<div class="f bisrow"><div><label for="${pre}route">Rute</label>
-     <select id="${pre}route" name="route"><option value="">Pilih</option>${opsi(RUTE_BIS, rute)}</select></div>
-     <div><label for="${pre}kode">Kode bis</label><select id="${pre}kode" name="kode">${opsi([...KODE_BIS, "Lainnya"], kode)}</select></div>
+     <select id="${pre}route" name="route"><option value="">Pilih</option>${opsi(daftar, rute)}</select></div>
+     <div><label for="${pre}kode">Kode bis</label><select id="${pre}kode" name="kode">${opsi([...bis().kode, "Lainnya"], kode)}</select></div>
      <div><label for="${pre}bus">Nomor</label>
      <input id="${pre}bus" name="bus" autocomplete="off" autocapitalize="characters" maxlength="15" value="${esc(no)}"></div></div>
     <div class="f"><span class="lbl">Dapat tempat duduk?</span><div class="seg" data-seat="${e.seat ?? ""}">
@@ -445,19 +566,22 @@ function detail(s, e, k, i) {
 function timeline(k) {
   const day = db.days[k] || {};
   return `<ul class="rute card" style="padding-left:0;padding-right:0">` + STEPS.map((s,i) => {
-    if (db.luar[k] && !ABSEN.includes(i) && !(day[s.id] && day[s.id].t)) return "";
+    if (((db.luar[k] && !ABSEN.includes(i)) || !tampil(s.id)) && !(day[s.id] && day[s.id].t)) return "";
     const e = day[s.id], d = detail(s, e, k, i);
     const bad = s.id === "masuk" && late(day) > 0;
     return `<li class="${s.next || s.mode} ${!e ? "todo" : e.skip ? "skip" : "done"}"><button data-edit="${i}">
       <span class="t num">${e && e.t ? e.t : "–"}</span><span class="r"><span class="bulat">${icon(s)}</span></span>
-      <span class="d"><span>${s.ask}</span>${d ? `<span class="small num ${bad ? "bad" : "mute"}">${esc(d)}</span>` : ""}${jarak(day, s) == null ? "" : `<span class="ruas">${s.dist[1]}</span>`}</span></button></li>`;
+      <span class="d"><span>${esc(namaTitik(s))}</span>${d ? `<span class="small num ${bad ? "bad" : "mute"}">${esc(d)}</span>` : ""}${jarak(day, s) == null ? "" : `<span class="ruas">${esc(namaRuas(s))}</span>`}</span></button></li>`;
   }).join("") + `</ul>`;
 }
+// Kalau halte disembunyikan, lama berangkat dan pulang dihitung sampai check in dan sejak check out.
+const berangkat = d => gap(d, "rumah", tampil("halteKantor") || T(d,"halteKantor") ? "halteKantor" : "masuk");
+const pulang = d => gap(d, tampil("bisSore") || T(d,"bisSore") ? "bisSore" : "keluar", "tiba");
 function stats(k) {
-  const day = db.days[k] || {}, j = km(day), box = (l,v) => `<div><span class="mute">${l}</span><b>${v}</b></div>`;
-  return `<div class="stats num">${box("Berangkat", dur(gap(day,"rumah","halteKantor")))}${box("Pulang", dur(gap(day,"bisSore","tiba")))}
-   ${box("Jarak motor", j == null ? "–" : fmt(j) + " km")}${box("Lama kerja", dur(gap(day,"masuk","keluar")))}
-   ${box("Total di luar rumah", dur(gap(day,"rumah","tiba")))}</div>`;
+  const day = db.days[k] || {}, j = km(day), motor = tampil("rumah") && tampil("tiba"), kerja = tampil("masuk") && tampil("keluar");
+  const isi = [["Berangkat", berangkat(day), tampil("rumah")], ["Pulang", pulang(day), tampil("tiba")], ["Jarak motor", j, motor, j == null ? "–" : fmt(j) + " km"],
+    ["Lama kerja", gap(day,"masuk","keluar"), kerja], ["Total di luar rumah", gap(day,"rumah","tiba"), motor]].filter(x => x[1] != null || x[2]);
+  return isi.length ? `<div class="stats num">${isi.map(x => `<div><span class="mute">${x[0]}</span><b>${x[3] || dur(x[1])}</b></div>`).join("")}</div>` : "";
 }
 function render() {
   document.querySelectorAll("nav button").forEach(b =>
@@ -465,27 +589,32 @@ function render() {
   const warn = broken ? `<p class="err card">Data lama tidak bisa dibaca, jadi penyimpanan dimatikan supaya data itu tidak tertimpa. Jangan uninstall aplikasinya.</p>` : "";
   $("nav").hidden = !db.login;
   $("#top").innerHTML = header();
-  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "dash" ? dashView() : historyView());
+  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "log" ? logView() : view.tab === "dash" ? dashView() : historyView());
 }
-// Pemandangan rute di header. Kendaraan bergerak sesuai titik terakhir yang dicatat.
-const POS = [70,128,204,232,318,318,318,286,204,176,40];
+// Peta perjalanan di header, dari rumah sampai rumah lagi. [ikon bawaan, id titik]
+// Titik yang disembunyikan tidak digambar, dan ikon yang diganti pengguna ikut dipakai.
+const PETA = [["rumah","rumah"], ["motor","rumah"], ["singgah","singgah"], ["halte","parkir"], ["bis","bisPagi"], ["singgah","halteKantor"], ["gedung","masuk"],
+  ["masuk","masuk"], ["keluar","keluar"], ["bis","bisSore"], ["halte","halteAsal"], ["motor","motorPulang"], ["rumah","tiba"]];
 function scene(k) {
+  const day = (k && db.days[k]) || {}, isi = PETA.filter(x => tampil(x[1])), lebar = 336/isi.length, x = i => 12 + lebar*(i + .5);
+  const ikon = ([bawaan, id]) => bawaan === "rumah" || bawaan === "gedung" ? bawaan : titik(id).ikon || bawaan;
   let v = "";
   if (k) {
-    const n = db.luar[k] ? 0 : nextStep(db.days[k] || {}), i = n-1, x = n ? POS[i] : 40;
-    const bis = i >= 3 && i <= 8, balik = i >= 6;
-    v = `<g class="kendaraan" transform="translate(${x-15} 41) scale(.94)">${balik && !bis ? flip(MOTOR) : bis ? ICONS.bis : MOTOR}</g>`;
+    const i = db.luar[k] ? -1 : lastStep(day), bis = i >= 3 && i <= 8;
+    const ganti = titik(bis ? (i >= 6 ? "bisSore" : "bisPagi") : i >= 6 ? "motorPulang" : "rumah").ikon;
+    const pakai = ["bis","kereta","mobil","sepeda","jalan"].includes(ganti) ? ganti : bis ? "bis" : "motor";
+    // Kendaraan berhenti di bawah titik terakhir yang dicatat.
+    const n = i < 0 ? 0 : Math.max(0, isi.map(p => STEPS.findIndex(s => s.id === p[1]) <= i).lastIndexOf(true));
+    v = `<g class="kendaraan" transform="translate(${(x(n) - 12.500).toFixed(1)} 45.500) scale(.78)">${ICONS[pakai]}</g>`;
   }
-  return `<svg class="scene" viewBox="0 17 360 61" aria-hidden="true">
-   <g transform="translate(0 15.640) scale(1 .77)"><g fill="#fff" opacity=".2"><path d="M22 68V46l18-14 18 14v22z"/><path d="M104 68V40h22v28zM129 68V48h24v20z"/>
-    <path d="M182 68V40h44v5h-39v23zM221 45h5v23h-5z"/>
-    <path d="M262 68V34h16v34zM281 68V22h14v46zM335 68V28h15v40z"/><path d="M299 68V44h32v24z"/></g>
-   </g>
+  return `<svg class="scene" viewBox="0 16 360 62" aria-hidden="true">
+   <g fill="#fff" opacity=".09"><path d="M0 70V54h26V44h22v26zM64 70V50h30v20zM108 70V42h16v28zM126 70V56h34v14zM182 70V46h20v24zM204 70V38h15v32zM222 70V52h30v18zM270 70V44h18v26zM290 70V56h28v14zM326 70V48h34v22z"/></g>
+   ${isi.map((p,i) => `<g class="pos${T(day,p[1]) && !(p[0] === "gedung" && db.luar[k] && db.luar[k].jenis === "WFH") ? " lewat" : ""}" transform="translate(${(x(i) - 10.500).toFixed(1)} 19) scale(.656)">${ICONS[ikon(p)]}</g>`).join("")}
    <path d="M0 71h360" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M0 76h360" stroke="#fff" stroke-width="1.500" stroke-dasharray="10 9" opacity=".4"/>${v}</svg>`;
 }
 const monthName = m => asDate(m + "-01").toLocaleDateString("id-ID", {month:"long", year:"numeric"});
 function header() {
-  const merek = `<span class="merek">Catat Perjalanan</span>`;
+  const merek = `<span class="merek">Jejak Langkah</span>`;
   const gir = `<button data-setting class="gir" aria-label="Setting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button>`;
   const judul = (t, g) => `<div class="top"><div class="tgl">${g ? `<i class="gir"></i>` : ""}<div class="pilih">${merek}<h1>${t}</h1></div>${g ? gir : ""}</div>${scene()}</div>`;
   if (!db.login) return judul("Selamat datang");
@@ -493,14 +622,14 @@ function header() {
   if (view.tab === "fuel") return judul("Riwayat Bensin", 1);
   if (view.tab === "history") return judul("Riwayat", 1);
   if (view.tab === "dash") {
-    const m = view.month, first = Object.keys(db.days).sort()[0];
+    const m = view.month, first = semuaTanggal()[0];
     return `<div class="top"><div class="tgl"><button data-mon="-1" aria-label="Bulan sebelumnya" ${!first || m <= first.slice(0,7) ? "disabled" : ""}>‹</button>
       <div class="pilih">${merek}<h1>${monthName(m)}</h1></div>
       <button data-mon="1" aria-label="Bulan berikutnya" ${m >= today().slice(0,7) ? "disabled" : ""}>›</button>${gir}</div>${scene()}</div>`;
   }
-  const k = shownDay;
+  const k = shownDay, atas = view.tab === "log" ? `<span class="merek">Logbook Kerja</span>` : merek;
   return `<div class="top"><div class="tgl"><button data-shift="-1" aria-label="Hari sebelumnya">‹</button>
-     <button data-add class="pilih" aria-label="${longDate(k)}, ganti tanggal">${merek}<h1>${longDate(k)}</h1></button>
+     <button data-add class="pilih" aria-label="${longDate(k)}, ganti tanggal">${atas}<h1>${longDate(k)}</h1></button>
      <button data-shift="1" aria-label="Hari berikutnya" ${k >= kalender() ? "disabled" : ""}>›</button>${gir}</div>${scene(k)}</div>`;
 }
 
@@ -511,7 +640,8 @@ function dayTime(k) {
   // Hari ini yang masih berjalan dihitung sampai saat ini.
   const upTo = (a,b) => {
     const g = gap(d,a,b); if (g != null) return g;
-    if (!live || !T(d,a)) return 0;
+    // "Masih di jalan" hanya berlaku kalau hari itu memang berangkat dari rumah, bukan WFH.
+    if (!live || !T(d,a) || (b === "tiba" && (db.luar[k] || !T(d,"rumah") || !tampil("tiba")))) return 0;
     const n = mins(nowT()) - mins(T(d,a));
     return n >= 0 ? n : mins(nowT()) < 240 ? n + 1440 : 0;
   };
@@ -519,38 +649,49 @@ function dayTime(k) {
   let jalan;
   if (total != null) jalan = Math.max(0, total - kerja);
   else jalan = (T(d,"masuk") || !T(d,"keluar") ? upTo("rumah","masuk") : 0) + upTo("keluar","tiba");
-  const lengkap = (db.luar[k] ? ["masuk","keluar"] : ["rumah","masuk","keluar","tiba"]).every(x => T(d,x));
+  const lengkap = (db.luar[k] ? ["masuk","keluar"] : ["rumah","masuk","keluar","tiba"]).filter(tampil).every(x => T(d,x));
   return {kerja, jalan, lengkap: lengkap || live};
+}
+// Satu kartu pembagian waktu: kerja, di jalan, dan sisanya untuk keluarga.
+function porsi(judul, sub, kerja, jalan, total) {
+  total = Math.max(kerja + jalan, total);
+  const rumah = total - kerja - jalan, pk = Math.round((kerja+jalan)/total*100), pj = Math.min(pk, Math.round(jalan/total*100));
+  const rows = [["kerja","Kerja",kerja,pk-pj],["jalan","Di jalan",jalan,pj],["rumah","Keluarga",rumah,100-pk]];
+  return `<section class="card porsi num"><h2>${judul}</h2><p class="small mute">${sub}</p>
+    <div class="dua"><div><span class="mute">Untuk kantor</span><b>${pk}%</b></div><div><span class="mute">Untuk keluarga</span><b>${100-pk}%</b></div></div>
+    <div class="bar" aria-hidden="true">${rows.map(x => x[2] ? `<i class="p-${x[0]}" style="flex-grow:${x[2]}"></i>` : "").join("")}</div>
+    <table><tbody>${rows.map(x => `<tr><th scope="row"><i class="p-${x[0]}"></i>${x[1]}</th><td>${dur(x[2])}</td><td>${x[3]}%</td></tr>`).join("")}</tbody></table></section>`;
 }
 function dashView() {
   const m = view.month, all = Object.keys(db.days).sort(), ks = all.filter(k => k.startsWith(m));
   const [y,mo] = m.split("-").map(Number), nDays = new Date(y,mo,0).getDate(), now = m === today().slice(0,7);
   const day = now ? +today().slice(8) : nDays;
-  if (!ks.length) return `<p class="card mute" style="margin-top:4px">Belum ada catatan di bulan ini.</p>`;
-  // Kalau aplikasi baru dipakai di tengah bulan, hari sebelum catatan pertama tidak dihitung.
-  const start = all[0] > m + "-01" ? all[0] : m + "-01";
-  const end = now ? new Date() : new Date(y,mo,1);
-  const [sy,sm,sd] = start.split("-");
-  let kerja = 0, jalan = 0, jarak = 0, belum = 0, tanpaKm = 0, nKerja = 0;
+  if (!semuaTanggal().some(k => k.startsWith(m))) return `<p class="card mute" style="margin-top:4px">Belum ada catatan di bulan ini.</p>`;
+  // Selalu dihitung dari tanggal 1 jam 00:00. Hari tanpa catatan, termasuk Sabtu dan Minggu, berarti 24 jam untuk keluarga.
+  const start = m + "-01";
+  let end = now ? new Date() : new Date(y,mo,1);
+  // Jam hari ini yang sudah diisi lebih awal dari jam sekarang (misalnya check out nanti sore) tetap punya tempat.
+  if (now) Object.values(db.days[today()] || {}).forEach(e => { if (e.t) { const [h,n] = e.t.split(":"), t = new Date(asDate(today()).setHours(h,n,0,0)); if (t > end) end = t; } });
+  let kerja = 0, jalan = 0, jarak = 0, belum = 0, tanpaKm = 0, nKerja = 0, nAktif = 0, totalAktif = 0;
   ks.forEach(k => { const t = dayTime(k), j = km(db.days[k]);
-    kerja += t.kerja; jalan += t.jalan; if (t.kerja) nKerja++; if (!t.lengkap) belum++;
-    if (j == null) { if (k !== today() && !db.luar[k]) tanpaKm++; } else jarak += j; });
-  const total = Math.max(kerja + jalan, Math.round((end - new Date(sy,sm-1,sd)) / 6e4)), rumah = total - kerja - jalan;
-  const pk = Math.round((kerja+jalan)/total*100), pj = Math.min(pk, Math.round(jalan/total*100));
+    kerja += t.kerja; jalan += t.jalan; if (t.kerja) nKerja++;
+    // Hari kerja = hari yang punya jam kerja atau perjalanan. Hari ini baru dihitung sampai saat ini.
+    if (t.kerja + t.jalan > 0) { nAktif++; totalAktif += Math.max(t.kerja + t.jalan, k === today() ? Math.min(1440, Math.round((end - asDate(k).setHours(0,0,0,0)) / 6e4)) : 1440); } if (!t.lengkap) belum++;
+    if (j == null) { if (k !== today() && !db.luar[k] && tampil("rumah") && tampil("tiba")) tanpaKm++; } else jarak += j; });
+  const total = Math.round((end - new Date(y,mo-1,1)) / 6e4);
   let kosong = 0;
   for (let k = start; k.startsWith(m) && k < today(); k = shift(k,1)) { const w = asDate(k).getDay(); if (w && w < 6 && !db.days[k] && !db.libur[k] && !db.luar[k]) kosong++; }
-  const rows = [["kerja","Kerja",kerja,pk-pj],["jalan","Di jalan",jalan,pj],["rumah","Keluarga",rumah,100-pk]];
   const box = (l,v,sub) => `<div><span class="mute">${l}</span><b>${v}</b><span class="mute">${sub}</span></div>`;
   const avg = n => nKerja ? dur(Math.round(n/nKerja)) + " per hari" : "";
-  const notes = [`Keluarga adalah semua waktu di luar kerja dan jalan, termasuk tidur dan hari libur. Dihitung sejak ${asDate(start).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}${start !== m + "-01" ? ", catatan pertamamu" : ""}.`];
-  if (kosong) notes.push(`${kosong} hari Senin sampai Jumat tanpa catatan ikut terhitung sebagai waktu keluarga.`);
+  const notes = ["Keluarga adalah semua waktu di luar kerja dan jalan, termasuk tidur."];
+  if (kosong) notes.push(`${kosong} hari Senin sampai Jumat tanpa catatan dianggap tidak kerja. Di Sebulan penuh, 24 jamnya dihitung untuk keluarga.`);
   const luarKosong = Object.keys(db.luar).filter(k => k.startsWith(m) && !db.days[k] && k !== today()).length;
   if (luarKosong) notes.push(`${luarKosong} hari WFH/Dinas belum ada jam absennya, jadi jam kerjanya belum terhitung.`);
   if (belum) notes.push(`${belum} hari catatannya belum lengkap, jadi totalnya bisa kurang.`);
   if (tanpaKm) notes.push(`${tanpaKm} hari belum masuk hitungan jarak karena odometernya belum lengkap.`);
-  return `<section class="card porsi num"><div class="dua"><div><span class="mute">Untuk kantor</span><b>${pk}%</b></div><div><span class="mute">Untuk keluarga</span><b>${100-pk}%</b></div></div>
-    <div class="bar" aria-hidden="true">${rows.map(x => x[2] ? `<i class="p-${x[0]}" style="flex-grow:${x[2]}"></i>` : "").join("")}</div>
-    <table><tbody>${rows.map(x => `<tr><th scope="row"><i class="p-${x[0]}"></i>${x[1]}</th><td>${dur(x[2])}</td><td>${x[3]}%</td></tr>`).join("")}</tbody></table></section>
+  const kini = ks.includes(today()) && now && nAktif ? ", hari ini sampai saat ini" : "";
+  return `${nAktif ? porsi("Hari kerja saja", `${nAktif} hari kerja${kini}. Hari tanpa kerja tidak dihitung.`, kerja, jalan, totalAktif) : `<section class="card porsi"><h2>Hari kerja saja</h2><p class="small mute">Belum ada hari kerja tercatat di bulan ini.</p></section>`}
+   ${porsi("Sebulan penuh", `Tanggal 1 sampai ${now ? "saat ini" : "akhir bulan"}, termasuk Sabtu, Minggu, dan hari libur.`, kerja, jalan, total)}
    <div class="stats dash num">${box("Motoran", fmt(jarak) + " km", ks.some(k => km(db.days[k]) != null) ? fmt(jarak/Math.max(1,ks.filter(k => km(db.days[k]) != null).length)) + " km per hari" : "")}
     ${box("Total kerja", dur(kerja), avg(kerja))}${box("Di jalan", dur(jalan), avg(jalan))}
     ${box(now ? "Bulan ini sudah" : "Lama bulan", day + " hari", now ? `dari ${nDays} hari (${Math.round(day/nDays*100)}%)` : `${ks.length} hari tercatat`)}</div>
@@ -558,12 +699,13 @@ function dashView() {
 }
 const warnaLibur = k => db.libur[k] && db.libur[k].jenis === "Cuti Tahunan" ? "ungu" : "bad";
 const semuaTanggal = () => [...new Set([...Object.keys(db.days), ...Object.keys(db.libur), ...Object.keys(db.luar)])].sort();
+const pantauMotor = () => tampil("rumah") || tampil("tiba");
 const tanpaMotor = k => !T(db.days[k] || {}, "rumah") && !T(db.days[k] || {}, "tiba");
 // Di hari WFH / Dinas cukup absen masuk dan keluar.
 const ABSEN = [5, 6];
 function langkah(k) {
   const d = db.days[k] || {};
-  return db.luar[k] ? ABSEN.find(i => !d[STEPS[i].id]) ?? STEPS.length : nextStep(d);
+  return db.luar[k] ? ABSEN.find(i => tampil(STEPS[i].id) && !d[STEPS[i].id]) ?? STEPS.length : nextStep(d);
 }
 const adaIsi = d => !!d && Object.values(d).some(e => e.t);
 const over = d => Math.max(0, (gap(d,"masuk","keluar") || 0) - JAM_KERJA_NORMAL*60);
@@ -646,11 +788,11 @@ function batangHari(day) {
 function todayView() {
   const k = shownDay, day = db.days[k] || {}, i = langkah(k), s = STEPS[i], luar = db.luar[k], isToday = k === today();
   // Ditawarkan kalau hari kerja sudah lewat, atau semua langkah selesai, tanpa jam berangkat dan sampai rumah.
-  const tawar = !luar && !db.libur[k] && tanpaMotor(k) && (!s || (k < today() && !akhirPekan(k)));
+  const tawar = pantauMotor() && !luar && !db.libur[k] && tanpaMotor(k) && (!s || (k < today() && !akhirPekan(k)));
   let top;
   if (!s) top = `<p class="lengkap"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg>${luar ? "Jam kerja" : "Perjalanan"} ${isToday ? "hari ini" : "tanggal ini"} lengkap</p>`;
   else top = `<section class="card now ${s.mode}"><form id="now" autocomplete="off">
-     <div class="judul"><span class="bulat">${icon(s)}</span><div><span class="tag num">${luar ? "Jam kerja " + luar.jenis : `Langkah ${i+1} dari ${STEPS.length}`}</span><h2>${s.ask}</h2></div></div>
+     <div class="judul"><span class="bulat">${icon(s)}</span><div><span class="tag num">${luar ? "Jam kerja " + luar.jenis : `Langkah ${STEPS.slice(0,i+1).filter(x => tampil(x.id)).length} dari ${STEPS.filter(x => tampil(x.id)).length}`}</span><h2>${esc(namaTitik(s))}</h2></div></div>
      ${isToday ? "" : timeField("nt", i, "")}
      ${fields(s, k, i, {}, "n")}
      <button class="go num">${isToday ? `Catat <span id="clock">${nowT()}</span>` : "Simpan, lanjut"}</button>
@@ -661,6 +803,7 @@ function todayView() {
    ${!db.libur[k] && !luar && tanpaMotor(k) ? `<div class="row" style="margin-top:12px">${!db.days[k] ? `<button class="btn danger" data-libur>Libur / cuti</button>` : ""}${tawar ? "" : `<button class="btn biru" data-luar="WFH">WFH / Dinas</button>`}</div>` : ""}
    ${luar && tanpaMotor(k) ? "" : stats(k)}
    ${batangHari(day)}${timeline(k)}`}
+   ${db.libur[k] && !db.days[k] && !view.tetap ? "" : `<div class="row tengah"><button class="link" data-setting="aturtitik">Atur titik perjalanan</button></div>`}
    ${db.days[k] ? `<div class="row" style="margin-top:14px"><button class="btn danger" data-del>Hapus catatan tanggal ini</button></div>` : ""}`;
 }
 function historyView() {
@@ -674,7 +817,7 @@ function historyView() {
   const overs = ks.map(k => over(db.days[k])).filter(x => x > 0), totalOver = overs.reduce((a,b) => a+b, 0);
   const jumlahKm = r1(ks.reduce((a,k) => a + (km(db.days[k]) || 0), 0));
   return `<div class="saring"><select data-bulan aria-label="Pilih bulan">${bulan.map(x => `<option value="${x}"${x === m ? " selected" : ""}>${monthName(x)}</option>`).join("")}</select>
-     <button class="btn kecil" data-export ${pertama ? "" : "disabled style='opacity:.5'"}>Ekspor CSV</button></div>
+     ${tombolLap("jalan")}</div>
    <p class="small mute num ringkas">${ks.length ? `${ks.length} hari tercatat · kerja ${dur(kerja)} · ${lates.length ? `telat ${lates.length} kali (${dur(lates.reduce((a,b) => a+b, 0))})` : "tidak pernah telat"} · ${fmt(jumlahKm)} km motor` : "Belum ada perjalanan tercatat di bulan ini."}${JENIS_LUAR.map(j => [j, semua.filter(k => db.luar[k] && db.luar[k].jenis === j).length]).filter(x => x[1]).map(x => ` · ${x[0]} ${x[1]} hari`).join("")}</p>
    ${ks.length ? `<div class="rekap num"><span>Total over bulan ini<span class="small">${overs.length ? overs.length + " hari kerja" : "Belum ada hari kerja"} lebih dari ${JAM_KERJA_NORMAL} jam</span></span><b>${totalOver ? durHari(totalOver) : "Tidak ada"}</b></div>` : ""}
    <div class="card list">${semua.reverse().map(k => {
@@ -682,10 +825,10 @@ function historyView() {
      const tgl = `<span class="${merah ? warna : ""}">${asDate(k).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})}</span>`, ket = libur ? `<span class="small ${warna}">${d ? libur.jenis + ": " : ""}${esc(libur.ket)}</span>` : luar ? `<span class="small biru">${d ? luar.jenis + ": " : ""}${esc(luar.ket)}</span>` : "";
      if (!d) return `<button class="hari num" data-day="${k}"><span>${tgl}${ket}</span><span class="k ${luar ? "biru" : merah ? warna : "mute"}">${luar ? `<b>${luar.jenis}</b>` : merah ? `<b>${libur ? libur.jenis : "Libur"}</b>` : "Belum ada data"}</span></button>`;
      const t = late(d), j = km(d), w = gap(d,"masuk","keluar"), o = over(d);
-     return `<button class="hari rec num" data-day="${k}"><span>${tgl}${ket}<span class="small mute">${luar && tanpaMotor(k) ? `Absen ${T(d,"masuk") || "–"} sampai ${T(d,"keluar") || "–"}` : `${T(d,"rumah") || "–"} sampai ${T(d,"tiba") || "–"}`}</span>
+     return `<button class="hari rec num" data-day="${k}"><span>${tgl}${ket}<span class="small mute">${(luar || !pantauMotor()) && tanpaMotor(k) ? `Absen ${T(d,"masuk") || "–"} sampai ${T(d,"keluar") || "–"}` : `${T(d,"rumah") || "–"} sampai ${T(d,"tiba") || "–"}`}</span>
        ${w == null ? "" : `<span class="small kerja">Kerja ${dur(w)}</span>`}
        ${luar || (merah && adaIsi(d)) || o ? `<span class="label">${luar ? `<i class="biru">${luar.jenis}</i>` : ""}${merah && adaIsi(d) ? `<i class="${warna}">Libur (Lembur)</i>` : ""}${o ? `<i class="over">Over : ${dur(o)}</i>` : ""}</span>` : ""}</span>
-       <span class="k"><span class="${t == null ? "mute" : t ? "bad" : "good"}">${t == null ? "Belum absen" : t ? "Telat " + dur(t) : "Tepat waktu"}</span>
+       <span class="k"><span class="${t == null ? "mute" : t ? "bad" : "good"}">${t == null ? (tampil("masuk") ? "Belum absen" : "") : t ? "Telat " + dur(t) : "Tepat waktu"}</span>
        <span class="small mute">${j == null ? "" : fmt(j) + " km"}</span></span></button>`; }).join("")}</div>`;
 }
 
@@ -693,7 +836,7 @@ const sheet = $("#sheet");
 function openEdit(k, i) {
   const s = STEPS[i], old = (db.days[k] || {})[s.id], e = old || {};
   sheet.className = s.mode;
-  sheet.innerHTML = `<form autocomplete="off"><h2>${s.ask}</h2>
+  sheet.innerHTML = `<form autocomplete="off"><h2>${esc(namaTitik(s))}</h2>
     ${timeField("et", i, e.t)}
     ${fields(s, k, i, e, "e")}
     <button class="go">Simpan</button>
@@ -703,9 +846,9 @@ function openEdit(k, i) {
   f.onsubmit = ev => { ev.preventDefault();
     const t = needTime(f); if (!t) return;
     const x = readFields(f, s, k, i); if (!x) return;
-    if (put(k, s.id, {t, ...x}, `${s.ask}, ${t}`)) sheet.close(); };
+    if (put(k, s.id, {t, ...x}, `${namaTitik(s)}, ${t}`)) sheet.close(); };
   const c = sheet.querySelector("[data-clear]");
-  if (c) c.onclick = () => { if (put(k, s.id, null, `${s.ask} dikosongkan`)) sheet.close(); };
+  if (c) c.onclick = () => { if (put(k, s.id, null, `${namaTitik(s)} dikosongkan`)) sheet.close(); };
   sheet.showModal();
 }
 const dmy = k => k.split("-").reverse().join("-");
@@ -715,7 +858,7 @@ function parseDmy(t) {
   return shift(k,0) === k ? k : null; // menolak 31-02-2026
 }
 // ---- Export dan import JSON ----
-function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, libur:db.libur, luar:db.luar, spek:db.spek}, null, 1); }
+function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap}, null, 1); }
 // Isi file diperiksa dan disusun ulang, supaya file rusak atau salah tidak merusak catatan.
 function bacaBackup(text) {
   const src = JSON.parse(text.replace(/^\ufeff/, ""));
@@ -727,7 +870,7 @@ function bacaBackup(text) {
       if (e.skip === true) { d[s.id] = {skip:true}; continue; }
       cek(/^([01]\d|2[0-3]):[0-5]\d$/.test(e.t)); const x = {t:e.t};
       if (e.odo != null) { cek(num(e.odo)); x.odo = r1(e.odo); }
-      if (e.bus != null) { cek(typeof e.bus === "string"); x.bus = e.bus.slice(0,20); }
+      if (e.bus != null) { cek(typeof e.bus === "string"); x.bus = e.bus.slice(0,30); }
       if (e.route != null) { cek(kata(e.route)); x.route = e.route; }
       if (e.seat != null) { cek(e.seat === 0 || e.seat === 1); x.seat = e.seat; }
       d[s.id] = x; }
@@ -741,24 +884,136 @@ function bacaBackup(text) {
   const luar = {};
   for (const k in src.luar || {}) { const x = src.luar[k];
     cek(tgl(k) && x && JENIS_LUAR.includes(x.jenis) && typeof x.ket === "string" && x.ket.trim()); luar[k] = {jenis:x.jenis, ket:x.ket.trim().slice(0,60)}; }
+  const jam = t => t === "" || t == null || /^([01]\d|2[0-3]):[0-5]\d$/.test(t), idLog = new Set();
+  const log = (src.log || []).map(x => {
+    cek(x && tgl(x.d) && Number.isSafeInteger(x.id) && x.id > 0 && !idLog.has(x.id) && Object.hasOwn(BAGIAN, x.bagian) && typeof x.judul === "string" && x.judul.trim() && jam(x.mulai) && jam(x.selesai) && (!x.status || STATUS_LOG.includes(x.status)));
+    const link = typeof x.link === "string" ? rapikanLink(x.link) : ""; cek(link != null); idLog.add(x.id);
+    const y = {id:x.id, d:x.d, bagian:x.bagian, judul:x.judul.trim().slice(0,120), detail:typeof x.detail === "string" ? x.detail.slice(0,4000) : "", mulai:x.mulai || "", selesai:x.selesai || "", link, status:x.status || ""};
+    if (Number.isSafeInteger(x.asal)) y.asal = x.asal;
+    return y; });
+  let ttk;
+  for (const s of STEPS) { const x = src.titik && src.titik[s.id]; if (!x) continue; const y = {};
+    if (x.nama != null) { cek(typeof x.nama === "string" && x.nama.trim()); y.nama = x.nama.trim().slice(0,40); }
+    if (x.ikon != null) { cek(Object.hasOwn(IKON, x.ikon)); y.ikon = x.ikon; }
+    if (x.sembunyi === true) y.sembunyi = true;
+    if (Object.keys(y).length) (ttk ||= {})[s.id] = y; }
+  cek(!ttk || STEPS.some(s => !(ttk[s.id] && ttk[s.id].sembunyi)));
   let sp;
-  if (src.spek) { sp = {}; for (const v of KENDARAAN) { const y = src.spek[v]; if (y) { cek(num(y.kml) && y.kml > 0 && num(y.tangki) && y.tangki > 0); sp[v] = {kml:y.kml, tangki:y.tangki}; } } }
-  return {days, fuel, libur, luar, spek:sp};
+  if (src.spek) { sp = {}; for (const v of KENDARAAN) { const y = src.spek[v]; if (y) { cek(num(y.kml) && y.kml > 0 && num(y.tangki) && y.tangki > 0); sp[v] = {kml:y.kml, tangki:y.tangki};
+    if (y.nama != null) { cek(typeof y.nama === "string" && y.nama.trim()); sp[v].nama = y.nama.trim().slice(0,30); }
+    if (y.ikon != null) { cek(["motor","mobil"].includes(y.ikon)); sp[v].ikon = y.ikon; } } } }
+  let bs;
+  if (src.bis) { const b = src.bis, l = j => { cek(Array.isArray(b[j]) && b[j].length <= 30 && b[j].every(x => typeof x === "string" && POLA_BIS[j].test(x) && x !== "LAINNYA")); return [...new Set(b[j])]; };
+    bs = {rute:l("rute"), kode:l("kode")}; bs.awal = bs.rute.includes(b.awal) ? b.awal : ""; }
+  return {days, fuel, libur, luar, log, titik:ttk, spek:sp, bis:bs, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
 }
+// ---- Import bensin dan logbook: menambah, tidak mengganti ----
+// Nama kolomnya sengaja mudah ditulis dari Excel. File cadangan lengkap juga bisa dipakai.
+const CONTOH = {
+  bensin: () => ({bensin:[
+    {tanggal:"2026-11-27", kendaraan:namaKend(KENDARAAN[0]), odometer:10120.5, bbm:JENIS_BBM[0], harga:10000, bayar:40000, status:"Full Tank"},
+    {tanggal:"2026-12-04", kendaraan:namaKend(KENDARAAN[0]), odometer:10283.2, bbm:JENIS_BBM[0], harga:10000, bayar:20000, status:"Partial Tank"},
+    {tanggal:"2026-12-09", kendaraan:namaKend(KENDARAAN[0]), odometer:10374.7, bbm:JENIS_BBM[0], liter:3.95, status:"Full Tank"}]}),
+  logbook: () => ({logbook:[
+    {tanggal:"2026-12-14", judul:"Rapat harian tim", detail:"Bahas kendala dan pembagian tugas.", mulai:"09:15", selesai:"09:30", link:"https://meet.google.com/abc-defg-hij", status:"Done"},
+    {tanggal:"2026-12-14", judul:"Rapikan laporan bulanan", status:"Bring to Tomorrow"},
+    {tanggal:"2026-12-14", bagian:"Lembur malam", judul:"Pantau rilis aplikasi", mulai:"21:00", selesai:"22:30", status:"Done"}]}),
+};
+const ada = v => v != null && String(v).trim() !== "";
+const sama = (a,b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+// Angka biasa (10374.7) atau tulisan Indonesia ("10.374,7", "Rp 40.000").
+function bacaAngka(v) {
+  if (typeof v === "number") return isFinite(v) && v >= 0 ? v : null;
+  const t = String(v).replace(/rp|\s/gi, "");
+  if (/^\d+\.\d{1,2}$/.test(t)) return +t;
+  return /^(\d+|\d{1,3}(\.\d{3})+)(,\d+)?$/.test(t) ? +t.replace(/\./g,"").replace(",",".") : null;
+}
+function bacaTanggal(v) {
+  const t = String(v).trim(), a = /^(\d{4})-(\d\d)-(\d\d)/.exec(t), b = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(t);
+  return a ? parseDmy(`${a[3]}-${a[2]}-${a[1]}`) : b ? parseDmy(`${p2(b[1])}-${p2(b[2])}-${b[3]}`) : null;
+}
+function bacaJam(v) {
+  if (!ada(v)) return "";
+  const m = /^(\d{1,2})[:.](\d\d)(?::\d\d)?$/.exec(String(v).trim());
+  return m && +m[1] < 24 && +m[2] < 60 ? p2(m[1]) + ":" + m[2] : null;
+}
+const gagal = m => { throw new Error(m); };
+const cariPilihan = (v, l, nama) => l.find(x => sama(x,v)) || gagal(`${nama} "${String(v).slice(0,30)}" tidak dikenal. Pilihannya: ${l.join(", ")}`);
+function tanggalImport(x) {
+  const v = x.tanggal ?? x.d; if (!ada(v)) gagal("tanggal kosong");
+  const d = bacaTanggal(v) || gagal(`tanggal "${String(v).slice(0,20)}" tidak benar`);
+  return d > kalender() ? gagal(`tanggal ${dmy(d)} belum terjadi`) : d;
+}
+function barisBensin(x) {
+  const d = tanggalImport(x), angka = (v, n) => { if (!ada(v)) return 0; const a = bacaAngka(v); return a == null ? gagal(`${n} "${String(v).slice(0,20)}" bukan angka`) : a; };
+  if (!ada(x.kendaraan ?? x.v)) gagal("kendaraan kosong"); if (!ada(x.bbm)) gagal("bbm kosong");
+  const kv = x.kendaraan ?? x.v, v = KENDARAAN.find(k => sama(namaKend(k), kv)) || KENDARAAN.find(k => sama(k, kv)) || cariPilihan(kv, KENDARAAN.map(namaKend), "kendaraan"), bbm = cariPilihan(x.bbm, JENIS_BBM, "bbm");
+  if (!ada(x.odometer ?? x.odo)) gagal("odometer kosong");
+  const odo = r1(angka(x.odometer ?? x.odo, "odometer"));
+  let harga = Math.round(angka(x.harga, "harga")), rp = Math.round(angka(x.bayar ?? x.rp, "bayar")), l = angka(x.liter, "liter");
+  if (!l) l = harga && rp ? rp/harga : gagal("isi liter, atau harga dan bayar");
+  l = Math.round(l*100)/100; if (!(l > 0)) gagal("liter harus lebih dari 0");
+  if (!rp && harga) rp = Math.round(l*harga); if (!harga && rp) harga = Math.round(rp/l);
+  const st = x.status ?? x.full, full = st === true || /^full( tank)?$/i.test(String(st ?? "").trim()) ? true : st === false || /^partial( tank)?$/i.test(String(st ?? "").trim()) ? false : gagal("status harus Full Tank atau Partial Tank");
+  return {d, v, odo, bbm, harga, rp, liter:l, full};
+}
+function barisLog(x) {
+  const d = tanggalImport(x), judul = ada(x.judul) ? String(x.judul).trim().slice(0,120) : gagal("judul kosong");
+  const mulai = bacaJam(x.mulai) ?? gagal(`jam mulai "${String(x.mulai).slice(0,15)}" tidak benar`), selesai = bacaJam(x.selesai) ?? gagal(`jam selesai "${String(x.selesai).slice(0,15)}" tidak benar`);
+  const status = ada(x.status) ? cariPilihan(x.status, STATUS_LOG, "status") : "", day = db.days[d] || {}, t = mulai || selesai;
+  // Tanpa "bagian", ditentukan dari jam check in dan check out di tanggal itu.
+  let bagian = t && T(day,"masuk") && t < T(day,"masuk") ? "pagi" : t && T(day,"keluar") && t >= T(day,"keluar") ? "malam" : "kerja";
+  if (ada(x.bagian)) bagian = Object.keys(BAGIAN).find(b => sama(b, x.bagian) || sama(BAGIAN[b], x.bagian)) || gagal(`bagian "${String(x.bagian).slice(0,20)}" tidak dikenal. Pilihannya: ${Object.values(BAGIAN).join(", ")}`);
+  if (mulai && selesai && selesai < mulai && bagian !== "malam") gagal("jam selesai lebih awal dari jam mulai");
+  const link = ada(x.link) ? rapikanLink(String(x.link)) || gagal("link meeting tidak benar") : "";
+  return {d, bagian, judul, detail: ada(x.detail) ? String(x.detail).trim().slice(0,4000) : "", mulai, selesai, link, status};
+}
+const JENIS_IMPORT = {
+  bensin: {nama:"bensin", kunci:["bensin","fuel"], isi:"fuel", baca:barisBensin, kode:x => [x.d, x.v, x.odo].join("|"), tab:"fuel"},
+  logbook: {nama:"logbook", kunci:["logbook","log"], isi:"log", baca:barisLog, kode:x => [x.d, x.bagian, x.judul.toLowerCase(), x.mulai, x.selesai].join("|"), tab:"log"},
+};
+function importTambah(jenis, text) {
+  const j = JENIS_IMPORT[jenis];
+  let src; try { src = JSON.parse(text.replace(/^\ufeff/, "")); } catch (e) { return toast("File ini bukan JSON yang benar. Bandingkan dengan file contoh."); }
+  const kunci = Array.isArray(src) ? null : j.kunci.find(k => src && Array.isArray(src[k])), rows = kunci ? src[kunci] : Array.isArray(src) ? src : null;
+  if (!rows) return toast(`Tidak ada daftar "${j.kunci[0]}" di file ini. Lihat file contoh.`);
+  const punya = new Set(db[j.isi].map(j.kode)), baru = [], salah = []; let dobel = 0;
+  rows.forEach((x,i) => { try {
+    if (!x || typeof x !== "object" || Array.isArray(x)) gagal("bukan data yang benar");
+    const y = j.baca(x), c = j.kode(y); if (punya.has(c)) { dobel++; return; } punya.add(c); baru.push(y);
+  } catch (e) { salah.push(`Data ke-${i+1}: ${e.message}`); } });
+  const tgl = baru.map(x => x.d).sort();
+  sheet.className = "motor";
+  sheet.innerHTML = `<form><h2>Import ${j.nama}</h2>
+    <p style="margin:0 0 8px"><b>${baru.length} catatan baru</b>${baru.length ? ` akan ditambahkan, dari ${dmy(tgl[0])} sampai ${dmy(tgl[tgl.length-1])}. Data yang sudah ada tidak berubah.` : "."}</p>
+    ${dobel ? `<p class="mute" style="margin:0 0 8px">${dobel} catatan dilewati karena sudah ada.</p>` : ""}
+    ${salah.length ? `<div class="salah"><b>${salah.length} catatan dilewati karena belum benar</b><ul>${salah.slice(0,20).map(x => `<li>${esc(x)}</li>`).join("")}</ul>${salah.length > 20 ? `<p>dan ${salah.length-20} lagi.</p>` : ""}</div>` : ""}
+    ${baru.length ? `<button class="go" style="margin-top:8px">Tambahkan ${baru.length} catatan</button>` : ""}
+    <div class="two"><button type="button" class="link" data-close>${baru.length ? "Batal" : "Tutup"}</button></div></form>`;
+  sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); if (!baru.length) return; sheet.close();
+    const id = idBaru(db[j.isi]);
+    view = {tab:j.tab}; if (j.tab === "log") { shownDay = tgl[tgl.length-1]; auto = shownDay === today(); }
+    ubah(() => { baru.forEach((x,i) => db[j.isi].push({id:id+i, ...x})); }, `${baru.length} catatan ${j.nama} ditambahkan`); scrollTo(0,0); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+let modeImport = "";
 window.importDone = text => {
+  const mode = modeImport; modeImport = "";
+  if (mode && text != null) return importTambah(mode, text);
   if (text == null) return toast("File tidak bisa dibaca.");
   let x; try { x = bacaBackup(text); } catch (e) { return toast("Ini bukan file cadangan yang benar. Data di HP tidak berubah."); }
-  const isi = (d,f) => `${Object.keys(d).length} hari perjalanan dan ${f.length} isi bensin`;
+  const isi = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, dan ${x.fuel.length} isi bensin`;
   sheet.className = "motor";
-  sheet.innerHTML = `<form><h2>Ganti semua data?</h2><p style="margin:0 0 8px">File cadangan: <b>${isi(x.days, x.fuel)}</b>.</p>
-    <p style="margin:0 0 16px">Data di HP sekarang: <b>${broken ? "tidak bisa dibaca" : isi(db.days, db.fuel)}</b>. Semuanya akan diganti dengan isi file.</p>
+  sheet.innerHTML = `<form><h2>Ganti semua data?</h2><p style="margin:0 0 8px">File cadangan: <b>${isi(x)}</b>.</p>
+    <p style="margin:0 0 16px">Data di HP sekarang: <b>${broken ? "tidak bisa dibaca" : isi(db)}</b>. Semuanya akan diganti dengan isi file.</p>
     <button class="go">Ganti dengan cadangan</button><div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
   sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); sheet.close();
     const rusak = broken; broken = false;
-    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.libur = x.libur; db.luar = x.luar; if (x.spek) db.spek = x.spek; else delete db.spek; }, "Data cadangan dipulihkan")) broken = rusak; };
+    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
   sheet.showModal();
 };
-function pilihFile() {
+function pilihFile(mode = "") {
+  modeImport = mode;
   if (native) return native.importFile();
   const i = document.createElement("input"); i.type = "file"; i.accept = ".txt,.json";
   i.onchange = () => i.files[0] && i.files[0].text().then(importDone, () => importDone(null)); i.click();
@@ -768,6 +1023,342 @@ function maskDate(el, type) {
   const v = el.value.replace(/\D/g,"").slice(0,8);
   el.value = v.slice(0,2) + (v.length >= 2 ? "-" : "") + v.slice(2,4) + (v.length >= 4 ? "-" : "") + v.slice(4);
 }
+
+// ---- Logbook kerja ----
+// Catatan: {id, d, bagian, judul, detail, mulai, selesai, link, status, asal}. Jam boleh kosong.
+// Baris check in dan check out diambil langsung dari Catat, jadi selalu ikut kalau jamnya diubah.
+const BAGIAN = {pagi:"Lembur pagi", kerja:"Jam kerja", malam:"Lembur malam"};
+const SETATUS = {"Done":"s-done", "On Progress":"s-jalan", "Rescheduled":"s-ulang", "Bring to Tomorrow":"s-besok"};
+const lamaLog = x => x.mulai && x.selesai ? (mins(x.selesai) - mins(x.mulai) + 1440) % 1440 : null;
+function urutLog(a, b) {
+  const n = x => { const t = x.mulai || x.selesai; if (!t) return -1; const m = mins(t); return x.bagian === "malam" && m < 720 ? m + 1440 : m; };
+  return n(a) - n(b) || a.id - b.id;
+}
+const idBaru = l => Math.max(Date.now(), ...l.map(x => x.id + 1));
+// Yang berstatus Bring to Tomorrow dan belum diambil ke hari lain.
+const bawaan = k => { const sudah = new Set(db.log.map(x => x.asal)); return db.log.filter(x => x.status === "Bring to Tomorrow" && x.d < k && !sudah.has(x.id)).sort((a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : urutLog(a,b)); };
+function ambil(xs, k) {
+  ubah(() => { xs.forEach(x => db.log.push({id:idBaru(db.log), d:k, bagian:"kerja", judul:x.judul, detail:x.detail, mulai:"", selesai:"", link:x.link, status:"", asal:x.id})); }, xs.length > 1 ? `${xs.length} catatan dipindah ke hari ini` : "Catatan dipindah ke hari ini");
+}
+// Menerima alamat biasa atau teks undangan yang memuat link. Hasil "" = kosong, null = tidak benar.
+function rapikanLink(t) {
+  t = t.trim(); if (!t) return "";
+  const m = /https?:\/\/[^\s<>"]+/i.exec(t);
+  if (m) t = m[0]; else if (/\s/.test(t) || /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(t)) return null; else t = "https://" + t;
+  try { const u = new URL(t); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") && u.href.length <= 1000 ? u.href : null; } catch (e) { return null; }
+}
+const hostLink = l => new URL(l).hostname.replace(/^www\./, "");
+function logItem(x) {
+  const jam = x.mulai && x.selesai ? `${x.mulai} sampai ${x.selesai}` : x.mulai ? `Mulai ${x.mulai}` : x.selesai ? `Selesai ${x.selesai}` : "", n = lamaLog(x), done = x.status === "Done";
+  return `<li class="log ${done ? "beres" : ""}"><button class="cek" role="checkbox" aria-checked="${done}" aria-label="Done: ${esc(x.judul)}" data-ldone="${x.id}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.500l3.500 3.500L13 4.500"/></svg></button>
+    <div class="isilog"><button data-ledit="${x.id}">${jam ? `<span class="small mute num">${jam}${n ? ` (${dur(n)})` : ""}</span>` : ""}<b>${esc(x.judul)}</b>${x.detail ? `<span class="rinci">${esc(x.detail)}</span>` : ""}</button>
+    ${x.status || x.link ? `<div class="label">${x.status ? `<i class="${SETATUS[x.status]}">${x.status}</i>` : ""}${x.link ? `<button class="tautan" data-llink="${x.id}">Buka meeting (${esc(hostLink(x.link))})</button>` : ""}</div>` : ""}</div></li>`;
+}
+function logView() {
+  const k = shownDay, isToday = k === today(), day = db.days[k] || {}, xs = db.log.filter(x => x.d === k).sort(urutLog), bawa = isToday ? bawaan(k) : [];
+  const bagian = b => xs.filter(x => x.bagian === b), done = xs.filter(x => x.status === "Done").length;
+  const judul = (b, l) => { const n = l.reduce((a,x) => a + (lamaLog(x) || 0), 0); return `<h2 class="bagian">${BAGIAN[b]}${n ? `<span class="num">${dur(n)}</span>` : ""}</h2>`; };
+  const daftar = l => `<ul class="logs">${l.map(logItem).join("")}</ul>`;
+  const absen = (id, teks, kosong) => T(day,id) ? `<div class="absen num"><span class="bulat kantor">${icon(STEPS.find(s => s.id === id))}</span><span>${teks}</span><b>${T(day,id)}</b></div>` : kosong ? `<div class="absen mute"><span class="bulat kosongan"></span><span>${kosong}</span></div>` : "";
+  const pagi = bagian("pagi"), kerja = bagian("kerja"), malam = bagian("malam");
+  return `${isToday ? "" : `<div class="row" style="margin-bottom:12px"><button class="btn" data-today>Kembali ke hari ini</button></div>`}
+   ${bawa.length ? `<section class="card bawa"><h2>Dibawa dari hari sebelumnya</h2><ul>${bawa.map(x => `<li><button data-ledit="${x.id}"><b>${esc(x.judul)}</b><span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})}</span></button><button class="btn kecil" data-lambil="${x.id}">Ambil</button></li>`).join("")}</ul>
+     ${bawa.length > 1 ? `<button class="link" data-lsemua>Ambil semua (${bawa.length})</button>` : ""}</section>` : ""}
+   <div class="atas logatas"><span class="small mute">${xs.length ? `${done} dari ${xs.length} selesai` : ""}</span>${tombolLap("logbook")}<button class="btn kecil utama" data-ladd>+ Tambah</button></div>
+   <section class="card buku">${pagi.length ? judul("pagi", pagi) + daftar(pagi) : ""}
+    ${absen("masuk", "Check in", tampil("masuk") ? "Belum check in" : "")}
+    ${kerja.length ? judul("kerja", kerja) + daftar(kerja) : `<p class="mute kosonglog">${isToday ? "Tulis rencana kerja hari ini, atau yang sedang kamu kerjakan." : "Tidak ada catatan jam kerja."}</p>`}
+    ${absen("keluar", "Check out pulang", T(day,"masuk") && tampil("keluar") ? "Belum check out" : "")}
+    ${malam.length ? judul("malam", malam) + daftar(malam) : ""}</section>`;
+}
+function pilihan(nama, isi, nilai, wajib) {
+  return `<div class="pil n${isi.length}" data-nama="${nama}" data-nilai="${nilai}"${wajib ? " data-wajib" : ""}>${isi.map(([v,l,c]) => `<button type="button" data-pil="${v}" aria-pressed="${v === nilai}"${c ? ` class="${c}"` : ""}>${l}</button>`).join("")}</div>`;
+}
+const nilaiPil = (f, n) => f.querySelector(`[data-nama="${n}"]`).dataset.nilai;
+function setPil(g, v) { g.dataset.nilai = v; g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pil === v)); }
+function openLog(id) {
+  const old = db.log.find(x => x.id === id), k = old ? old.d : shownDay, day = db.days[k] || {};
+  const e = old || {bagian: T(day,"keluar") ? "malam" : "kerja", judul:"", detail:"", mulai:"", selesai:"", link:"", status:""};
+  const jam = (n, l, t) => timeField("l" + n, 0, t, {name:n, label:l, bagian:e.bagian, sekarang:1, ap: e.bagian === "malam" ? "PM" : "AM"});
+  sheet.className = "kantor";
+  sheet.innerHTML = `<form autocomplete="off" novalidate class="fuel"><h2>${old ? "Ubah catatan" : "Catatan kerja"}</h2>
+    <div class="f"><label for="lj1">Kalimat singkat</label><input id="lj1" name="judul" maxlength="120" autocapitalize="sentences" placeholder="Contoh: Rapat rencana sprint" value="${esc(e.judul)}"></div>
+    <div class="f"><label for="ld1">Detail (boleh kosong)</label><textarea id="ld1" name="detail" maxlength="4000" rows="3" autocapitalize="sentences">${esc(e.detail)}</textarea></div>
+    <div class="f"><span class="lbl">Waktu</span>${pilihan("bagian", Object.entries(BAGIAN), e.bagian, 1)}</div>
+    ${jam("mulai", "Mulai (boleh kosong)", e.mulai)}${jam("selesai", "Selesai (boleh kosong)", e.selesai)}
+    <div class="f"><label for="ll1">Link meeting (boleh kosong)</label><input id="ll1" name="link" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="Tempel link Zoom, Meet, atau Teams" value="${esc(e.link)}"></div>
+    <div class="f"><span class="lbl">Status (boleh kosong)</span>${pilihan("status", STATUS_LOG.map(x => [x,x,SETATUS[x]]), e.status)}</div>
+    <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-hapuslog>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err"), [wm, ws] = f.querySelectorAll(".waktu"), gb = f.querySelector('[data-nama="bagian"]');
+  let pilihSendiri = !!old;
+  const samakan = b => [wm, ws].forEach(w => { w.dataset.bagian = b; if (jamInput(w).value) tebakAp(w); else setAp(w, b === "malam" ? "PM" : "AM"); showTime(w); });
+  gb.addEventListener("pilih", () => { pilihSendiri = true; samakan(gb.dataset.nilai); });
+  // Jam mulai sebelum check in atau setelah check out: bagiannya ikut menyesuaikan.
+  const cekBagian = () => { const t = readTime(wm); if (pilihSendiri || !t) return;
+    const b = T(day,"masuk") && t < T(day,"masuk") ? "pagi" : T(day,"keluar") && t >= T(day,"keluar") ? "malam" : T(day,"masuk") ? "kerja" : gb.dataset.nilai;
+    if (b !== gb.dataset.nilai) { setPil(gb, b); ws.dataset.bagian = wm.dataset.bagian = b; if (!jamInput(ws).value) setAp(ws, b === "malam" ? "PM" : "AM"); } };
+  wm.addEventListener("jam", cekBagian);
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const judul = f.judul.value.trim(), mulai = readTime(wm), selesai = readTime(ws), link = rapikanLink(f.link.value), bagian = nilaiPil(f, "bagian");
+    if (!judul) return fail("Isi kalimat singkatnya dulu.", f.judul);
+    if (jamInput(wm).value && !mulai) return fail("Jam mulai belum benar. Contohnya 09:30.", jamInput(wm));
+    if (jamInput(ws).value && !selesai) return fail("Jam selesai belum benar. Contohnya 10:15.", jamInput(ws));
+    if (mulai && selesai && selesai < mulai && bagian !== "malam") return fail("Jam selesai lebih awal dari jam mulai. Cek AM/PM-nya.", jamInput(ws));
+    if (link == null) return fail("Link meeting belum benar. Contohnya https://meet.google.com/abc", f.link);
+    const x = {id: id || idBaru(db.log), d:k, bagian, judul, detail:f.detail.value.trim(), mulai:mulai || "", selesai:selesai || "", link, status:nilaiPil(f, "status")};
+    if (old && old.asal) x.asal = old.asal;
+    if (ubah(() => { db.log = db.log.filter(y => y.id !== x.id).concat(x); }, "Catatan tersimpan")) sheet.close(); };
+  const del = f.querySelector("[data-hapuslog]");
+  if (del) del.onclick = () => { if (ubah(() => { db.log = db.log.filter(y => y.id !== id); }, "Catatan dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0; if (!old) f.judul.focus();
+}
+function bukaLink(l) { if (native) native.openLink(l); else window.open(l, "_blank", "noopener"); }
+
+// ---- Laporan PDF: logbook dan perjalanan per bulan, bensin per tahun (lewat dialog cetak) ----
+const adaKerja = k => { const d = db.days[k] || {}; return !!(T(d,"masuk") || T(d,"keluar")); };
+const JENIS_LAP = {
+  logbook: {judul:"Ekspor logbook", warna:"kantor", label:"Bulan", daftar:() => [...db.log.map(x => x.d), ...Object.keys(db.days).filter(adaKerja)].map(k => k.slice(0,7)), kini:() => shownDay.slice(0,7), nama:monthName, buat:b => ["Logbook " + monthName(b), laporan(b)]},
+  jalan: {judul:"Ekspor perjalanan", warna:"motor", label:"Bulan", daftar:() => Object.keys(db.days).map(k => k.slice(0,7)), kini:() => view.month || kalender().slice(0,7), nama:monthName,
+    gaya:[["ringkas","Ringkas"],["harian","Harian"]], buat:(b, g) => ["Riwayat perjalanan " + monthName(b) + (g === "harian" ? " harian" : ""), lapJalan(b, g)]},
+  bensin: {judul:"Ekspor bensin", warna:"motor", label:"Tahun", daftar:() => db.fuel.map(x => x.d.slice(0,4)), kini:() => kalender().slice(0,4), nama:t => t, buat:t => ["Riwayat bensin " + t, lapBensin(t)]},
+};
+const daftarLap = j => [...new Set(JENIS_LAP[j].daftar())].sort().reverse();
+const tombolLap = j => `<button class="btn kecil" data-ekspor="${j}" ${daftarLap(j).length ? "" : "disabled style='opacity:.5'"}>Ekspor PDF</button>`;
+function openEkspor(j) {
+  const o = JENIS_LAP[j], ini = o.kini();
+  const ketGaya = {ringkas:"Satu baris per tanggal, sekitar 1 halaman.", harian:"Semua titik setiap hari, sekitar 5 halaman."};
+  sheet.className = o.warna;
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${o.judul}</h2>
+    <div class="f"><label for="xb">${o.label}</label><select id="xb" name="waktu">${daftarLap(j).map(b => `<option value="${b}"${b === ini ? " selected" : ""}>${o.nama(b)}</option>`).join("")}</select></div>
+    ${o.gaya ? `<div class="f"><span class="lbl">Tampilan</span>${pilihan("gaya", o.gaya, "ringkas", 1)}<p class="small mute hint" id="xg">${ketGaya.ringkas}</p></div>` : ""}
+    <div class="f"><label for="xn">Nama lengkap</label><input id="xn" name="lengkap" maxlength="60" autocapitalize="words" value="${esc(db.lengkap || "")}"></div>
+    <p class="err" role="alert" hidden></p><button class="go">Buat PDF</button>
+    <p class="small mute hint">Di layar berikutnya, pilih “Simpan sebagai PDF”.</p>
+    <div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
+  const f = sheet.querySelector("form");
+  if (o.gaya) f.querySelector("[data-nama=gaya]").addEventListener("pilih", () => { $("#xg").textContent = ketGaya[nilaiPil(f, "gaya")]; });
+  f.onsubmit = ev => { ev.preventDefault(); const nama = f.lengkap.value.trim(), b = f.waktu.value, g = o.gaya && nilaiPil(f, "gaya");
+    if (!nama) { const e = f.querySelector(".err"); e.textContent = "Isi nama lengkap dulu."; e.hidden = false; return f.lengkap.focus(); }
+    if (nama !== db.lengkap) { db.lengkap = nama; if (!save()) toast("Nama lengkap gagal disimpan."); }
+    sheet.close(); cetak(...o.buat(b, g)); };
+  sheet.showModal();
+}
+function cetak(judul, html) {
+  if (native) return native.print(judul, html);
+  document.querySelectorAll("iframe.cetak").forEach(x => x.remove());
+  const i = document.createElement("iframe"), asal = document.title; i.className = "cetak";
+  i.onload = () => { document.title = judul; i.contentWindow.focus(); i.contentWindow.print(); document.title = asal; };
+  i.srcdoc = html; document.body.append(i);
+}
+// Dijalankan di dalam halaman laporan: membagi isi ke lembar A4 supaya satu hari tidak terpotong.
+function bagiHalaman() {
+  const asal = document.getElementById("isi"), kaki = document.body.dataset.kaki;
+  let m;
+  const lembar = () => { const p = document.createElement("section"); p.className = "lembar"; p.innerHTML = "<main></main><footer><span></span><span></span></footer>"; document.body.append(p); m = p.firstChild; };
+  const muat = () => m.scrollHeight <= m.clientHeight;
+  lembar();
+  for (const b of [...asal.children]) {
+    m.append(b); if (muat()) continue;
+    if (m.children.length > 1) {
+      b.remove();
+      // Judul tabel tidak ditinggal sendirian di bawah halaman, dan kepala tabel diulang di lembar baru.
+      const bawa = [];
+      while (m.children.length > 1 && m.lastElementChild.matches(".kd,.th")) { bawa.unshift(m.lastElementChild); m.lastElementChild.remove(); }
+      const th = b.matches(".br") && !bawa.length && [...document.querySelectorAll(".lembar .th")].at(-1);
+      lembar(); if (th) m.append(th.cloneNode(true)); m.append(...bawa, b); if (muat()) continue;
+    }
+    if (!b.matches("article")) continue;
+    // Hari yang lebih panjang dari satu lembar dilanjutkan ke lembar berikutnya.
+    const antre = [...b.querySelectorAll(".it")]; antre.forEach(x => x.remove());
+    let a = b;
+    const lanjut = () => { const c = a.cloneNode(true); c.querySelectorAll(".it,.tnd").forEach(x => x.remove()); const t = c.querySelector(".tgl"); t.innerHTML = ""; t.append(b.querySelector(".tgl p").cloneNode(true)); t.insertAdjacentHTML("beforeend", "<p class='kj'>lanjutan</p>"); lembar(); m.append(c); a = c; };
+    while (antre.length) {
+      const x = antre.shift(), kg = a.querySelector(".kg"); kg.append(x); if (muat()) continue;
+      if (kg.querySelectorAll(".it").length > 1) { x.remove(); antre.unshift(x); lanjut(); continue; }
+      const p = x.querySelector("p"); if (!p) continue;
+      const teks = p.textContent; let lo = 1, hi = teks.length;
+      while (lo < hi) { const n = Math.ceil((lo + hi)/2); p.textContent = teks.slice(0,n); if (muat()) lo = n; else hi = n - 1; }
+      const spasi = Math.max(teks.lastIndexOf(" ", lo), teks.lastIndexOf("\n", lo)), n = spasi > lo/2 ? spasi : lo;
+      p.textContent = teks.slice(0,n); const sisa = teks.slice(n).trim(); if (!sisa) continue;
+      const y = x.cloneNode(true); y.querySelector("p").textContent = sisa; y.querySelector(".w").textContent = ""; y.querySelector(".st").textContent = ""; y.querySelector(".lb")?.remove(); antre.unshift(y); lanjut();
+    }
+  }
+  asal.remove();
+  const semua = document.querySelectorAll(".lembar");
+  semua.forEach((p,i) => { const s = p.querySelectorAll("footer span"); s[0].textContent = kaki; s[1].textContent = `Halaman ${i+1} dari ${semua.length}`; });
+}
+const GAYA_LAP = `@page{size:A4 portrait;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:none;text-size-adjust:none}
+body{width:210mm;font:10pt/1.4 Roboto,"Segoe UI",Arial,sans-serif;color:#231a1c;background:#fff;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-wrap:anywhere}
+.lembar{width:210mm;height:296mm;padding:14mm 15mm 0;overflow:hidden;break-after:page}.lembar:last-child{break-after:auto}.lembar main{height:264mm}
+footer{display:flex;justify-content:space-between;font-size:8.500pt;color:#6b6063;margin-top:4mm}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;border-bottom:2.500pt solid #82202f;padding-bottom:9pt}.mrk{color:#82202f;font-weight:700;font-size:11pt}h1{font-size:25pt;line-height:1.1;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto auto;gap:1pt 10pt}dt{color:#6b6063}dd{font-weight:500}
+.ring{display:grid;grid-template-columns:.7fr 1.2fr 1.2fr 1.1fr;padding:10pt 0 14pt;gap:12pt}.ring b{display:block;font-size:14pt;line-height:1.25}.ring span{color:#6b6063;font-size:9pt}
+article{display:grid;grid-template-columns:34mm 1fr;gap:5mm;padding:7pt 0 6pt;border-top:.75pt solid #d9cfd1}
+.tgl b{font-size:16pt;line-height:1;color:#82202f}.tgl p:first-child{font-weight:500}.jm{margin-top:3pt}.kj{color:#6b6063}.ov{color:#8a4b00;font-weight:500}.jm,.kj,.ov{font-size:9pt}
+.it{display:grid;grid-template-columns:23mm 1fr 30mm;gap:3mm;padding:2pt 0 3pt}.it b{font-weight:500}.it p{white-space:pre-wrap}.it p,.ks{color:#6b6063;font-size:9pt}.w{color:#4c4043}
+.st{font-size:9pt;font-weight:500;text-align:right}.s-done{color:#1c6b45}.s-jalan{color:#1b55a5}.s-ulang{color:#8a4b00}.s-besok{color:#7a3b9a}
+.lb,.tnd{font-style:normal;font-size:9pt;font-weight:500;color:#8a4b00}.tnd{display:block;color:#1b55a5;padding:2pt 0}.tnd.lib{color:#a01c30}
+.off{display:grid;grid-template-columns:13mm 21mm 1fr;color:#6b6063;font-size:9pt;border-top:.75pt solid #d9cfd1;padding:4pt 0;background:#f7f3f3}.off span:last-child{padding-left:5mm}.off b{padding-left:1mm}.off.lib{color:#a01c30}
+.th,.br{font-size:9pt;padding:4pt}.th{background:#82202f;color:#fff;font-weight:700}.br{border-bottom:.75pt solid #d9cfd1}`;
+// Kerangka yang dipakai semua laporan. css = gaya khusus laporan itu.
+const halamanLap = (judul, isi, css = "") => `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>${judul}</title><style>${GAYA_LAP}${css}</style></head><body data-kaki="${judul}"><div id="isi">${isi}</div><script>(${bagiHalaman})()<\/script></body></html>`;
+const kepalaLap = (jenis, judul, periode, angka) => `<header><div><p class="mrk">${jenis}</p><h1>${judul}</h1></div><dl><dt>Nama</dt><dd>${esc(db.lengkap || "")}</dd><dt>Periode</dt><dd>${periode}</dd></dl></header>
+  <section class="ring" style="grid-template-columns:repeat(${angka.length},auto);justify-content:space-between">${angka.map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</section>`;
+const f1 = n => n.toLocaleString("id-ID", {minimumFractionDigits:1, maximumFractionDigits:1});
+// Tanggal terakhir di laporan. Bulan berjalan berhenti di hari ini, atau di catatan terakhir kalau ada yang lebih baru.
+function batasLap(bln, tanggal) {
+  const kini = kalender(), [y,m] = bln.split("-").map(Number);
+  if (bln < kini.slice(0,7)) return new Date(y,m,0).getDate();
+  return +[...tanggal.filter(k => k.slice(0,7) === bln), bln + "-01", ...(bln === kini.slice(0,7) ? [kini] : [])].sort().at(-1).slice(8);
+}
+const jamMenit = n => n == null ? "–" : Math.floor(n/60) + ":" + p2(n % 60);
+const GAYA_JALAN = `.bad{color:#a01c30;font-style:normal}.wf{color:#1b55a5;font-style:normal;font-weight:500;font-size:9pt}.wf.bad{color:#a01c30}
+.jl{display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:5pt}.jl:last-child{padding-bottom:0}
+.tk{--c:#a02c3e;position:relative;padding:12pt 3pt 0 0;font-size:8pt;line-height:1.3}.tk.bus{--c:#1b55a5}.tk.kantor{--c:#6b3f8f}.tk:before{content:"";position:absolute;left:0;right:0;top:4.200pt;height:1.600pt;background:var(--c)}.tk:last-child:before{display:none}
+.bl{position:absolute;left:0;top:.5pt;width:9pt;height:9pt;border-radius:50%;background:var(--c);border:1.500pt solid #fff}.tk b{display:block;font-size:10pt}.tk span,.tk em{display:block;font-style:normal}.tk em{color:#6b6063}.ko{color:#6b6063}.ko .bl{background:#fff;border-color:var(--c)}
+.g1{display:grid;grid-template-columns:9mm 25mm repeat(4,18.500mm) 18.500mm 16mm 15mm 1fr;font-size:9pt;padding:2.700pt 4pt}.g1>*{text-align:right}.g1>:nth-child(2),.g1>.ln{text-align:left}.g1>:nth-child(2){padding-left:3mm}.th.g1>:first-child{text-align:left;white-space:nowrap}
+.mt{background:#f7f3f3;color:#6b6063}.mt.lb2{background:#fbeff0;color:#a01c30}.g1>.ln{grid-column:3/11;padding-left:6mm}.tt{font-weight:700;border-top:1.500pt solid #82202f;border-bottom:0}.g1.tt>.ln{grid-column:1/7;padding:0}`;
+function lapJalan(bln, gaya) {
+  const nm = monthName(bln), N = batasLap(bln, Object.keys(db.days));
+  const H = Array.from({length:N}, (_,i) => { const k = bln + "-" + p2(i+1);
+    return {n:i+1, d:db.days[k], w:asDate(k).getDay(), hari:asDate(k).toLocaleDateString("id-ID",{weekday:"long"}), libur:db.libur[k], luar:db.luar[k]}; });
+  const K = H.filter(h => h.d), jml = f => K.reduce((a,h) => a + (f(h.d) || 0), 0), telat = K.filter(h => late(h.d) > 0);
+  const rata = f => { const x = K.map(h => f(h.d)).filter(v => v != null); return x.length ? Math.round(x.reduce((a,b) => a+b, 0)/x.length) : null; };
+  const kosong = h => h && !h.d && !h.libur && !h.luar, ket = h => { const x = h.libur || h.luar; return x ? `${esc(x.jenis)}: ${esc(x.ket)}` : h.w % 6 ? "Tidak ada catatan" : "Akhir pekan"; };
+  let b = kepalaLap("Riwayat perjalanan", nm, `${N > 1 ? "1 sampai " : ""}${N} ${nm}`, [[K.length, "hari tercatat"], [dur(rata(berangkat)), "rata-rata berangkat"], [dur(rata(pulang)), "rata-rata pulang"], [fmt(jml(km)) + " km", "jarak motor"], [telat.length + " kali", "telat check in"]]);
+  if (gaya === "harian") {
+    const titikLap = (h, s) => { const e = h.d[s.id] || {}; let r = "";
+      if (e.t) {
+        if (s.bus) r = [e.route && "Rute " + esc(e.route), [e.bus && esc(e.bus), e.seat == null ? "" : e.seat ? "duduk" : "berdiri"].filter(Boolean).join(", ")].filter(Boolean).join("<br>");
+        else if (s.odo && e.odo != null) r = "Km " + f1(e.odo);
+        else if (s.id === "masuk") { const n = late(h.d); r = n ? `<i class="bad">Telat ${dur(n)}</i>` : "Tepat waktu"; }
+      }
+      return `<div class="tk ${s.next || s.mode}${e.t ? "" : " ko"}"><i class="bl"></i><b>${e.t || (e.skip ? "Dilewati" : "–")}</b><span>${esc(namaTitik(s))}</span><em>${r}</em></div>`; };
+    for (let i = 0; i < H.length; i++) { const h = H[i];
+      if (!h.d) { const dua = h.w === 6 && kosong(h) && kosong(H[i+1]);
+        b += `<div class="off${h.libur ? " lib" : ""}"><b>${h.n}${dua ? "–" + (h.n+1) : ""}</b><span>${dua ? "Sabtu, Minggu" : h.hari}</span><span>${ket(h)}</span></div>`; if (dua) i++; continue; }
+      // Hari WFH/Dinas cukup menampilkan titik yang tercatat.
+      const st = STEPS.filter(s => h.luar ? T(h.d,s.id) : tampil(s.id) || h.d[s.id]), sebaris = h.luar && st.length < 7;
+      const baris = sebaris ? [st] : [st.filter(s => STEPS.indexOf(s) < PULANG), st.filter(s => STEPS.indexOf(s) >= PULANG)], j = km(h.d);
+      b += `<article><div class="tgl"><p><b>${h.n}</b> ${h.hari}</p>${h.libur ? `<p class="wf bad">${esc(h.libur.jenis)}: ${esc(h.libur.ket)}</p>` : ""}${h.luar ? `<p class="wf">${esc(h.luar.jenis)}: ${esc(h.luar.ket)}</p>` : ""}
+        ${[["Berangkat", berangkat(h.d)], ["Pulang", pulang(h.d)]].filter(x => x[1] != null).map(x => `<p class="jm" style="margin:0">${x[0]} ${dur(x[1])}</p>`).join("")}${j == null ? "" : `<p class="kj">Motor ${f1(j)} km</p>`}</div>
+        <div>${baris.filter(x => x.length).map(x => `<div class="jl">${x.map(s => titikLap(h,s)).join("")}</div>`).join("")}</div></article>`; }
+  } else {
+    b += `<div class="th g1"><span>Tanggal</span><span></span><span>Dari rumah</span><span>Check in</span><span>Check out</span><span>Di rumah</span><span>Berangkat</span><span>Pulang</span><span>Telat</span><span>Motor</span></div>`
+      + H.map(h => !h.d ? `<div class="br g1 mt${h.libur ? " lb2" : ""}"><b>${h.n}</b><span>${h.hari}</span><span class="ln">${ket(h)}</span></div>`
+        : `<div class="br g1"><b>${h.n}</b><span>${h.hari}${h.luar ? ` <i class="wf">${esc(h.luar.jenis)}</i>` : h.libur ? ` <i class="wf bad">Libur</i>` : ""}</span>${["rumah","masuk","keluar","tiba"].map(s => `<span>${T(h.d,s) || "–"}</span>`).join("")}<span>${jamMenit(berangkat(h.d))}</span><span>${jamMenit(pulang(h.d))}</span><span class="bad">${late(h.d) ? jamMenit(late(h.d)) : ""}</span><span>${km(h.d) == null ? "–" : f1(km(h.d)) + " km"}</span></div>`).join("")
+      + `<div class="br g1 tt"><span class="ln">Total ${K.length} hari</span><span>${jamMenit(jml(berangkat))}</span><span>${jamMenit(jml(pulang))}</span><span class="bad">${telat.length ? jamMenit(jml(late)) : ""}</span><span>${f1(jml(km))} km</span></div>`;
+  }
+  return halamanLap(`Riwayat perjalanan ${nm}`, b, GAYA_JALAN);
+}
+const GAYA_BENSIN = `h2{font-size:12pt}.kd{padding:14pt 0 5pt}.gr p{font-size:9pt;color:#6b6063}.gr svg{display:block;width:100%}.g2,.g3{display:grid}.g2>*,.g3>*{text-align:right}
+.g2{grid-template-columns:1.4fr .6fr .8fr 1.1fr 1.1fr 1fr 1.1fr}.g3{grid-template-columns:16mm 21mm 21mm 21mm 21mm 14mm 23mm 17mm 1fr}.g2>:first-child,.g3>:first-child,.g3>:nth-child(4),.g3>:nth-child(8){text-align:left}.g3>:nth-child(4),.g3>:nth-child(8){padding-left:4mm}.pt{color:#8a4b00}.hm{color:#1c6b45;font-weight:500}`;
+function lapBensin(th) {
+  const X = db.fuel.filter(x => x.d.startsWith(th + "-")).sort(urut), jml = (l,k) => l.reduce((a,x) => a + x[k], 0), kini = kalender();
+  const urutan = v => { const i = KENDARAAN.indexOf(v); return i < 0 ? 99 : i; }, V = [...new Set(X.map(x => x.v))].sort((a,b) => urutan(a) - urutan(b));
+  // Km per liter memakai cara yang sama dengan tab Bensin. Biaya per km = harga rata-rata per liter dibagi km per liter.
+  const R = V.map(v => { const l = X.filter(x => x.v === v), t = l.map(tempuh).filter(Boolean), pakai = t.reduce((a,x) => a + x.jarak/x.kml, 0), kml = pakai ? jml(t,"jarak")/pakai : null, bayar = l.filter(x => x.rp > 0);
+    return {v, l, jarak:Math.max(0, r1(l.at(-1).odo - l[0].odo)), kml, biaya: kml && bayar.length ? jml(bayar,"rp")/jml(bayar,"liter")/kml : null}; });
+  const akhir = th === kini.slice(0,4) ? [kini, X.at(-1).d].sort().at(-1) : th + "-12-31", per = Array.from({length:12}, (_,i) => jml(X.filter(x => +x.d.slice(5,7) === i+1), "rp")), maks = Math.max(...per);
+  const total = jml(X,"rp"), lama = +akhir.slice(5,7) - +X[0].d.slice(5,7) + 1; // dibagi sejak bulan pertama yang ada catatannya
+  const batang = per.map((n,i) => { const t = n ? Math.max(3, n/maks*62) : 0, x = i*42.5 + 6;
+    return `<text x="${x+15}" y="${79-t}" text-anchor="middle" fill="#231a1c">${n ? Math.round(n/1000).toLocaleString("id-ID") : ""}</text>${n ? `<path d="M${x} 84v${3-t}q0-3 3-3h24q3 0 3 3v${t-3}z" fill="#a02c3e"/>` : ""}<text x="${x+15}" y="96" text-anchor="middle" fill="#6b6063">${asDate(`${th}-${p2(i+1)}-01`).toLocaleDateString("id-ID",{month:"short"})}</text>`; }).join("");
+  const kosong = "–";
+  const isi = kepalaLap("Riwayat bensin", th, `1 Januari sampai ${asDate(akhir).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`, [[rupiah(total), "total biaya"], [rupiah(Math.round(total/lama)), "rata-rata per bulan"], [liter(jml(X,"liter")) + " liter", "total bensin"], [X.length + " kali", "isi bensin"]])
+    + (maks ? `<div class="gr"><h2>Biaya per bulan</h2><p>Dalam ribu rupiah, semua kendaraan</p><svg viewBox="0 0 510 100" font-size="8.500">${batang}<path d="M0 84h510" stroke="#d9cfd1"/></svg></div>` : "")
+    + `<h2 class="kd">Per kendaraan</h2><div class="th g2"><span>Kendaraan</span><span>Isi</span><span>Liter</span><span>Biaya</span><span>Jarak</span><span>Km per liter</span><span>Biaya per km</span></div>`
+    + R.map(r => `<div class="br g2"><b>${esc(namaKend(r.v))}</b><span>${r.l.length} kali</span><span>${liter(jml(r.l,"liter"))}</span><span>${rupiah(jml(r.l,"rp"))}</span><span>${r.jarak ? f1(r.jarak) + " km" : kosong}</span><span>${r.kml ? f1(r.kml) : kosong}</span><span>${r.biaya ? rupiah(Math.round(r.biaya)) : kosong}</span></div>`).join("")
+    + R.map(r => `<h2 class="kd">${esc(namaKend(r.v))}</h2><div class="th g3"><span>Tanggal</span><span>Odometer</span><span>Jarak</span><span>BBM</span><span>Harga/liter</span><span>Liter</span><span>Bayar</span><span>Status</span><span>Km/liter</span></div>`
+      + r.l.map(x => { const t = tempuh(x); return `<div class="br g3"><span>${asDate(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short"})}</span><span>${f1(x.odo)}</span><span>${t ? f1(t.jarak) + " km" : kosong}</span><span>${esc(x.bbm)}</span><span>${x.harga ? rupiah(x.harga) : kosong}</span><span>${liter(x.liter)}</span><b>${x.rp ? rupiah(x.rp) : kosong}</b><span${x.full ? "" : ` class="pt"`}>${x.full ? "Full" : "Partial"}</span><span class="hm">${t ? f1(t.kml) : kosong}</span></div>`; }).join("")).join("");
+  return halamanLap(`Riwayat bensin ${th}`, isi, GAYA_BENSIN);
+}
+function laporan(bln) {
+  const nm = monthName(bln), batas = batasLap(bln, [...db.log.map(x => x.d), ...Object.keys(db.days).filter(adaKerja)]);
+  const urutan = Object.keys(BAGIAN), H = Array.from({length:batas}, (_,i) => { const k = bln + "-" + p2(i+1), day = db.days[k] || {}, d = asDate(k).getDay();
+    return {n:i+1, d, day, hari:asDate(k).toLocaleDateString("id-ID",{weekday:"long"}), xs:db.log.filter(x => x.d === k).sort((a,b) => urutan.indexOf(a.bagian) - urutan.indexOf(b.bagian) || urutLog(a,b)),
+      libur:db.libur[k], luar:db.luar[k], kerja:gap(day,"masuk","keluar"), over:over(day), ada:adaKerja(k)}; });
+  H.forEach(h => h.ada = h.ada || h.xs.length > 0);
+  const K = H.filter(h => h.ada), jml = f => K.reduce((a,h) => a + (f(h) || 0), 0), semua = K.flatMap(h => h.xs);
+  const tanda = h => (h.libur ? `<em class="tnd lib">${esc(h.libur.jenis)}: ${esc(h.libur.ket)}</em>` : "") + (h.luar ? `<em class="tnd">${esc(h.luar.jenis)}: ${esc(h.luar.ket)}</em>` : "");
+  const kosong = h => !h.ada && !h.libur && !h.luar;
+  let b = "";
+  for (let i = 0; i < H.length; i++) { const h = H[i];
+    if (!h.ada) {
+      const dua = h.d === 6 && kosong(h) && H[i+1] && kosong(H[i+1]), x = h.libur || h.luar;
+      b += `<div class="off${h.libur ? " lib" : ""}"><b>${h.n}${dua ? "–" + (h.n+1) : ""}</b><span>${dua ? "Sabtu, Minggu" : h.hari}</span><span>${x ? esc(x.jenis) + ": " + esc(x.ket) : h.d % 6 ? "Tidak ada catatan" : "Akhir pekan"}</span></div>`;
+      if (dua) i++;
+      continue;
+    }
+    const a = T(h.day,"masuk"), z = T(h.day,"keluar");
+    b += `<article><div class="tgl"><p><b>${h.n}</b> ${h.hari}</p>${a || z ? `<p class="jm">${a && z ? `${a} sampai ${z}` : a ? `Check in ${a}` : `Check out ${z}`}</p>` : ""}${h.kerja != null ? `<p class="kj">${dur(h.kerja)}</p>` : ""}${h.over ? `<p class="ov">Over ${dur(h.over)}</p>` : ""}</div>
+      <div class="kg">${tanda(h)}${h.xs.map(x => `<div class="it"><span class="w">${x.mulai && x.selesai ? `${x.mulai}–${x.selesai}` : x.mulai || (x.selesai ? "s.d. " + x.selesai : "")}</span><div><b>${esc(x.judul)}</b>${x.bagian !== "kerja" ? ` <em class="lb">${BAGIAN[x.bagian]}</em>` : ""}${x.detail ? `<p>${esc(x.detail)}</p>` : ""}</div><span class="st ${SETATUS[x.status] || ""}">${x.status || ""}</span></div>`).join("") || `<p class="ks">Tidak ada catatan kegiatan</p>`}</div></article>`;
+  }
+  return halamanLap(`Logbook kerja ${nm}`, kepalaLap("Logbook kerja", nm, `${batas > 1 ? "1 sampai " : ""}${batas} ${nm}`, [[K.length, "hari kerja"], [dur(jml(h => h.kerja)), "total jam kerja"], [dur(jml(h => h.over)), `over, di atas ${JAM_KERJA_NORMAL} jam sehari`], [`${semua.filter(x => x.status === "Done").length} dari ${semua.length}`, "kegiatan selesai"]]) + b);
+}
+
+// ---- Atur titik ----
+const GUNA = {rumah:"Dipakai untuk total di luar rumah, jarak motor, dan pembagian 24 jam.", tiba:"Dipakai untuk total di luar rumah, jarak motor, dan pembagian 24 jam.", masuk:"Dipakai untuk telat, lama kerja, over, dan Logbook.", keluar:"Dipakai untuk lama kerja, over, dan Logbook."};
+function titikView() {
+  const ubahan = Object.keys(db.titik || {}).length;
+  return `<section class="card list" id="aturtitik"><div class="kepala"><h2>Titik perjalanan</h2><p class="mute small">Ketuk untuk mengganti nama atau ikon. Matikan yang tidak kamu perlukan.</p></div>
+    ${STEPS.map(s => { const on = tampil(s.id), t = titik(s.id); return `<div class="titik ${s.next || s.mode} ${on ? "" : "mati"}"><button data-titik="${s.id}"><span class="bulat">${icon(s)}</span><span><b>${esc(namaTitik(s))}</b>${t.nama ? `<span class="small mute">Awalnya: ${s.ask}</span>` : ""}${on ? "" : `<span class="small mute">Disembunyikan</span>`}</span></button>
+      <button class="saklar" role="switch" aria-checked="${on}" aria-label="Tampilkan ${esc(namaTitik(s))}" data-tsaklar="${s.id}"><i></i></button></div>`; }).join("")}
+    ${ubahan ? `<div class="kepala"><button class="link" data-tawal>Kembalikan semua ke awal</button></div>` : ""}</section>`;
+}
+function simpanTitik(id, x, msg) {
+  const s = STEPS.find(y => y.id === id), t = {};
+  if (x.nama && x.nama !== s.ask) t.nama = x.nama;
+  if (x.ikon && x.ikon !== s.icon) t.ikon = x.ikon;
+  if (x.sembunyi) t.sembunyi = true;
+  if (t.sembunyi && STEPS.every(y => y.id === id || !tampil(y.id))) { toast("Minimal satu titik harus tampil."); return false; }
+  return ubah(() => { db.titik = db.titik || {}; if (Object.keys(t).length) db.titik[id] = t; else delete db.titik[id]; }, msg);
+}
+function openTitik(id) {
+  const s = STEPS.find(x => x.id === id);
+  let ikon = ikonTitik(s);
+  sheet.className = s.next || s.mode;
+  sheet.innerHTML = `<form autocomplete="off" novalidate><div class="judul"><span class="bulat" id="lihatikon">${gambar(ikon)}</span><h2 style="margin:0">Atur titik</h2></div>
+    <div class="f"><label for="tn">Nama</label><input id="tn" name="nama" maxlength="40" autocapitalize="sentences" placeholder="${s.ask}" value="${esc(namaTitik(s))}"></div>
+    <div class="f"><span class="lbl">Ikon</span><div class="ikon">${Object.keys(IKON).map(x => `<button type="button" data-ikon="${x}" aria-pressed="${x === ikon}" aria-label="${IKON[x]}">${gambar(x)}</button>`).join("")}</div></div>
+    <div class="f"><span class="lbl">Tampilan</span>${pilihan("tampil", [["ya","Tampilkan"],["tidak","Sembunyikan"]], tampil(id) ? "ya" : "tidak", 1)}
+      <p class="small mute hint">${GUNA[id] ? GUNA[id] + " " : ""}Catatan lama di titik ini tetap tersimpan.</p></div>
+    <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link" data-awal>Kembalikan ke awal</button></div></form>`;
+  const f = sheet.querySelector("form");
+  f.querySelector(".ikon").onclick = ev => { const b = ev.target.closest("[data-ikon]"); if (!b) return; ikon = b.dataset.ikon;
+    f.querySelectorAll("[data-ikon]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#lihatikon").innerHTML = gambar(ikon); };
+  f.querySelector("[data-awal]").onclick = () => { if (simpanTitik(id, {}, `${s.ask} kembali ke awal`)) sheet.close(); };
+  f.onsubmit = ev => { ev.preventDefault(); const nama = f.nama.value.trim();
+    if (simpanTitik(id, {nama, ikon, sembunyi: nilaiPil(f, "tampil") === "tidak"}, "Titik tersimpan")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- Rute dan kode bis ----
+const POLA_BIS = {rute:/^[A-Z0-9][A-Z0-9 .-]{0,7}$/, kode:/^[A-Z][A-Z0-9]{0,7}$/};
+function bisView() {
+  const b = bis(), blok = (j, judul, ket, contoh) => `<form class="daftarbis" data-jenis="${j}" novalidate autocomplete="off"><label for="b-${j}">${judul}</label>
+    <div class="keping">${b[j].map(x => `<span>${esc(x)}<button type="button" data-bhapus="${j}" data-isi="${esc(x)}" aria-label="Hapus ${judul.toLowerCase()} ${esc(x)}">×</button></span>`).join("") || `<p class="small mute">Belum ada.</p>`}</div>
+    <div class="row"><input id="b-${j}" name="isi" maxlength="8" autocapitalize="characters" placeholder="${contoh}"><button class="btn">Tambah</button></div>
+    <p class="err" role="alert" hidden></p><p class="small mute hint">${ket}</p></form>`;
+  return `<section class="card motor" id="aturbis"><h2>Rute dan kode bis</h2><p class="mute small" style="margin:0 0 12px">Isi pilihan saat mencatat naik bis. Menghapus pilihan tidak mengubah catatan lama.</p>
+    ${blok("rute","Rute","Paling banyak 8 huruf atau angka.","Rute baru")}
+    <div class="f"><label for="b-awal">Rute yang terpilih otomatis saat berangkat</label><select id="b-awal" data-bawal><option value="">Tidak ada</option>${b.rute.map(x => `<option${x === b.awal ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+    ${blok("kode","Kode bis","Huruf di depan nomor bis. Diawali huruf, tanpa spasi. Pilihan “Lainnya” selalu ada.","Kode baru")}</section>`;
+}
+function simpanBis(ganti, msg) { const y = scrollY, b = bis(); const ok = ubah(() => { db.bis = {rute:[...b.rute], kode:[...b.kode], awal:b.awal}; ganti(db.bis); if (!db.bis.rute.includes(db.bis.awal)) db.bis.awal = ""; }, msg); scrollTo(0,y); return ok; }
+document.addEventListener("submit", ev => {
+  const f = ev.target, j = f.dataset.jenis; if (!j || !f.matches(".daftarbis")) return;
+  ev.preventDefault();
+  const v = f.isi.value.trim().toUpperCase().replace(/\s+/g, " "), err = f.querySelector(".err"), fail = m => { err.textContent = m; err.hidden = false; f.isi.focus(); };
+  if (!v) return fail(j === "rute" ? "Isi rutenya dulu." : "Isi kodenya dulu.");
+  if (!POLA_BIS[j].test(v) || v === "LAINNYA") return fail(j === "rute" ? "Rute hanya boleh huruf, angka, spasi, titik, atau strip." : "Kode harus diawali huruf, lalu huruf atau angka saja.");
+  if (bis()[j].includes(v)) return fail(`${v} sudah ada di daftar.`);
+  if (bis()[j].length >= 30) return fail("Paling banyak 30 pilihan.");
+  if (simpanBis(b => b[j].push(v), `${v} ditambahkan`)) $("#b-" + j).focus({preventScroll:true});
+});
 
 // ---- Bensin ----
 const rupiah = n => "Rp " + n.toLocaleString("id-ID");
@@ -814,18 +1405,18 @@ function fuelView() {
   const list = [...db.fuel].sort(urut).reverse(), months = {};
   const baru = new Set(KENDARAAN.map(v => (list.find(x => x.v === v) || {}).id)); // hanya isi terakhir tiap kendaraan
   list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
-  let h = `<div class="atas"><button class="btn kecil" data-fcsv ${list.length ? "" : "disabled style='opacity:.5'"}>Ekspor CSV</button><button class="btn kecil utama" data-fadd>+ Tambah</button></div>`;
+  let h = `<div class="atas">${tombolLap("bensin")}<button class="btn kecil utama" data-fadd>+ Tambah</button></div>`;
   if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan bensin. Tekan Tambah setelah mengisi.</p>`;
   for (const m in months) {
     const xs = months[m];
     h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali isi · ${liter(xs.reduce((a,x) => a+x.liter,0))} liter · ${rupiah(xs.reduce((a,x) => a+x.rp,0))}</span></div>
      <div class="card list">` + xs.map(x => { const t = tempuh(x);
-      return `<button class="hari isi num" data-fedit="${x.id}"><span><span><b>${x.v}</b> · ${x.bbm}</span>
+      return `<button class="hari isi num" data-fedit="${x.id}"><span><span class="kend">${gambar(ikonKend(x.v))}<span><b>${esc(namaKend(x.v))}</b> · ${x.bbm}</span></span>
         <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})} · ${x.full ? "Full Tank" : "Partial Tank"}</span>
         <span class="small mute">Odo KM : ${fmt(x.odo)}${t ? ` (Jarak : ${fmt(t.jarak)} km)` : ""}</span>
         ${t ? `<span class="kml">1 liter = ${fmt(t.kml)} km</span>` : x.full ? `<span class="small mute">Daya tempuh: mulai Full Tank berikutnya</span>` : ""}
         ${baru.has(x.id) && prediksi(x) != null ? `<span class="pred">Prediksi isi lagi di Odo KM : ${fmt(prediksi(x))}</span>` : ""}</span>
-        <span class="k"><span>${rupiah(x.rp)}</span><span class="small mute">${liter(x.liter)} liter</span></span></button>`; }).join("") + `</div>`;
+        <span class="k"><span${x.rp ? "" : ` class="mute"`}>${x.rp ? rupiah(x.rp) : "Tanpa harga"}</span><span class="small mute">${liter(x.liter)} liter</span></span></button>`; }).join("") + `</div>`;
   }
   return h;
 }
@@ -833,7 +1424,7 @@ function hitungLiter(f) { const h = intNum(f.harga.value), rp = intNum(f.rp.valu
 function showLiter(f) { const n = hitungLiter(f); f.querySelector("[data-liter]").textContent = n ? liter(n) + " liter" : "–"; }
 function openFuel(id) {
   const old = db.fuel.find(x => x.id === id), last = [...db.fuel].sort((a,b) => b.id - a.id)[0] || {}, e = old || {v:last.v, bbm:last.bbm, d:kalender()};
-  const sel = (n,l,o,v,ask) => `<div class="f"><label for="f${n}">${l}</label><select id="f${n}" name="${n}">${ask ? `<option value="">Pilih</option>` : ""}${o.map(x => `<option${x === v ? " selected" : ""}>${x}</option>`).join("")}</select></div>`;
+  const sel = (n,l,o,v,ask) => `<div class="f"><label for="f${n}">${l}</label><select id="f${n}" name="${n}">${ask ? `<option value="">Pilih</option>` : ""}${o.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${esc(n === "v" ? namaKend(x) : x)}</option>`).join("")}</select></div>`;
   const uang = (n,l,v,ph) => { const t = v ? v.toLocaleString("id-ID") : ""; return `<div class="f"><label for="f${n}">${l}</label><input id="f${n}" name="${n}" class="num" inputmode="numeric" autocomplete="off" placeholder="${ph}" value="${t}" data-prev="${t}"></div>`; };
   const o = e.odo == null ? "" : fmt(e.odo);
   sheet.className = "motor";
@@ -860,7 +1451,7 @@ function openFuel(id) {
     if (!intNum(f.rp.value)) return fail("Isi jumlah bayar dulu.", f.rp);
     if (!f.full.value) return fail("Pilih Full Tank atau Partial Tank.", f.full);
     const p = sebelum(), cek = f.v.value + f.odo.value + f.harga.value + f.rp.value;
-    const aneh = p && odo <= p.odo ? `Odometer tidak lebih besar dari catatan ${f.v.value} sebelumnya (${fmt(p.odo)}).` : n < 0.1 || n > 60 ? `Jumlahnya ${liter(n)} liter. Cek lagi harga dan jumlah bayar.` : "";
+    const aneh = p && odo <= p.odo ? `Odometer tidak lebih besar dari catatan ${namaKend(f.v.value)} sebelumnya (${fmt(p.odo)}).` : n < 0.1 || n > 60 ? `Jumlahnya ${liter(n)} liter. Cek lagi harga dan jumlah bayar.` : "";
     if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
     const x = {id: id || Math.max(Date.now(), (last.id || 0) + 1), d, v:f.v.value, odo, bbm:f.bbm.value, harga:intNum(f.harga.value), rp:intNum(f.rp.value), liter:n, full:f.full.value === "Full Tank"};
     if (ubah(() => { db.fuel = db.fuel.filter(y => y.id !== x.id).concat(x); }, "Isi bensin tersimpan")) sheet.close(); };
@@ -868,15 +1459,144 @@ function openFuel(id) {
   if (del) del.onclick = () => { if (ubah(() => { db.fuel = db.fuel.filter(y => y.id !== id); }, "Catatan bensin dihapus")) sheet.close(); };
   sheet.showModal(); sheet.scrollTop = 0;
 }
-function fuelCsv() {
-  const c = n => n == null ? "" : String(n).replace(".", ",");
-  const rows = [...db.fuel].sort(urut).map(x => { const t = tempuh(x);
-    return [x.d, x.v, c(x.odo), x.bbm, x.harga, x.rp, c(x.liter), x.full ? "Full Tank" : "Partial Tank", t ? c(t.jarak) : "", t ? c(r1(t.kml)) : ""]; });
-  return "\ufeff" + [["Tanggal","Kendaraan","Odometer (km)","Jenis BBM","Harga per liter","Jumlah bayar","Liter","Status","Jarak (km)","Km per liter"], ...rows].map(r => r.join(";")).join("\r\n") + "\r\n";
-}
 function ekspor(name, text) {
-  if (native) native.exportCsv(name, text);
+  if (native) native.exportFile(name, text);
   else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text])); a.download = name; a.click(); }
+}
+
+// ---- Hapus semua data dan data demo ----
+const isiData = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, dan ${Object.keys(x.libur).length + Object.keys(x.luar).length} tanda libur/WFH/Dinas`;
+const adaCatatan = () => !!(Object.keys(db.days).length || db.log.length || db.fuel.length || Object.keys(db.libur).length || Object.keys(db.luar).length);
+// Lembar konfirmasi. kata = yang harus diketik dulu, "" kalau tidak ada catatan yang bisa hilang.
+function openYakin({judul, isi, kata, tombol, warna, lanjut}) {
+  sheet.className = "motor";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${judul}</h2>${isi}
+    ${kata ? `<button type="button" class="btn" style="width:100%;margin-bottom:14px" data-backup>Export data dulu</button>
+    <div class="f"><label for="yk">Ketik ${kata} untuk melanjutkan</label><input id="yk" name="kata" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="10"></div>` : ""}
+    <p class="err" role="alert" hidden></p><button class="go${warna ? " " + warna : ""}">${tombol}</button><div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
+  const f = sheet.querySelector("form");
+  f.onsubmit = ev => { ev.preventDefault();
+    if (kata && f.kata.value.trim().toUpperCase() !== kata) { const e = f.querySelector(".err"); e.textContent = `Ketik ${kata} dulu.`; e.hidden = false; return f.kata.focus(); }
+    sheet.close(); lanjut(); scrollTo(0,0); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+function openHapusSemua() {
+  if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.lengkap) return toast("Belum ada data yang bisa dihapus.");
+  openYakin({judul:"Hapus semua data?", kata:"HAPUS", tombol:"Hapus semua data", warna:"bahaya",
+    isi:`<p style="margin:0 0 8px">Yang dihapus: <b>${isiData(db)}</b>.</p><p style="margin:0 0 16px">Pengaturan titik, bis, kendaraan, dan nama lengkap ikut kembali ke awal. Username dan password tetap.</p>`,
+    lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
+}
+function openDemo() {
+  const th = today().slice(0,4), rentang = `1 Januari sampai ${asDate(today()).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`, ada = adaCatatan();
+  openYakin({judul:ada ? "Ganti dengan data demo?" : "Muat data demo?", kata:ada ? "GANTI" : "", tombol:"Muat data demo",
+    isi:`<p style="margin:0 0 ${ada ? 8 : 16}px">Catatan karangan dari ${rentang}, untuk mencoba semua tab dan laporan.</p>${ada ? `<p style="margin:0 0 16px">Data kamu sekarang akan diganti: <b>${isiData(db)}</b>. Pengaturan dan akun tetap.</p>` : ""}`,
+    lanjut:() => { const x = dataDemo(+th); if (ubah(() => { Object.assign(db, x); }, "Data demo dimuat")) openDemoSiap(); }});
+}
+// Tab Logbook membuka hari ini, yang bisa saja libur. Jadi tawarkan langsung hari terakhir yang ada isinya.
+function openDemoSiap() {
+  const hari = db.log.map(x => x.d).sort().at(-1); if (!hari) return;
+  sheet.className = "kantor";
+  sheet.innerHTML = `<form><h2>Data demo siap</h2><p style="margin:0 0 16px">${isiData(db)}. Lihat contoh logbook dan laporannya:</p>
+    <button class="go">Buka Logbook ${asDate(hari).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}</button>
+    <button type="button" class="btn" style="width:100%;margin-top:10px" data-lapdemo>Buat PDF logbook</button>
+    <div class="two"><button type="button" class="link" data-close>Tutup</button></div></form>`;
+  const buka = () => { sheet.close(); view = {tab:"log"}; openDay(hari); };
+  sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); buka(); };
+  sheet.querySelector("[data-lapdemo]").onclick = () => { buka(); openEkspor("logbook"); };
+  sheet.showModal();
+}
+// Data karangan tahun th dari 1 Januari sampai hari ini. Isinya sama setiap kali dimuat, selama tanggalnya sama.
+function dataDemo(th) {
+  let benih = th;
+  const acak = () => { benih = benih + 0x6D2B79F5 | 0; let t = Math.imul(benih ^ benih >>> 15, 1 | benih); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const antara = (a,b) => a + Math.floor(acak()*(b - a + 1)), pilih = l => l[antara(0, l.length-1)], peluang = p => acak() < p, jam = n => p2(Math.floor(n/60) % 24) + ":" + p2(n % 60);
+  const akhir = today(), kini = kalender() === akhir ? mins(nowT()) : 1439, x = {days:{}, fuel:[], libur:{}, luar:{}, log:[]};
+  // Hanya libur nasional yang tanggalnya tetap setiap tahun.
+  const tandai = (tujuan, bt, jenis, ket) => { const k = th + "-" + bt; if (k <= akhir) tujuan[k] = {jenis, ket}; };
+  [["01-01","Tahun Baru"],["05-01","Hari Buruh"],["06-01","Hari Pancasila"],["08-17","Hari Kemerdekaan"],["12-25","Natal"]].forEach(l => tandai(x.libur, l[0], "Libur Nasional", l[1]));
+  // Cuti, WFH, dan Dinas dimulai di hari kerja terdekat setelah tanggalnya. Hari ini dibiarkan kosong supaya bisa dicoba.
+  const rencana = (tujuan, bt, hari, jenis, ket) => { let k = th + "-" + bt; while (hari && k < akhir) { if (asDate(k).getDay() % 6 && !x.libur[k] && !x.luar[k]) { tujuan[k] = {jenis, ket}; hari--; } k = shift(k,1); } };
+  rencana(x.libur,"02-05",1,"Cuti Tahunan","Acara keluarga"); rencana(x.libur,"07-02",2,"Cuti Tahunan","Liburan"); rencana(x.libur,"10-12",1,"Cuti Tahunan","Urus dokumen");
+  [["01-20","Dinas",2,"Pelatihan di Bandung"],["02-24","WFH",1,"Banjir, jalan ditutup"],["04-14","Dinas",3,"Rapat di kantor cabang"],["06-09","WFH",1,"Perbaikan jaringan kantor"],["08-26","WFH",2,"Bis tidak beroperasi"],["09-22","Dinas",2,"Kunjungan klien di Medan"],["11-17","WFH",1,"Kantor ditutup sementara"],["12-02","Dinas",2,"Pelatihan di Bandung"]].forEach(l => rencana(x.luar, l[0], l[2], l[1], l[3]));
+  // Logbook: tiap bulan satu proyek, dari rencana, pengerjaan, sampai uji dan rilis. {p} = nama proyek.
+  const PROYEK = ["aplikasi absensi","laporan penjualan","portal pelanggan","aplikasi stok gudang","aplikasi pendaftaran","dashboard keuangan"];
+  const FASE = [
+    [["Kumpulkan kebutuhan {p}","Ngobrol dengan pengguna, tercatat 5 masalah utama.",75],["Rancang alur {p}","Alur layar sudah disepakati dengan tim.",90],["Susun perkiraan waktu {p}","Pekerjaan dipecah jadi tugas kecil dan diberi prioritas.",60],["Siapkan struktur data {p}","Tabel dan kolom sudah ditentukan.",80]],
+    [["Kerjakan halaman utama {p}","Daftar, pencarian, dan filter sudah jalan.",110],["Buat form input {p}","Termasuk pengecekan isian kosong dan salah format.",95],["Sambungkan {p} ke server","Simpan dan ambil data, termasuk saat koneksi lambat.",100],["Perbaiki bug {p}","Angka total tidak ikut filter tanggal, sekarang sudah benar.",60],["Review kode {p}","Ada 3 catatan untuk rekan tim.",45]],
+    [["Uji coba {p}","Dicoba di 3 HP berbeda, ketemu 4 bug kecil.",90],["Perbaiki hasil uji {p}","Tampilan di layar kecil sudah rapi.",80],["Tulis panduan {p}","Langkah pemakaian lengkap dengan gambar.",75],["Rilis {p}","Sudah dirilis ke pengguna, log aman.",60],["Latih pengguna {p}","Dihadiri tim operasional, ada 3 masukan.",60]]];
+  const UMUM = [["Balas email dan tiket","Tiket yang mendesak sudah dijawab semua.",30],["Bantu rekan cek masalah data","Penyebabnya format tanggal yang berbeda.",40],["Siapkan data untuk presentasi","Grafik dan ringkasan 1 halaman.",50]];
+  const LUAR = {"Pelatihan di Bandung":[["Ikut sesi pelatihan","Materi keamanan aplikasi dan contoh kasus.",150],["Praktik kelompok","Kelompok kami membahas pengamanan login.",120],["Rangkum materi pelatihan","Dibagikan ke tim lewat email.",45]],
+    "Rapat di kantor cabang":[["Rapat dengan tim cabang","Bahas kendala pemakaian aplikasi di cabang.",120],["Cek perangkat di cabang","2 komputer perlu diperbarui.",90],["Tulis hasil kunjungan","Daftar tindak lanjut dan penanggung jawabnya.",50]],
+    "Kunjungan klien di Medan":[["Presentasi ke klien","Klien setuju dengan alur baru.",90],["Diskusi kebutuhan klien","Minta tambahan laporan per wilayah.",100],["Tulis hasil kunjungan","Daftar tindak lanjut dan penanggung jawabnya.",50]]};
+  const MEET = "https://meet.google.com/abc-defg-hij", kocok = l => { const a = [...l]; for (let i = a.length-1; i > 0; i--) { const j = antara(0,i); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const kegiatan = (k, w) => {
+    const tgl = +k.slice(8), p = PROYEK[(+k.slice(5,7) - 1) % PROYEK.length], isi = l => [l[0].replace("{p}", p), l[1].replace("{p}", p), l[2], l[3]];
+    const rapat = w === 1 ? ["Rapat rencana mingguan", `Prioritas minggu ini:\n1. ${p[0].toUpperCase() + p.slice(1)}\n2. Tiket pengguna yang belum selesai\n3. Dokumentasi`, 45, MEET] : ["Rapat harian tim", "Bahas kendala dan pembagian tugas.", 15, MEET];
+    const dinas = x.luar[k] && LUAR[x.luar[k].ket]; if (dinas) return dinas.map(isi);
+    const hari = [...kocok(FASE[tgl <= 7 ? 0 : tgl <= 21 ? 1 : 2]).slice(0, antara(2,3)), ...(peluang(.6) ? [pilih(UMUM)] : [])];
+    if (w === 5) hari.push(["Tunjukkan hasil minggu ini", "Demo singkat {p} ke atasan, masukan dicatat.", 30, MEET]);
+    return [rapat, ...hari].map(isi);
+  };
+  const catat = (d, bagian, l, m, status) => { const y = {id:x.log.length + 1, d, bagian, judul:l[0], detail:l[1], mulai:jam(m), selesai:jam(m + l[2]), link:l[3] || "", status}; x.log.push(y); return y; };
+  // Tiap kendaraan punya odometer dan jarak sejak isi bensin terakhir.
+  const kend = KENDARAAN.map((v,i) => ({v, odo:[4500, 6200, 27400][i] || 1000, sejak:Infinity, batas:0, liter:0}));
+  const jalanKe = (o, n) => { o.odo = r1(o.odo + n); o.sejak += n; };
+  const isiBensin = (o, d) => {
+    if (o.sejak < o.batas) return;
+    const p = spek(o.v), full = !peluang(.12), harga = o.v === "Mobil" ? 12600 : 10000, butuh = o.sejak === Infinity ? p.tangki*.7 : Math.min(p.tangki, o.liter + (o.sejak - (o.sudah || 0))/(p.kml*(.88 + acak()*.12)));
+    const rp = Math.max(1000, Math.round(butuh*(full ? 1 : .5)*harga/500)*500), l = Math.round(rp/harga*100)/100;
+    x.fuel.push({id:x.fuel.length + 1, d, v:o.v, odo:o.odo, bbm:o.v === "Mobil" ? "Pertamax" : "Pertalite", harga, rp, liter:l, full});
+    // Setelah Partial, sisa yang belum terisi dibawa ke pengisian berikutnya.
+    o.liter = full ? 0 : Math.max(0, butuh - l); o.sejak = 0; o.sudah = 0; o.batas = p.tangki*p.kml*(full ? .55 + acak()*.2 : .25);
+  };
+  const b = bis(), bisKe = pulang => { const y = {}; if (b.kode.length) y.bus = pilih(b.kode) + "." + antara(1000,9999); else y.bus = String(antara(1000,9999)); const r = !pulang && b.awal ? b.awal : b.rute.length ? pilih(b.rute) : ""; if (r) y.route = r; y.seat = peluang(.7) ? 1 : 0; return y; };
+  let kerjaAkhir = null, bawa = null;
+  for (let k = th + "-01-01"; k <= akhir; k = shift(k,1)) {
+    const w = asDate(k).getDay(), pekan = w % 6 === 0, A = kend[0];
+    if (x.libur[k] || (pekan && !(w === 6 && peluang(.05)))) {
+      if (pekan) { jalanKe(A, antara(0,60)/10); jalanKe(kend[1], antara(80,260)/10); jalanKe(kend[2], antara(150,450)/10); }
+      kend.forEach(o => { if (o !== A || pekan) isiBensin(o, k); });
+      continue;
+    }
+    const d = {}, luar = x.luar[k], taruh = (id, t, e) => { if ((k < akhir || t <= kini) && tampil(id)) d[id] = {t:jam(t), ...e}; };
+    let t = antara(385,415) + (peluang(.08) ? antara(20,50) : 0) + (pekan ? 45 : 0), masuk, keluar;
+    if (luar) masuk = antara(515,545);
+    else {
+      taruh("rumah", t, {odo:A.odo});
+      const lewat = peluang(.08), total = antara(108,128)/10, ke = antara(48,56)/10, awal = A.odo;
+      t += antara(12,20); if (!lewat) taruh("singgah", t, {odo:r1(awal + ke)}); else if (d.rumah && tampil("singgah")) d.singgah = {skip:true};
+      t += antara(18,28); taruh("parkir", t, {odo:r1(awal + total)});
+      t += antara(4,18); taruh("bisPagi", t, bisKe(false)); t += antara(45,72); taruh("halteKantor", t); masuk = t + antara(3,8);
+      jalanKe(A, total);
+    }
+    taruh("masuk", masuk); keluar = masuk + (pekan ? antara(240,300) : antara(450,505) + (peluang(.12) ? antara(45,120) : 0)); taruh("keluar", keluar);
+    if (!luar) {
+      t = keluar + antara(8,25); taruh("bisSore", t, bisKe(true)); t += antara(48,75); taruh("halteAsal", t); t += antara(4,12); taruh("motorPulang", t, {odo:A.odo});
+      const pulangKm = antara(112,132)/10; t += antara(22,34);
+      if (k < akhir || t <= kini) { jalanKe(A, pulangKm); taruh("tiba", t, {odo:A.odo}); isiBensin(A, k); }
+    }
+    if (Object.keys(d).length) x.days[k] = d;
+    // Logbook: rapat pagi, lalu beberapa pekerjaan sampai menjelang check out.
+    let m = masuk + antara(5,20);
+    const daftar = pekan ? [["Pantau server akhir pekan","Semua layanan normal.",60],["Rapikan tugas yang tertunda","Siap dilanjutkan hari Senin.",90]] : kegiatan(k, w);
+    // Tugas yang kemarin Bring to Tomorrow dikerjakan lagi hari ini.
+    if (bawa && !pekan) { const l = [bawa.judul, "Lanjutan dari hari sebelumnya, sudah selesai.", 60]; l.asal = bawa.id; daftar.splice(1, 0, l); bawa = null; }
+    for (const l of daftar) {
+      if (m + l[2] > keluar || (k === akhir && m > kini)) break;
+      const jalan = k === akhir && m + l[2] > kini, bisaMundur = !jalan && !l[3] && !l.asal && !pekan && !luar, a = bisaMundur ? acak() : 1;
+      const status = jalan ? "On Progress" : a < .06 ? "Rescheduled" : a < .13 && !bawa && k < akhir ? "Bring to Tomorrow" : "Done", y = catat(k, "kerja", l, m, status);
+      if (l.asal) y.asal = l.asal;
+      if (status !== "Done") y.selesai = "";
+      if (status === "Rescheduled") y.detail = "Diundur, menunggu data dari tim lain.";
+      if (status === "Bring to Tomorrow") { y.detail = "Baru sebagian, dilanjutkan besok."; bawa = y; }
+      m += l[2] + antara(8,30);
+    }
+    if (!luar && k < akhir && peluang(.05)) catat(k, "malam", ["Pantau rilis malam","Pembaruan server berjalan lancar, tidak ada gangguan.",60], 1290, "Done");
+    if (k < akhir) kerjaAkhir = k;
+  }
+  // Selalu ada satu tugas yang terbawa ke hari ini, supaya fiturnya terlihat.
+  if (kerjaAkhir && !bawa) x.log.push({id:x.log.length + 1, d:kerjaAkhir, bagian:"kerja", judul:"Rapikan laporan bulanan", detail:"Tinggal bagian ringkasan.", mulai:"", selesai:"", link:"", status:"Bring to Tomorrow"});
+  return x;
 }
 
 // ---- Login dan Setting ----
@@ -893,20 +1613,41 @@ function loginView() {
     ${baru ? `<p class="small mute catatan" style="margin-top:12px">Password tidak bisa dipulihkan kalau lupa, jadi catat di tempat aman.</p>` : ""}`;
 }
 function settingView() {
-  const angka = (v,n,l) => `<input name="${v}-${n}" aria-label="${v}, ${l}" class="num" inputmode="decimal" autocomplete="off" value="${fmt(spek(v)[n])}">`;
-  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan dan bensin dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
+  const angka = (v,n,l) => `<div><label for="${n}-${v}">${l}</label><input id="${n}-${v}" name="${v}-${n}" class="num" inputmode="decimal" autocomplete="off" value="${fmt(spek(v)[n])}"></div>`;
+  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan, logbook, dan bensin dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
     <div class="row"><button class="btn" data-backup>Export data</button><button class="btn" data-restore>Import data</button></div></section>
-   <form id="spek" class="card motor" novalidate><h2>Kendaraan</h2><div class="spek"><span></span><span class="small mute">Km per liter</span><span class="small mute">Tangki (liter)</span>
-    ${KENDARAAN.map(v => `<b>${v}</b>${angka(v,"kml","km per liter")}${angka(v,"tangki","isi tangki")}`).join("")}</div>
+   <section class="card"><h2>Tambah dari file</h2><p class="mute small" style="margin:0 0 12px">Untuk memindahkan catatan lama, misalnya dari Excel. File JSON (.txt atau .json) ini menambah data, tidak menghapus yang sudah ada.</p>
+    <div class="row"><button class="btn" data-impor="bensin">Import bensin</button><button class="btn" data-impor="logbook">Import logbook</button></div>
+    <div class="row"><button class="link rata" data-contoh="bensin">Contoh file bensin</button><button class="link rata" data-contoh="logbook">Contoh file logbook</button></div></section>
+   <section class="card"><h2>Data demo</h2><p class="mute small" style="margin:0 0 12px">Catatan karangan (perjalanan, logbook, dan bensin) dari 1 Januari sampai hari ini, untuk mencoba aplikasi. Menggantikan data yang ada.</p>
+    <button class="btn" style="width:100%" data-demo>Muat data demo</button></section>
+   ${titikView()}
+   ${bisView()}
+   <form id="spek" class="card motor" novalidate><h2>Kendaraan</h2><p class="mute small" style="margin:0">Nama baru berlaku juga untuk catatan bensin yang lama. Angkanya dipakai untuk prediksi isi bensin berikutnya.</p>
+    ${KENDARAAN.map((v,i) => `<fieldset class="spek"><legend>Kendaraan ${i+1}</legend>
+      <div class="spekatas"><div><label for="nama-${v}">Nama</label><input id="nama-${v}" name="${v}-nama" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="${v}" value="${esc(namaKend(v))}"></div>
+      <div><span class="lbl">Ikon</span>${pilihan(v + "-ikon", [["motor", gambar("motor") + `<span class="sr">Motor</span>`], ["mobil", gambar("mobil") + `<span class="sr">Mobil</span>`]], ikonKend(v), 1)}</div></div>
+      <div class="pasang">${angka(v,"kml","Jarak tempuh (km/liter)")}${angka(v,"tangki","Kapasitas tangki (liter)")}</div></fieldset>`).join("")}
     <p class="err" role="alert" hidden></p><button class="btn utama" style="width:100%">Simpan kendaraan</button></form>
+   <form id="profil" class="card motor" novalidate autocomplete="off"><h2>Nama lengkap</h2>
+    <div class="f"><label for="pn">Nama untuk laporan</label><input id="pn" name="lengkap" maxlength="60" autocapitalize="words" value="${esc(db.lengkap || "")}">
+      <p class="small mute hint">Tampil di laporan PDF. Terpisah dari username untuk masuk.</p></div>
+    <button class="btn utama" style="width:100%">Simpan nama</button></form>
    <form id="akun" class="card motor" novalidate><h2>Username dan password</h2>
     <div class="f"><label for="su">Username</label><input id="su" name="nama" autocomplete="username" autocapitalize="words" value="${esc(akun().nama)}"></div>
     ${sandi("s1","lama","Password sekarang","current-password")}
     ${sandi("s2","baru","Password baru (kosongkan kalau tidak diganti)","new-password")}
     <p class="err" role="alert" hidden></p><button class="go">Simpan</button></form>
     <p class="small mute catatan" style="margin-top:12px">Password tidak bisa dipulihkan kalau lupa, jadi catat di tempat aman.</p>
-    <div class="row"><button class="btn danger" data-logout>Keluar</button></div>`;
+    <section class="card hapus"><h2>Hapus semua data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan dan pengaturan dihapus dari HP ini. Akun tetap ada.</p>
+    <button class="btn danger" style="width:100%" data-hapussemua>Hapus semua data</button></section>
+    <div class="row"><button class="btn" data-logout>Keluar</button></div>`;
 }
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "profil") return;
+  ev.preventDefault(); const v = ev.target.lengkap.value.trim(), y = scrollY;
+  ubah(() => { if (v) db.lengkap = v; else delete db.lengkap; }, v ? "Nama lengkap tersimpan" : "Nama lengkap dikosongkan"); scrollTo(0,y);
+});
 document.addEventListener("submit", ev => {
   const f = ev.target; if (!["login","akun","spek"].includes(f.id)) return;
   ev.preventDefault();
@@ -925,10 +1666,14 @@ document.addEventListener("submit", ev => {
     return;
   }
   if (f.id === "spek") {
-    const x = {};
+    const x = {}, dipakai = [];
     for (const v of KENDARAAN) {
-      x[v] = {kml:odoNum(f[v + "-kml"].value), tangki:odoNum(f[v + "-tangki"].value)};
-      if (!(x[v].kml > 0 && x[v].tangki > 0)) return fail(`Isi km per liter dan tangki ${v} dengan angka lebih dari 0.`);
+      const nama = f[v + "-nama"].value.trim() || v, ikon = nilaiPil(f, v + "-ikon");
+      if (dipakai.some(n => sama(n, nama))) return fail(`Nama "${nama}" dipakai dua kali. Bedakan namanya.`);
+      dipakai.push(nama);
+      x[v] = {kml:odoNum(f[v + "-kml"].value), tangki:odoNum(f[v + "-tangki"].value), ikon};
+      if (nama !== v) x[v].nama = nama;
+      if (!(x[v].kml > 0 && x[v].tangki > 0)) return fail(`Isi km per liter dan kapasitas tangki ${nama} dengan angka lebih dari 0.`);
     }
     ubah(() => { db.spek = x; }, "Data kendaraan tersimpan");
     return;
@@ -942,7 +1687,7 @@ document.addEventListener("submit", ev => {
   render(); toast("Username dan password tersimpan");
 });
 
-function openAdd() { pickDate(shownDay, k => db.days[k], openDay); }
+function openAdd() { pickDate(shownDay, k => view.tab === "log" ? db.log.some(x => x.d === k) : !!db.days[k], k => openDay(k)); }
 const kalDlg = $("#kalDlg");
 function pickDate(awal, ada, pilih) {
   let month = awal.slice(0,7);
@@ -981,30 +1726,14 @@ function pickDate(awal, ada, pilih) {
   $("#kal [aria-current]")?.focus(); // supaya keyboard tidak langsung menutupi kalender
 }
 
-function csv() {
-  const q = v => v == null ? "" : /[;"\n\r]/.test(v) ? '"' + String(v).replace(/"/g,'""') + '"' : String(v);
-  const head = ["Tanggal"];
-  STEPS.forEach(s => { head.push(s.ask + " (jam)");
-    if (s.odo) head.push(s.ask + " (odometer)");
-    if (s.bus) head.push(s.ask + " (rute)", s.ask + " (nomor bis)", s.ask + " (duduk)"); });
-  head.push("Terlambat", "Terlambat (menit)", "Lama kerja (menit)", "Rumah ke singgah (km)", "Rumah ke parkiran (km)", "Parkiran ke rumah (km)", "Jarak motor (km)", "Berangkat (menit)", "Pulang (menit)", "Total di luar rumah (menit)", "Over (menit)", "Jenis libur", "Catatan libur", "WFH/Dinas", "Catatan WFH/Dinas");
-  const rows = semuaTanggal().map(k => {
-    const d = db.days[k] || {}, r = [k], n = late(d);
-    STEPS.forEach(s => { const e = d[s.id] || {}; r.push(e.t);
-      if (s.odo) r.push(e.odo == null ? "" : String(e.odo).replace(".", ","));
-      if (s.bus) r.push(e.route, e.bus, e.seat == null ? "" : e.seat ? "Ya" : "Tidak"); });
-    return r.concat([n == null ? "" : n ? "Ya" : "Tidak", n, gap(d,"masuk","keluar"), ...STEPS.filter(s => s.dist).map(s => { const j = jarak(d,s); return j == null ? "" : String(j).replace(".", ","); }), km(d) == null ? "" : String(km(d)).replace(".", ","), gap(d,"rumah","halteKantor"), gap(d,"bisSore","tiba"), gap(d,"rumah","tiba"), gap(d,"masuk","keluar") == null ? "" : over(d), (db.libur[k] || {}).jenis, (db.libur[k] || {}).ket, (db.luar[k] || {}).jenis, (db.luar[k] || {}).ket]);
-  });
-  return "\ufeff" + [head, ...rows].map(r => r.map(q).join(";")).join("\r\n") + "\r\n";
-}
 window.exportDone = ok => toast(ok ? "File tersimpan" : "File gagal disimpan. Coba lagi.");
 window.handleBack = () => {
   if (kalDlg.open) { kalDlg.close(); return true; }
   if (sheet.open) { sheet.close(); return true; }
   if (!db.login) return false;
   if (view.fromHistory) { const month = shownDay.slice(0,7); shownDay = today(); auto = true; view = {tab:"history", month}; render(); return true; }
-  if (view.tab === "today" && shownDay !== today()) { openDay(today()); return true; }
-  if (view.tab !== "today") { openDay(today()); return true; }
+  if (["today","log"].includes(view.tab) && shownDay !== today()) { openDay(today()); return true; }
+  if (view.tab !== "today") { view = {tab:"today"}; openDay(today()); return true; }
   return false;
 };
 
@@ -1016,16 +1745,19 @@ document.addEventListener("submit", ev => {
   const x = readFields(ev.target, s, k, i); if (!x) return;
   if (put(k, s.id, {t, ...x}, `Tercatat ${t}`)) scrollTo(0,0);
 });
-document.addEventListener("change", ev => { if ("bulan" in ev.target.dataset) { view.month = ev.target.value; render(); scrollTo(0,0); } });
-document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.target.closest(".spek")) formatOdo(ev.target, ev.inputType);
+document.addEventListener("change", ev => { if ("bawal" in ev.target.dataset) { const v = ev.target.value; simpanBis(b => { b.awal = v; }, v ? `Rute ${v} terpilih otomatis` : "Rute tidak dipilih otomatis"); }
+  if ("bulan" in ev.target.dataset) { view.month = ev.target.value; render(); scrollTo(0,0); } });
+document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.target.matches(".spek .num")) formatOdo(ev.target, ev.inputType);
   else if (ev.target.name === "harga" || ev.target.name === "rp") { formatOdo(ev.target, ev.inputType, 0); showLiter(ev.target.form); }
-  else if (ev.target.name === "t") typeTime(ev.target, ev.inputType);
+  else if (ev.target.closest(".waktu")) typeTime(ev.target, ev.inputType);
   else if (ev.target.name === "bus" && !ev.isComposing) { const el = ev.target, p = el.selectionStart, v = el.value.toUpperCase(); if (v !== el.value) { el.value = v; el.setSelectionRange(p,p); } } });
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.tab) { shownDay = today(); auto = true; view = {tab:d.tab, month:today().slice(0,7)}; render(); scrollTo(0,0); }
-  else if ("setting" in d) { shownDay = today(); auto = true; view = {tab:"setting"}; render(); scrollTo(0,0); }
+  if (d.tab) { const harian = ["today","log"];
+    if (d.tab === view.tab || !harian.includes(d.tab) || !harian.includes(view.tab)) { shownDay = today(); auto = true; }
+    view = {tab:d.tab, month:today().slice(0,7)}; render(); scrollTo(0,0); }
+  else if ("setting" in d) { shownDay = today(); auto = true; view = {tab:"setting"}; render(); scrollTo(0,0); if (d.setting) $("#" + d.setting).scrollIntoView(); }
   else if ("logout" in d) { db.login = false; save(); view = {tab:"today"}; $("#toast").hidden = true; render(); scrollTo(0,0); }
   else if (d.lihat) { const i = document.getElementById(d.lihat), on = i.type === "password"; i.type = on ? "text" : "password"; b.setAttribute("aria-pressed", on); b.textContent = on ? "Tutup" : "Lihat"; }
   else if ("libur" in d) openLibur(shownDay);
@@ -1033,11 +1765,26 @@ document.addEventListener("click", ev => {
   else if ("batalluar" in d) { const k = shownDay; ubah(() => { delete db.luar[k]; }, "Tanda WFH/Dinas dihapus"); }
   else if ("batallibur" in d) { const k = shownDay; ubah(() => { delete db.libur[k]; }, "Tanda libur dihapus"); }
   else if ("tetap" in d) { view.tetap = true; render(); }
-  else if ("backup" in d) ekspor(`catat-perjalanan-${kalender()}.txt`, backupText());
+  else if ("ladd" in d) openLog();
+  else if (d.ledit) openLog(+d.ledit);
+  else if (d.ldone) { const x = db.log.find(y => y.id === +d.ldone), done = x.status !== "Done"; ubah(() => { x.status = done ? "Done" : ""; }, done ? "Ditandai Done" : "Tanda Done dihapus"); }
+  else if (d.llink) bukaLink(db.log.find(y => y.id === +d.llink).link);
+  else if (d.lambil) ambil(db.log.filter(y => y.id === +d.lambil), shownDay);
+  else if ("lsemua" in d) ambil(bawaan(shownDay), shownDay);
+  else if (d.ekspor) openEkspor(d.ekspor);
+  else if (d.pil) { const g = b.parentNode; setPil(g, g.dataset.nilai === d.pil && !("wajib" in g.dataset) ? "" : d.pil); g.dispatchEvent(new Event("pilih")); }
+  else if (d.titik) openTitik(d.titik);
+  else if (d.tsaklar) { const t = titik(d.tsaklar), on = tampil(d.tsaklar), y = scrollY; simpanTitik(d.tsaklar, {...t, sembunyi:on}, on ? "Titik disembunyikan" : "Titik ditampilkan"); scrollTo(0,y); }
+  else if (d.bhapus) simpanBis(b => { b[d.bhapus] = b[d.bhapus].filter(x => x !== d.isi); }, `${d.isi} dihapus`);
+  else if ("tawal" in d) ubah(() => { delete db.titik; }, "Semua titik kembali ke awal");
+  else if ("backup" in d) ekspor(`jejak-langkah-${kalender()}.txt`, backupText());
+  else if ("demo" in d) openDemo();
+  else if ("hapussemua" in d) openHapusSemua();
   else if ("restore" in d) pilihFile();
+  else if (d.impor) pilihFile(d.impor);
+  else if (d.contoh) ekspor(`contoh-import-${d.contoh}.txt`, JSON.stringify(CONTOH[d.contoh](), null, 1));
   else if ("fadd" in d) openFuel();
   else if (d.fedit) openFuel(+d.fedit);
-  else if ("fcsv" in d) ekspor(`bensin-${today()}.csv`, fuelCsv());
   else if (d.mon) { const [y,m] = view.month.split("-").map(Number), x = new Date(y, m-1 + +d.mon, 1);
     view.month = x.getFullYear() + "-" + p2(x.getMonth()+1); render(); scrollTo(0,0); }
   else if (d.shift) { const k = shift(shownDay, +d.shift); if (k <= kalender()) openDay(k); }
@@ -1046,7 +1793,8 @@ document.addEventListener("click", ev => {
   else if (d.odo) { const f = b.closest("form"); f.odo.value = f.odo.dataset.prev = d.odo; }
   else if (d.v) { const g = b.parentNode; g.dataset.seat = g.dataset.seat === d.v ? "" : d.v;
     g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === g.dataset.seat)); }
-  else if (d.setap) { const f = b.closest("form"); setAp(f, d.setap); showTime(f); }
+  else if (d.setap) { const w = b.closest(".waktu"); setAp(w, d.setap); w.dataset.pasti = ""; showTime(w); w.dispatchEvent(new Event("jam")); }
+  else if ("now" in d) { const w = b.closest(".waktu"); isiJam(w, nowT()); w.dispatchEvent(new Event("jam")); }
   else if (d.skip) put(shownDay, STEPS[d.skip].id, {skip:true}, "Dilewati");
   else if (d.edit) openEdit(shownDay, +d.edit);
   else if (d.day) openDay(d.day, true);
@@ -1059,9 +1807,6 @@ document.addEventListener("click", ev => {
     render();
     toast("Catatan dihapus", () => { db.days[k] = old; save(); render(); });
   }
-  else if ("export" in d) {
-    ekspor(`perjalanan-${today()}.csv`, csv());
-  }
 });
 let lastDash = "";
 function tick(resume) {
@@ -1069,9 +1814,9 @@ function tick(resume) {
   if (auto && shownDay !== n && !document.querySelector("dialog[open]")) {
     // Baru sampai rumah lewat tengah malam: biarkan hasilnya terlihat sampai aplikasi dibuka lagi.
     const baru = db.days[shownDay] && db.days[shownDay].tiba && new Date().getHours() < 4;
-    if (!baru || resume === true) { shownDay = n; if (db.login && view.tab === "today") render(); }
+    if (!baru || resume === true) { shownDay = n; if (db.login && ["today","log"].includes(view.tab)) render(); }
   }
-  document.querySelectorAll("input[name=t]").forEach(x => x.placeholder = now12());
+  document.querySelectorAll(".jam input").forEach(x => x.placeholder = now12());
   if (view.tab === "dash" && nowT() !== lastDash) { lastDash = nowT(); render(); }
   const c = $("#clock"); if (c) c.textContent = nowT();
 }

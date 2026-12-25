@@ -1,0 +1,30 @@
+{
+ "bensin": [
+  {
+   "tanggal": "2026-11-27",
+   "kendaraan": "Motor A",
+   "odometer": 10120.5,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "bayar": 40000,
+   "status": "Full Tank"
+  },
+  {
+   "tanggal": "2026-12-04",
+   "kendaraan": "Motor A",
+   "odometer": 10283.2,
+   "bbm": "Pertalite",
+   "harga": 10000,
+   "bayar": 20000,
+   "status": "Partial Tank"
+  },
+  {
+   "tanggal": "2026-12-09",
+   "kendaraan": "Motor A",
+   "odometer": 10374.7,
+   "bbm": "Pertalite",
+   "liter": 3.95,
+   "status": "Full Tank"
+  }
+ ]
+}

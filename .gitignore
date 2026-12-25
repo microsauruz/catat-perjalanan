@@ -6,9 +6,12 @@ local.properties
 .DS_Store
 
 # Data pribadi hasil export, jangan sampai ikut ter-push
+jejak-langkah-*.txt
 catat-perjalanan-*.txt
 perjalanan-*.csv
 bensin-*.csv
+logbook-*.csv
+*.pdf
 
 # Kunci tanda tangan APK, jangan pernah masuk repo
 *.p12

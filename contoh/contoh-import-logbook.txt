@@ -1,0 +1,26 @@
+{
+ "logbook": [
+  {
+   "tanggal": "2026-12-14",
+   "judul": "Rapat harian tim",
+   "detail": "Bahas kendala dan pembagian tugas.",
+   "mulai": "09:15",
+   "selesai": "09:30",
+   "link": "https://meet.google.com/abc-defg-hij",
+   "status": "Done"
+  },
+  {
+   "tanggal": "2026-12-14",
+   "judul": "Rapikan laporan bulanan",
+   "status": "Bring to Tomorrow"
+  },
+  {
+   "tanggal": "2026-12-14",
+   "bagian": "Lembur malam",
+   "judul": "Pantau rilis aplikasi",
+   "mulai": "21:00",
+   "selesai": "22:30",
+   "status": "Done"
+  }
+ ]
+}
