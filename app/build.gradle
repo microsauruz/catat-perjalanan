@@ -15,7 +15,11 @@ android {
         targetSdk 34
         versionCode buildNumber
         versionName "1.0.${buildNumber}"
+        // Tampil di Setting > Tentang aplikasi.
+        buildConfigField 'long', 'WAKTU_BUILD', "${System.currentTimeMillis()}L"
     }
+
+    buildFeatures { buildConfig true }
 
     // Kunci tanda tangan TIDAK disimpan di repo. GitHub Actions mengisinya dari Secrets.
     // Tanpa kunci, build tetap jalan memakai kunci debug bawaan (hanya untuk uji coba).

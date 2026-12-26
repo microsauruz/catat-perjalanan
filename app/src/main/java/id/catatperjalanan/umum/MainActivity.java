@@ -1,14 +1,19 @@
 package id.catatperjalanan.umum;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.util.AtomicFile;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -22,17 +27,22 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 /** Menampilkan assets/index.html dan menyediakan penyimpanan file untuknya. */
 public class MainActivity extends Activity {
     private static final int REQ_EXPORT = 1;
     private static final int REQ_IMPORT = 2;
+    private static final int REQ_FOTO = 3;
+    private static final int REQ_KAMERA = 4;
     private static final int MAX_IMPORT = 20 * 1024 * 1024;
 
     private WebView web;
     private WebView cetak; // disimpan supaya tidak hilang sebelum dialog cetak selesai
     private File dataFile;
     private volatile String pendingText;
+    private PermissionRequest mintaKamera; // menunggu jawaban izin kamera dari pengguna
+    private ValueCallback<Uri[]> pilihFoto; // menunggu foto dari galeri
 
     @Override
     protected void onCreate(Bundle state) {
@@ -43,6 +53,8 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false); // supaya gambar kamera langsung jalan
+        web.setWebChromeClient(new Kamera());
         web.addJavascriptInterface(new Bridge(), "Android");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
@@ -60,6 +72,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (req == REQ_FOTO) {
+            if (pilihFoto != null) pilihFoto.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+            pilihFoto = null;
+            return;
+        }
         if (req == REQ_IMPORT) {
             if (result == RESULT_OK && data != null && data.getData() != null) sendImport(data.getData());
             return;
@@ -81,6 +98,56 @@ public class MainActivity extends Activity {
             }
         }
         web.evaluateJavascript("exportDone(" + ok + ")", null);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] izin, int[] hasil) {
+        super.onRequestPermissionsResult(req, izin, hasil);
+        if (req != REQ_KAMERA || mintaKamera == null) return;
+        jawabKamera(hasil.length > 0 && hasil[0] == PackageManager.PERMISSION_GRANTED);
+    }
+
+    private void jawabKamera(boolean boleh) {
+        PermissionRequest minta = mintaKamera;
+        mintaKamera = null;
+        if (boleh) minta.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        else minta.deny();
+    }
+
+    /** Memberi halaman akses kamera dan pilihan foto, hanya untuk membaca odometer. */
+    private class Kamera extends WebChromeClient {
+        @Override
+        public void onPermissionRequest(PermissionRequest minta) {
+            if (!Arrays.asList(minta.getResources()).contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) {
+                minta.deny();
+                return;
+            }
+            if (mintaKamera != null) jawabKamera(false);
+            mintaKamera = minta;
+            if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) jawabKamera(true);
+            else requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_KAMERA);
+        }
+
+        @Override
+        public void onPermissionRequestCanceled(PermissionRequest minta) {
+            if (minta == mintaKamera) mintaKamera = null;
+        }
+
+        @Override
+        public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> hasil, FileChooserParams param) {
+            if (pilihFoto != null) pilihFoto.onReceiveValue(null);
+            pilihFoto = hasil;
+            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("image/*");
+            try {
+                startActivityForResult(i, REQ_FOTO);
+            } catch (ActivityNotFoundException e) {
+                pilihFoto = null;
+                return false;
+            }
+            return true;
+        }
     }
 
     private void sendImport(Uri uri) {
@@ -129,6 +196,12 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** Kapan APK ini dibuat, dalam milidetik sejak 1970. */
+        @JavascriptInterface
+        public String waktuBuild() {
+            return String.valueOf(BuildConfig.WAKTU_BUILD);
+        }
+
         @JavascriptInterface
         public void print(String name, String html) {
             runOnUiThread(() -> cetakHtml(name, html));

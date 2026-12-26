@@ -50,6 +50,7 @@ flowchart LR
 | | Yang bisa dilakukan |
 |---|---|
 | **Perjalanan** | Mencatat 11 titik dari berangkat sampai pulang, dengan jam, odometer, rute, nomor bis, dan dapat duduk atau tidak |
+| **Kamera odometer** | Membaca angka odometer digital dari kamera, tanpa internet |
 | **Jam kerja** | Menghitung telat, lama kerja, dan over. Menandai libur, cuti, WFH, dan dinas |
 | **Logbook** | Mencatat pekerjaan harian dengan jam, detail, link meeting, dan status |
 | **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan |
@@ -67,11 +68,19 @@ flowchart LR
 - Bisa mengisi tanggal lampau, melewati langkah, mengubah isi, dan mengurungkan.
 - Odometer memakai format Indonesia, misalnya `12.345,6`.
 
+**Kamera odometer**
+- Tekan ikon kamera di samping kolom odometer, paskan layarnya ke kotak, lalu cocokkan angkanya sebelum menekan **Pakai**.
+- Angka dibandingkan dengan odometer terakhir. Kalau kurang jelas atau selisihnya terlalu jauh, aplikasi memberi peringatan.
+- Bisa juga memilih foto dari galeri, atau tetap mengetik sendiri.
+- Hanya untuk odometer digital 6 digit dengan satu angka di belakang koma. Odometer putar dan model layar lain belum didukung.
+
 **Jam kerja**
-- Telat dihitung dari jam masuk 09:00, dan **Over** dari kerja lebih dari 8 jam. Keduanya bisa [diubah di kode](#pengembangan).
+- Jam masuk, jam kerja per hari, dan lama istirahat bisa diatur di Setting. Bawaannya masuk 08:30, kerja 8 jam, istirahat 1 jam.
+- Istirahat dipotong dari lama kerja. Masuk 08:30 dan pulang 17:30 berarti kerja 8 jam, tanpa **Over**.
 - Tanda Libur Nasional, Cuti Bersama, Cuti Tahunan, WFH, dan Dinas, lengkap dengan catatan.
 - Label **Libur (Lembur)** kalau tetap masuk di hari libur.
-- Dashboard dihitung dua cara: hari kerja saja dan sebulan penuh.
+- Dashboard dihitung tiga cara: hari kerja saja, sebulan penuh, dan setahun.
+- Sabtu, Minggu, dan hari libur langsung tampil sebagai libur di Catat dan Logbook. Tetap bisa diisi kalau masuk kerja.
 
 **Logbook**
 - Kalimat singkat, ditambah detail kalau perlu. Jam mulai dan selesai boleh dikosongkan.
@@ -83,6 +92,10 @@ flowchart LR
 - Nama, ikon, km per liter, dan kapasitas tangki setiap kendaraan bisa diubah.
 - Km per liter dihitung dari Full Tank ke Full Tank. Isi Partial di antaranya ikut dijumlahkan.
 - Jumlah liter dihitung otomatis dari harga dan bayar.
+
+**Lainnya**
+- Tab kelima berisi kotak fitur tambahan. Saat ini yang bisa dipakai adalah Bensin.
+- Menyusul: Listrik, PAM, Keuangan, Rambut, Servis, dan Ramadhan.
 
 **Laporan PDF**
 - Logbook per bulan: jam kerja, over, dan kegiatan setiap hari.
@@ -121,6 +134,11 @@ flowchart LR
     <td align="center" width="33%"><img src="docs/screenshots/logbook.png" alt="Logbook kerja dengan check in, daftar pekerjaan, dan status"><br><b>Logbook</b><br>Rencana dan catatan kerja per hari</td>
     <td align="center" width="33%"><img src="docs/screenshots/tambah-logbook.png" alt="Form catatan kerja dengan jam, link meeting, dan status"><br><b>Catatan kerja</b><br>Jam, link meeting, dan status</td>
     <td align="center" width="33%"><img src="docs/screenshots/bensin.png" alt="Riwayat bensin dengan km per liter dan prediksi"><br><b>Bensin</b><br>Km per liter dan prediksi isi berikutnya</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Bensin dan enam fitur yang akan datang"><br><b>Lainnya</b><br>Bensin, dan fitur yang menyusul</td>
+    <td></td>
+    <td></td>
   </tr>
 </table>
 
@@ -172,7 +190,8 @@ Kalau sudah selesai mencoba, tekan **Setting > Hapus semua data** dan mulai menc
 ## Data dan privasi
 
 - Semua catatan disimpan di penyimpanan privat aplikasi di HP. Tidak ada server.
-- Aplikasi tidak meminta izin apa pun, termasuk internet.
+- Satu-satunya izin yang diminta adalah kamera, dan hanya saat tombol kamera odometer ditekan. Kalau ditolak, odometer tetap bisa diketik.
+- Foto odometer dibaca di HP, lalu dibuang. Tidak disimpan dan tidak dikirim. Aplikasi tidak punya izin internet.
 - Login hanya pengaman ringan: password disimpan tanpa enkripsi, dan tidak ikut di file cadangan.
 - File cadangan dan laporan perjalanan memuat rutinitasmu. Pikirkan dulu sebelum membagikannya.
 - **Setting > Import data** mengganti semua data di HP, jadi lakukan **Export data** dulu.
@@ -212,10 +231,10 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/c
   "versi": 1,
   "days": {
     "2026-12-14": {
-      "rumah": { "t": "06:42", "odo": 10445.7 },
+      "rumah": { "t": "06:12", "odo": 10445.7 },
       "singgah": { "skip": true },
-      "bisPagi": { "t": "07:20", "bus": "AAA.4821", "route": "1A", "seat": 1 },
-      "masuk": { "t": "08:51" }
+      "bisPagi": { "t": "06:50", "bus": "AAA.4821", "route": "1A", "seat": 1 },
+      "masuk": { "t": "08:21" }
     }
   },
   "fuel": [
@@ -230,11 +249,12 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/c
   ],
   "titik": { "singgah": { "nama": "Mampir ngopi", "ikon": "kopi" }, "halteAsal": { "sembunyi": true } },
   "bis": { "rute": ["1A", "1B", "2"], "kode": ["AAA", "BBB"], "awal": "1A" },
+  "jam": { "masuk": "08:30", "normal": 8, "istirahat": 60 },
   "lengkap": "Nama untuk laporan"
 }
 ```
 
-`t` = jam, `odo` = odometer, `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `bagian` = `pagi`, `kerja`, atau `malam`.
+`t` = jam, `odo` = odometer, `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
 
 </details>
 
@@ -245,7 +265,7 @@ Tampilan dan logikanya ada di satu file HTML tanpa library. Kode Java hanya mena
 ```
 app/src/main/
 ├── assets/index.html              tampilan dan logika aplikasi
-├── java/.../MainActivity.java     WebView, penyimpanan, export, import, cetak
+├── java/.../MainActivity.java     WebView, penyimpanan, export, import, cetak, kamera
 └── res/                           ikon, warna, dan tema
 .github/workflows/build-apk.yml    build dan rilis otomatis
 contoh/                            data karangan dan contoh file import
@@ -258,8 +278,7 @@ scripts/buat-kunci.sh              membuat kunci tanda tangan APK
 
 | Konstanta | Isi |
 |---|---|
-| `JAM_MASUK` | Batas jam masuk |
-| `JAM_KERJA_NORMAL` | Jam kerja sebelum dihitung over |
+| `JAM` | Jam masuk, jam kerja per hari, dan istirahat bawaan. Bisa diubah di Setting |
 | `STEPS` | Daftar titik perjalanan bawaan. `id` yang sudah dipakai jangan diubah |
 | `STATUS_LOG` | Pilihan status di Logbook |
 | `BIS` | Pilihan rute dan kode bis bawaan. Bisa diubah di Setting |
