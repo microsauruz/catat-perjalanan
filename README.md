@@ -6,7 +6,7 @@
 
 <p align="center">
   Aplikasi Android untuk mencatat perjalanan rumah ke kantor sampai pulang lagi,<br>
-  lengkap dengan jam kerja, logbook, bensin, dan laporan PDF.
+  lengkap dengan jam kerja, logbook, bensin, catatan rumah, dan laporan PDF.
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 Berangkat jam berapa? Telat berapa menit? Bulan ini lembur berapa jam? Motor harus isi bensin kapan?
 
-Jejak Langkah menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
+Jejak Langkah menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan hadits HR. Tirmidzi, lalu tertutup sendiri setelah sekitar 2 detik atau setelah diketuk. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
 
 ```mermaid
 flowchart LR
@@ -54,6 +54,14 @@ flowchart LR
 | **Jam kerja** | Menghitung telat, lama kerja, dan over. Menandai libur, cuti, WFH, dan dinas |
 | **Logbook** | Mencatat pekerjaan harian dengan jam, detail, link meeting, dan status |
 | **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan |
+| **Listrik** | Mencatat sisa kWh meter prabayar dan isi token, pemakaian per catatan dan per hari, serta rata-rata harian per bulan |
+| **PAM** | Mencatat angka meter air, lalu menghitung pemakaian dalam liter per catatan, per hari, dan per bulan |
+| **Rambut** | Mencatat potong rambut: kapan, di mana, siapa, dan biayanya. Jam boleh dikosongkan |
+| **Pijet** | Mencatat pijet: kapan, siapa, di mana atau oleh siapa, biaya, dan keterangan. Jam boleh dikosongkan |
+| **Servis** | Mencatat servis kendaraan: odometer, jenis servis, bengkel, dan biayanya. Jam boleh dikosongkan |
+| **Ramadhan** | Satu halaman per hari untuk puasa, tarawih, tilawah dengan progres khatam, serta sahur dan berbuka |
+| **Sakit** | Riwayat sakit keluarga: mulai, penanganan, biaya, dan lama sakit sampai sembuh |
+| **Pulsa & Internet** | Mencatat isi pulsa, paket data, dan tagihan internet rumah, dengan harga per GB dan statistik tahunan |
 | **Dashboard** | Membandingkan waktu untuk kantor dan keluarga |
 | **Laporan PDF** | Membuat laporan A4 untuk logbook, perjalanan, dan bensin |
 | **Data** | Cadangan, import dari Excel lewat JSON, data demo, dan hapus semua data |
@@ -93,9 +101,78 @@ flowchart LR
 - Km per liter dihitung dari Full Tank ke Full Tank. Isi Partial di antaranya ikut dijumlahkan.
 - Jumlah liter dihitung otomatis dari harga dan bayar.
 
+**Listrik**
+- Untuk meter prabayar: angkanya (sisa kWh) turun saat dipakai dan naik saat isi token.
+- Bagian **Catat**: hari dan tanggal, jam (terisi jam sekarang, bisa diubah), dan sisa kWh di meter. Boleh berkali-kali sehari.
+- **Isi token** mencatat sisa sebelum isi, kWh token, dan sisa setelah isi. Sisa setelah isi dihitung otomatis, tetap bisa diubah, dan diberi tanda kalau jumlahnya tidak cocok.
+- Bagian **Statistik**: pemakaian sejak catatan sebelumnya (termasuk catatan terakhir hari sebelumnya), total per hari, dan riwayat harian per bulan.
+- Setiap bulan di riwayat menampilkan jumlah hari yang punya catatan dan **Rata-rata harian**: pemakaian dari catatan pertama sampai terakhir di bulan itu (token dan sisa yang naik tidak ikut) dibagi jumlah hari di antara kedua tanggalnya. Kalau semua catatan bulan itu ada di satu tanggal, rata-rata tampil "–".
+- Token yang diisi tidak dihitung sebagai pemakaian. Sisa yang naik tanpa isi token diberi tanda dan tidak ikut dijumlahkan.
+- Semua angka dihitung ulang dari urutan tanggal dan jam, jadi tetap benar setelah catatan diubah, dihapus, atau diisi tidak urut.
+
+**PAM**
+- Untuk meter air yang angkanya hanya naik. Bagian **Catat**: hari dan tanggal, jam (terisi jam sekarang, bisa diubah), dan angka meter dalam m³ dengan 2 desimal, misalnya `44,10`. Boleh berkali-kali sehari.
+- Pemakaian = angka sekarang dikurangi angka sebelumnya, ditampilkan dalam liter. Contoh: `44,10` lalu `44,17` = 70 liter.
+- Angka yang lebih kecil dari catatan sebelumnya diberi tanda dan tidak ikut dijumlahkan.
+- Bagian **Statistik**: pemakaian per catatan dan per hari, lalu riwayat per bulan. Setiap bulan menampilkan jumlah hari yang punya catatan, liter dari catatan pertama sampai terakhir di bulan itu, dan **Rata-rata harian** (liter itu dibagi jumlah hari di antara kedua tanggalnya; "–" kalau semua catatan bulan itu di satu tanggal).
+
+**Rambut**
+- Dibuka langsung di daftar, terbaru di atas, dengan tombol **+ Catat potong rambut**.
+- Isi tanggal, jam (boleh kosong; tekan **+ Tambah jam** untuk mengisinya dengan jam sekarang, **Hapus jam** untuk mengosongkannya lagi), lokasi, siapa yang potong rambut, dan biaya dalam rupiah bulat. Isi 0 kalau gratis.
+- Nama dan lokasi yang pernah dipakai muncul sebagai saran. Memilih nama mengisi lokasi dan biaya terakhirnya.
+- Daftar dikelompokkan per bulan dengan jumlah dan total biaya, dan menunjukkan berapa hari sejak potong sebelumnya untuk orang yang sama.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
+**Pijet**
+- Dibuka langsung di daftar, terbaru di atas, dengan tombol **+ Catat pijet**.
+- Isi tanggal, jam (boleh kosong; **+ Tambah jam** dan **Hapus jam** seperti Rambut), siapa yang dipijet, lokasi atau tukang pijet (satu kolom), biaya dalam rupiah bulat (isi 0 kalau gratis), dan keterangan (boleh kosong).
+- Nama dan lokasi yang pernah dipakai muncul sebagai saran. Memilih nama mengisi lokasi terakhirnya, dan memilih lokasi mengisi biaya terakhir di sana.
+- Daftar dikelompokkan per bulan dengan jumlah dan total biaya, dan menunjukkan berapa hari sejak pijet sebelumnya untuk orang yang sama.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
+**Servis**
+- Dibuka langsung di daftar, terbaru di atas, dengan tombol **+ Catat servis**. Bisa disaring per kendaraan.
+- Isi kendaraan (dipilih dari kendaraan di Setting), tanggal, jam (boleh kosong, sama seperti Rambut), odometer, catatan servis, lokasi (boleh kosong), dan biaya dalam rupiah bulat.
+- Odometer memakai format yang sama dengan Bensin, lengkap dengan tombol koma dan kamera odometer. Odometer yang lebih kecil dari catatan bensin atau servis sebelumnya diperingatkan dulu.
+- Catatan servis (misalnya Ganti Oli) dan lokasi yang pernah dipakai muncul sebagai saran.
+- Daftar dikelompokkan per bulan dengan jumlah dan total biaya, dan menunjukkan jarak km sejak servis sebelumnya untuk kendaraan yang sama.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
+**Ramadhan**
+- Bagian **Catat** berisi satu halaman untuk satu tanggal (bawaannya hari ini, bisa diganti lewat kalender). Setiap tanggal hanya punya satu catatan; membuka tanggal yang sudah tercatat menampilkan isinya untuk diubah.
+- **Puasa**: puasa penuh, batal, atau tidak puasa (uzur), dengan alasan singkat yang boleh kosong.
+- **Tarawih / shalat malam**: hadir atau tidak. Kalau hadir, pilih di rumah atau masjid (nama masjid dengan saran dari catatan sebelumnya) dan jumlah rakaat (boleh kosong, ada pilihan cepat 8, 11, 20, 23).
+- **Tilawah**: satu hari boleh berisi beberapa bacaan, masing-masing per juz, per rentang halaman, atau per surah, ditambah catatan bebas.
+- **Sahur dan berbuka**: lokasi Di rumah (bawaan), Kantor, Jalan, atau Bukber. Jam tersembunyi sampai **+ Tambah jam** ditekan, seperti Rambut.
+- Bagian **Riwayat**: daftar hari terbaru di atas, setiap baris merangkum keempat bagian. Ketuk baris untuk membuka tanggal itu.
+- **Progres khatam** dihitung dalam halaman mushaf standar Madinah (604 halaman):
+  - Rentang halaman dihitung apa adanya.
+  - Juz 1 = halaman 1–21, juz 2 sampai 29 masing-masing 20 halaman (juz 2 = 22–41, juz 29 = 562–581), juz 30 = halaman 582–604.
+  - Surah dihitung dari halaman awalnya sampai satu halaman sebelum surah berikutnya dimulai, paling sedikit halaman awalnya sendiri. Halaman yang dipakai bersama dua surah masuk ke surah yang dimulai di halaman itu.
+  - Halaman yang dibaca ulang dalam satu khatam hanya dihitung sekali. Persen = halaman berbeda yang sudah dibaca ÷ 604 × 100, dibulatkan ke bawah. Juz yang semua halamannya sudah terbaca ditampilkan terpisah sebagai **Juz lengkap**.
+  - Nyalakan **Mulai khatam baru di tanggal ini** untuk memulai hitungan dari nol mulai tanggal itu. Khatam sebelumnya tetap tercantum di Riwayat.
+
+**Sakit**
+- Dibuka langsung di daftar dengan tombol **+ Catat sakit**. Yang masih sakit ada paling atas di bagian **Masih sakit**, dengan tombol **Sudah sembuh hari ini**. Riwayat yang sudah sembuh ada di bawahnya, terbaru di atas, dikelompokkan per bulan. Kalau ada lebih dari satu orang, daftar bisa disaring per orang.
+- Isi tanggal mulai sakit, siapa yang sakit, sakit apa (keduanya dengan saran dari catatan sebelumnya), dan catatan (boleh kosong).
+- **Penanganan**: Tidak berobat, Beli obat saja, atau Berobat ke dokter. **Minum obat** (Ya/Tidak) otomatis Ya saat memilih Beli obat saja, dan tetap bisa diubah. Kalau berobat, isi apotek, klinik, atau dokter (boleh kosong, dengan saran) dan total biaya berobat dalam rupiah bulat (boleh kosong).
+- **Status**: Masih sakit atau Sudah sembuh. Kalau sembuh, isi tanggal sembuh, yang harus sama atau sesudah tanggal mulai. Lama sakit dihitung termasuk hari pertama dan hari sembuh, jadi mulai dan sembuh di hari yang sama = 1 hari. Yang masih sakit menampilkan hari ke berapa.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
+**Pulsa & Internet**
+- Bagian **Catat** berisi daftar isi pulsa dan tagihan, terbaru di atas, dikelompokkan per bulan dengan jumlah dan total bayar, serta tombol **+ Catat pulsa atau tagihan**.
+- Di form, pilih jenis dulu: **Pulsa**, **Paket data**, atau **Tagihan internet**. Di bawahnya ada tanggal dan jam (boleh kosong; **+ Tambah jam** dan **Hapus jam** seperti Rambut). Chip provider mengikuti jenis yang dipilih.
+- Untuk Pulsa dan Paket data, isi provider (Telkomsel, XL, Indosat, atau Lainnya dengan nama bebas), pemilik kartu (dengan saran), dan jumlah bayar dalam rupiah bulat.
+- Untuk Pulsa, jawab **Pulsa ini dijadikan paket data?**. Kalau ya, isi kuota dalam GB (boleh desimal, misalnya 1,5) dan harga paket. Untuk Paket data, isi kuota; harganya diambil dari jumlah bayar.
+- Harga per GB = harga paket (atau jumlah bayar untuk paket langsung) ÷ GB, dibulatkan ke rupiah terdekat. Angkanya tampil langsung di form dan di daftar.
+- Untuk **Tagihan internet**, pilih provider IconNet, Balifiber, IndiHome, atau Lainnya dengan nama bebas, lalu isi jumlah bayar. Tidak ada pemilik kartu dan tidak ada GB, karena satu rumah cukup satu internet. Di daftar, barisnya tampil berbeda, misalnya **Tagihan internet · IndiHome**. Catatan lama yang providernya PLN tetap tampil apa adanya.
+- Bagian **Statistik** untuk satu tahun (bisa diganti dengan tombol ‹ ›): total bayar pulsa dan paket, jumlah isi, total GB, rata-rata per GB, serta tabel per provider dan per pemilik kartu. Tagihan internet tampil sebagai baris **Internet rumah** tersendiri dan tidak ikut hitungan GB, per GB, maupun tabel.
+- Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
 **Lainnya**
-- Tab kelima berisi kotak fitur tambahan. Saat ini yang bisa dipakai adalah Bensin.
-- Menyusul: Listrik, PAM, Keuangan, Rambut, Servis, dan Ramadhan.
+- Tab kelima berisi kotak fitur tambahan. Saat ini yang bisa dipakai adalah Bensin, Listrik, PAM, Rambut, Pijet, Servis, Ramadhan, Sakit, dan Pulsa & Internet.
+- Menyusul: Keuangan.
 
 **Laporan PDF**
 - Logbook per bulan: jam kerja, over, dan kegiatan setiap hari.
@@ -104,7 +181,7 @@ flowchart LR
 
 **Data**
 - Export dan import semua data dalam satu file JSON (`.txt`).
-- Import bensin dan logbook menambah data, tidak menghapus yang sudah ada.
+- Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, dan Pulsa & Internet menambah data, tidak menghapus yang sudah ada. Tombolnya di Setting tetap bertuliskan **Import pulsa**.
 - Data demo dari 1 Januari sampai hari ini, untuk mencoba semua tab dan laporan.
 - Hapus semua data, dengan konfirmasi dan tombol Urungkan.
 
@@ -127,6 +204,31 @@ flowchart LR
   </tr>
 </table>
 
+### Pembuka dan Lainnya
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan hadits HR. Tirmidzi"><br><b>Pembuka</b><br>Tertutup sendiri atau setelah diketuk</td>
+    <td align="center" width="33%"><img src="docs/screenshots/listrik.png" alt="Catatan listrik meter prabayar"><br><b>Listrik</b><br>Sisa kWh dan isi token</td>
+    <td align="center" width="33%"><img src="docs/screenshots/listrik-statistik.png" alt="Statistik listrik dengan rata-rata harian"><br><b>Statistik listrik</b><br>Hari tercatat dan rata-rata harian</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/pam.png" alt="Statistik pemakaian air PAM"><br><b>PAM</b><br>Pemakaian air dalam liter</td>
+    <td align="center"><img src="docs/screenshots/rambut.png" alt="Daftar potong rambut"><br><b>Rambut</b><br>Siapa, di mana, dan biayanya</td>
+    <td align="center"><img src="docs/screenshots/servis.png" alt="Daftar servis kendaraan"><br><b>Servis</b><br>Odometer, bengkel, dan biaya</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/ramadhan.png" alt="Riwayat Ramadhan dengan progres khatam"><br><b>Ramadhan</b><br>Puasa, tarawih, tilawah, dan khatam</td>
+    <td align="center"><img src="docs/screenshots/pijet.png" alt="Daftar pijet"><br><b>Pijet</b><br>Siapa, tempat, dan biaya</td>
+    <td align="center"><img src="docs/screenshots/sakit.png" alt="Riwayat sakit keluarga"><br><b>Sakit</b><br>Yang masih sakit dan yang sudah sembuh</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/pulsa.png" alt="Daftar pulsa, paket data, dan tagihan internet"><br><b>Pulsa &amp; Internet</b><br>Pulsa, paket data, dan tagihan internet</td>
+    <td align="center"><img src="docs/screenshots/pulsa-statistik.png" alt="Statistik tahunan pulsa dan internet rumah"><br><b>Statistik pulsa</b><br>Harga per GB dan internet rumah</td>
+    <td></td>
+  </tr>
+</table>
+
 ### Logbook dan bensin
 
 <table>
@@ -136,7 +238,7 @@ flowchart LR
     <td align="center" width="33%"><img src="docs/screenshots/bensin.png" alt="Riwayat bensin dengan km per liter dan prediksi"><br><b>Bensin</b><br>Km per liter dan prediksi isi berikutnya</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Bensin dan enam fitur yang akan datang"><br><b>Lainnya</b><br>Bensin, dan fitur yang menyusul</td>
+    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Bensin, Listrik, PAM, Keuangan, Rambut, Pijet, Servis, Ramadhan, Sakit, dan Pulsa &amp; Internet"><br><b>Lainnya</b><br>Fitur tambahan, Keuangan masih menyusul</td>
     <td></td>
     <td></td>
   </tr>
@@ -201,9 +303,9 @@ Buat cadangan secara berkala. Kalau HP hilang atau aplikasinya di-uninstall, fil
 <details>
 <summary><b>Memindahkan catatan dari Excel</b></summary>
 
-Ubah catatanmu menjadi file JSON (`.txt` atau `.json`), lalu buka **Setting > Import bensin** atau **Import logbook**. Aplikasi menampilkan ringkasan dulu, melewati catatan yang sudah ada, dan menyebutkan baris yang salah.
+Ubah catatanmu menjadi file JSON (`.txt` atau `.json`), lalu buka **Setting > Import bensin**, **Import logbook**, **Import listrik**, **Import PAM**, **Import rambut**, **Import pijet**, **Import servis**, **Import Ramadhan**, **Import sakit**, atau **Import pulsa**. Tombol terakhir untuk Pulsa & Internet. Aplikasi menampilkan ringkasan dulu, melewati catatan yang sudah ada, dan menyebutkan baris yang salah.
 
-Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/contoh-import-logbook.txt).
+Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/contoh-import-logbook.txt), [listrik](contoh/contoh-import-listrik.txt), [PAM](contoh/contoh-import-pam.txt), [rambut](contoh/contoh-import-rambut.txt), [pijet](contoh/contoh-import-pijet.txt), [servis](contoh/contoh-import-servis.txt), [Ramadhan](contoh/contoh-import-ramadhan.txt), [sakit](contoh/contoh-import-sakit.txt), dan [Pulsa & Internet](contoh/contoh-import-pulsa.txt).
 
 | Bensin | Isi |
 |---|---|
@@ -219,6 +321,76 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/c
 | `detail`, `mulai`, `selesai`, `link` | Boleh kosong. Jam ditulis 24 jam, misalnya `21:30` |
 | `status` | Boleh kosong, atau `Done`, `On Progress`, `Rescheduled`, `Bring to Tomorrow` |
 | `bagian` | Boleh kosong, atau `Lembur pagi`, `Jam kerja`, `Lembur malam` |
+
+| Listrik | Isi |
+|---|---|
+| `tanggal`, `jam` | Wajib. Jam ditulis 24 jam, misalnya `06:10` |
+| `sisa` | Sisa kWh di meter, misalnya `42.35` atau `"42,35"`. Untuk isi token: sisa setelah isi |
+| `token` | Hanya untuk isi token: kWh yang diisi |
+| `sebelum` | Boleh kosong: sisa sebelum isi token. Kalau kosong, dihitung dari `sisa` dikurangi `token` |
+
+| PAM | Isi |
+|---|---|
+| `tanggal`, `jam` | Wajib. Jam ditulis 24 jam, misalnya `06:00` |
+| `meter` | Angka meter dalam m³, misalnya `44.10` atau `"44,10"`. Dibulatkan ke 2 desimal |
+
+| Rambut | Isi |
+|---|---|
+| `tanggal` | Wajib |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `15:30` |
+| `nama`, `lokasi` | Wajib: siapa yang potong rambut dan di mana |
+| `biaya` | Rupiah bulat, misalnya `35000` atau `"Rp 35.000"`. Isi `0` kalau gratis |
+
+| Pijet | Isi |
+|---|---|
+| `tanggal` | Wajib |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `19:30` |
+| `nama` | Siapa yang dipijet |
+| `lokasi` | Tempat atau nama tukang pijet |
+| `biaya` | Rupiah bulat, misalnya `100000` atau `"Rp 100.000"`. Isi `0` kalau gratis |
+| `keterangan` | Boleh kosong |
+
+| Servis | Isi |
+|---|---|
+| `tanggal` | Wajib |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `13:30` |
+| `kendaraan` | Harus sama dengan kendaraan di Setting |
+| `odometer` | `9050.4` atau `"9.050,4"` |
+| `catatan` | Wajib, misalnya `Ganti Oli` atau `Service Rutin` |
+| `lokasi` | Boleh kosong, misalnya nama bengkel |
+| `biaya` | Rupiah bulat, misalnya `55000` atau `"Rp 55.000"`. Isi `0` kalau gratis |
+
+| Ramadhan | Isi |
+|---|---|
+| `tanggal` | Wajib. Satu catatan per tanggal; tanggal yang sudah ada dilewati |
+| `puasa` | Wajib: `penuh`, `batal`, atau `uzur` (atau `Puasa penuh`, `Tidak puasa (uzur)`) |
+| `alasan` | Boleh kosong, hanya untuk batal atau uzur |
+| `tarawih`, `tempat`, `masjid`, `rakaat` | Boleh kosong. `tarawih` = `hadir` atau `tidak`, `tempat` = `rumah` atau `masjid`, `rakaat` 1 sampai 40 |
+| `tilawah` | Daftar bacaan, boleh kosong: `{"juz": 1}`, `{"juz": "2-3"}`, `{"halaman": "22-35"}`, `{"surah": "Al-Mulk"}`, `{"surah": "Al-Kahf - Maryam"}` (rentang surah dipisah ` - ` berspasi) |
+| `catatan_tilawah`, `khatam_baru` | Boleh kosong. `khatam_baru: true` memulai khatam baru di tanggal itu |
+| `sahur`, `berbuka` | `{"jam": "04:05", "lokasi": "Di rumah"}`. Jam boleh kosong, lokasi `Di rumah` (bawaan), `Kantor`, `Jalan`, atau `Bukber` |
+
+| Sakit | Isi |
+|---|---|
+| `tanggal` | Wajib. Tanggal mulai sakit |
+| `nama`, `penyakit` | Wajib |
+| `penanganan` | Boleh kosong (bawaan `Tidak berobat`): `Tidak berobat`, `Beli obat saja`, atau `Berobat ke dokter` |
+| `minum_obat` | Boleh kosong: `ya` atau `tidak`. Bawaannya ya untuk Beli obat saja, tidak untuk yang lain |
+| `lokasi`, `biaya` | Boleh kosong, hanya untuk yang berobat. Biaya rupiah bulat, misalnya `35000` atau `"Rp 35.000"` |
+| `status`, `tanggal_sembuh` | `Masih sakit` atau `Sudah sembuh`. Tanpa status: sembuh kalau ada `tanggal_sembuh`. Sudah sembuh wajib punya `tanggal_sembuh` yang sama atau sesudah tanggal mulai |
+| `catatan` | Boleh kosong |
+
+| Pulsa & Internet | Isi |
+|---|---|
+| `tanggal` | Wajib |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `08:15` |
+| `provider` | Wajib. Telkomsel, XL, Indosat, atau nama lain. Untuk Tagihan internet: IconNet, Balifiber, IndiHome, atau nama lain |
+| `pemilik` | Wajib untuk Pulsa dan Paket data. Untuk Tagihan internet, kosongkan |
+| `jumlah` | Wajib. Rupiah bulat, misalnya `100000` atau `"Rp 100.000"` |
+| `jenis` | `Pulsa` (bawaan), `Paket data`, atau `Tagihan internet` |
+| `jadi_paket` | Untuk Pulsa: `ya` kalau dijadikan paket data |
+| `gb` | Wajib untuk Paket data dan Pulsa yang dijadikan paket, misalnya `10` atau `"1,5"` |
+| `harga_paket` | Wajib untuk Pulsa yang dijadikan paket |
 
 </details>
 
@@ -241,6 +413,40 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/c
     { "id": 1, "d": "2026-12-09", "v": "Motor A", "odo": 10374.7, "bbm": "Pertalite",
       "harga": 10000, "rp": 39500, "liter": 3.95, "full": true }
   ],
+  "listrik": [
+    { "id": 1, "d": "2026-12-14", "t": "06:10", "kwh": 42.35 },
+    { "id": 2, "d": "2026-12-14", "t": "19:05", "kwh": 104.3, "awal": 37.6, "tambah": 66.7 }
+  ],
+  "pam": [
+    { "id": 1, "d": "2026-12-14", "t": "06:00", "m3": 44.1 },
+    { "id": 2, "d": "2026-12-14", "t": "07:30", "m3": 44.17 }
+  ],
+  "rambut": [
+    { "id": 1, "d": "2026-12-12", "t": "15:30", "nama": "Saya", "lokasi": "Barbershop Mantap", "rp": 35000 },
+    { "id": 2, "d": "2026-12-13", "t": "", "nama": "Adik", "lokasi": "Pangkas Rambut Pak Udin", "rp": 20000 }
+  ],
+  "pijet": [
+    { "id": 1, "d": "2026-12-12", "t": "", "nama": "Saya", "lokasi": "Pak Darto (panggil ke rumah)", "rp": 100000, "ket": "Pegal punggung" }
+  ],
+  "sakit": [
+    { "id": 1, "d": "2026-10-05", "nama": "Saya", "penyakit": "Demam", "tangan": "obat", "minum": true, "lokasi": "Apotek K-24", "rp": 35000,
+      "status": "sembuh", "sembuh": "2026-10-07", "ctt": "Suhu 38,5" }
+  ],
+  "pulsa": [
+    { "id": 1, "d": "2026-11-02", "t": "08:15", "provider": "Telkomsel", "nama": "Saya", "rp": 100000,
+      "jenis": "pulsa", "jadi": true, "gb": 1.5, "harga": 25000 },
+    { "id": 2, "d": "2026-11-08", "t": "", "provider": "IndiHome", "nama": "", "rp": 385000,
+      "jenis": "internet", "jadi": false, "gb": null, "harga": null }
+  ],
+  "servis": [
+    { "id": 1, "d": "2026-12-06", "t": "13:30", "v": "Motor A", "odo": 10380.4, "rp": 55000, "ket": "Ganti Oli", "lokasi": "Bengkel Jaya Motor" },
+    { "id": 2, "d": "2026-12-07", "t": "", "v": "Motor A", "odo": 10410.2, "rp": 0, "ket": "Cek rem", "lokasi": "" }
+  ],
+  "ramadhan": [
+    { "id": 1, "d": "2026-02-19", "puasa": "penuh", "alasan": "", "tarawih": "hadir", "tempat": "masjid", "masjid": "Masjid Al-Ikhlas", "rakaat": 11,
+      "tilawah": [{ "j": "juz", "a": 1, "b": 1 }, { "j": "surah", "a": 67, "b": 67 }], "ctt": "", "baru": false,
+      "sahur": { "t": "04:05", "lok": "rumah" }, "buka": { "t": "", "lok": "bukber" } }
+  ],
   "libur": { "2026-12-25": { "jenis": "Libur Nasional", "ket": "Natal" } },
   "luar": { "2026-12-02": { "jenis": "Dinas", "ket": "Pelatihan di Bandung" } },
   "log": [
@@ -254,7 +460,7 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt) dan [logbook](contoh/c
 }
 ```
 
-`t` = jam, `odo` = odometer, `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
+`t` = jam, `odo` = odometer, `kwh` = sisa kWh di meter (setelah isi, untuk token), `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, atau sakit, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya potong rambut, pijet, servis, atau berobat, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
 
 </details>
 

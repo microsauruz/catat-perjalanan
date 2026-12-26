@@ -1,0 +1,31 @@
+{
+ "servis": [
+  {
+   "tanggal": "2026-10-04",
+   "jam": "10:00",
+   "kendaraan": "Motor A",
+   "odometer": 9050.4,
+   "catatan": "Ganti Oli",
+   "lokasi": "Bengkel Jaya Motor",
+   "biaya": 55000
+  },
+  {
+   "tanggal": "2026-11-15",
+   "jam": "",
+   "kendaraan": "Motor A",
+   "odometer": "10.020,8",
+   "catatan": "Service Rutin",
+   "lokasi": "",
+   "biaya": "Rp 120.000"
+  },
+  {
+   "tanggal": "2026-12-06",
+   "jam": "13:30",
+   "kendaraan": "Mobil",
+   "odometer": 27650,
+   "catatan": "Ganti Oli",
+   "lokasi": "Bengkel Resmi",
+   "biaya": 450000
+  }
+ ]
+}

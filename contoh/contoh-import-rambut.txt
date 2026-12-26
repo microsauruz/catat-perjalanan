@@ -1,0 +1,25 @@
+{
+ "rambut": [
+  {
+   "tanggal": "2026-11-08",
+   "jam": "10:30",
+   "nama": "Saya",
+   "lokasi": "Barbershop Mantap",
+   "biaya": 35000
+  },
+  {
+   "tanggal": "2026-11-22",
+   "jam": "",
+   "nama": "Adik",
+   "lokasi": "Pangkas Rambut Pak Udin",
+   "biaya": "Rp 20.000"
+  },
+  {
+   "tanggal": "2026-12-13",
+   "jam": "09:15",
+   "nama": "Saya",
+   "lokasi": "Barbershop Mantap",
+   "biaya": 35000
+  }
+ ]
+}

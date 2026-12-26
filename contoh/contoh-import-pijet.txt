@@ -1,0 +1,27 @@
+{
+ "pijet": [
+  {
+   "tanggal": "2026-11-01",
+   "jam": "19:30",
+   "nama": "Saya",
+   "lokasi": "Pak Darto (panggil ke rumah)",
+   "biaya": 100000,
+   "keterangan": "Pegal punggung"
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jam": "",
+   "nama": "Ibu",
+   "lokasi": "Refleksi Sehat Sentosa",
+   "biaya": "Rp 150.000",
+   "keterangan": ""
+  },
+  {
+   "tanggal": "2026-12-12",
+   "jam": "16:00",
+   "nama": "Saya",
+   "lokasi": "Pak Darto (panggil ke rumah)",
+   "biaya": 100000
+  }
+ ]
+}

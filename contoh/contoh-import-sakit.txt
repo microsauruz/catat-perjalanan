@@ -1,0 +1,33 @@
+{
+ "sakit": [
+  {
+   "tanggal": "2026-10-05",
+   "nama": "Saya",
+   "penyakit": "Demam",
+   "penanganan": "Beli obat saja",
+   "lokasi": "Apotek K-24",
+   "biaya": 35000,
+   "status": "Sudah sembuh",
+   "tanggal_sembuh": "2026-10-07",
+   "catatan": "Suhu 38,5"
+  },
+  {
+   "tanggal": "2026-11-12",
+   "nama": "Adik",
+   "penyakit": "Batuk pilek",
+   "penanganan": "Berobat ke dokter",
+   "minum_obat": true,
+   "lokasi": "Klinik Pratama Sehat",
+   "biaya": "Rp 120.000",
+   "tanggal_sembuh": "2026-11-18"
+  },
+  {
+   "tanggal": "2026-12-20",
+   "nama": "Ibu",
+   "penyakit": "Pegal linu",
+   "penanganan": "Tidak berobat",
+   "minum_obat": false,
+   "status": "Masih sakit"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "pulsa": [
+  {
+   "tanggal": "2026-11-02",
+   "jam": "08:15",
+   "provider": "Telkomsel",
+   "pemilik": "Saya",
+   "jumlah": 100000,
+   "jenis": "Pulsa",
+   "jadi_paket": true,
+   "gb": "1,5",
+   "harga_paket": 25000
+  },
+  {
+   "tanggal": "2026-11-20",
+   "jam": "",
+   "provider": "XL",
+   "pemilik": "Ibu",
+   "jumlah": 55000,
+   "jenis": "Paket data",
+   "gb": 10
+  },
+  {
+   "tanggal": "2026-12-05",
+   "jam": "19:40",
+   "provider": "by.U",
+   "pemilik": "Adik",
+   "jumlah": 50000,
+   "jenis": "pulsa",
+   "jadi_paket": false
+  },
+  {
+   "tanggal": "2026-12-08",
+   "jam": "",
+   "provider": "IndiHome",
+   "jumlah": "Rp 385.000",
+   "jenis": "Tagihan internet"
+  }
+ ]
+}

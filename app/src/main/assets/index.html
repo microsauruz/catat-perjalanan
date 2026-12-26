@@ -197,7 +197,7 @@ nav button[aria-current=page]{color:var(--motor);font-weight:700;box-shadow:inse
 .hari:first-child{border-top:0}
 .hari span{display:block}.hari .k{text-align:right;flex:none}
 .list{padding:0;overflow:hidden}
-.bulan{margin:22px 0 8px}.bulan h2{font-size:18px;margin:0}
+.bulan{margin:22px 0 8px}.bulan h2{font-size:18px;margin:0}.lsrata{display:block}.lsrata b{color:var(--ink,inherit)}
 .btn{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:500;padding:0 16px;flex:1}
 .row{display:flex;gap:8px}
 .danger{color:var(--bad)}
@@ -212,7 +212,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .lain button{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:112px}
 .lain .kotak{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;margin-bottom:8px}
 .lain svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lain b{font-weight:500;font-size:15px}.lain small{font-size:12px;color:var(--mute)}.lain :disabled .kotak{opacity:.45}
+.lain b{font-weight:500;font-size:15px;text-align:center;line-height:1.2}.lain small{font-size:12px;color:var(--mute)}.lain :disabled .kotak{opacity:.45}
 #kamDlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
 .bidik{position:absolute;inset:0 0 132px;overflow:hidden;touch-action:none}
 .bidik video,.bidik img{position:absolute;max-width:none}
@@ -224,9 +224,109 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .kamHasil{height:100%;max-width:420px;margin:auto;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
 .kamHasil canvas{width:100%;border-radius:12px}.kamHasil strong{font-size:44px;line-height:1.1}.kamHasil p{margin:0}.kamHasil .awas{color:#ffd166}
 .kamHasil .btn{color:var(--ink)}.kamHasil .btn.utama{color:var(--on)}
+.lsmode{margin-bottom:12px}
+.lsnav{margin:0 0 12px;background:var(--card);border-radius:18px}.lsnav .pilih{font-size:17px;font-weight:700}
+.hari[aria-current]{background:var(--field)}
+.ls .k b{font-size:18px}.ls .bad{font-weight:600}.hari.token{border-left:5px solid #b86e00;padding-left:11px}
+.tkn{display:inline-block;font-style:normal;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:#ffe3a3;color:#4a3600;margin-right:6px}
+.lsringkas b small{font-size:16px;font-weight:500}.lsringkas .salah{margin:10px 0 0}
+.saran{display:flex;flex-wrap:wrap;gap:0 8px}.saran .chip{font-weight:500}
+.rsatas{margin-bottom:6px}.rsatas .go{min-height:56px;font-size:19px}
+.svfilter .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.rmd{--c:#0f7d70}.pjt{--c:#a23d6c}.skt{--c:#b4532a}.plt{--c:#2f6f8f}
+.plstat table{width:100%;border-collapse:collapse;font-size:14px}.plstat th,.plstat td{padding:6px 0;text-align:right;border-top:1px solid var(--line)}.plstat th:first-child,.plstat td:first-child{text-align:left}.plstat thead th{border-top:0;font-weight:500;color:var(--mute);font-size:13px}.plstat td:first-child{overflow-wrap:anywhere}
+.plinfo b{color:var(--ink)}.hari.plnet{border-left:5px solid var(--c);padding-left:11px}.plnetbaris{border-top:1px solid var(--line);padding-top:10px}
+.skbaris{border-top:1px solid var(--line)}.skbaris:first-child{border-top:0}.sksembuh{display:block;width:calc(100% - 32px);margin:0 16px 14px;color:var(--good);border-color:var(--good);font-weight:700}
+.skpin{border-left:5px solid var(--c)}.skbuka{color:var(--c)}b.skbuka{font-size:20px}
+.rmsek{border:0;border-top:1px solid var(--line);margin:4px 0 14px;padding:12px 0 0;min-width:0}.rmsek legend{font-weight:700;font-size:17px;padding:0 8px 0 0}
+.rmsek .pil.n4{grid-template-columns:repeat(4,1fr)}.rmsek .pil.n4 button{font-size:14px;padding:4px 2px}
+.rmmakan{margin-bottom:14px}.rmmakan .jamops{margin:10px 0 0}
+.khatam{margin:0 0 12px;background:var(--field)}.batang{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.batang span{display:block;height:100%;background:var(--c)}
+.tlw{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}.tlw .pil{margin-bottom:10px}.tlw .pil button{min-height:44px}.tlw .f{margin-bottom:8px}.tlw select{width:100%;min-width:0}
+.rmbaru{display:flex;align-items:center;gap:10px;justify-content:space-between}.rmbaru>span .small{display:block}
+.rmpuasa{font-weight:700}.rmpuasa.penuh{color:var(--good)}.rmpuasa.batal{color:var(--bad)}.rmpuasa.uzur{color:var(--mute)}
+.jamops .jamtambah{padding:0;color:var(--c);font-weight:700}.jamops .jamhapus{padding:0;margin-top:-6px;color:var(--bad,#b3261e)}.jamops [data-jamisi] .f{margin-bottom:0}
+/* Pembuka. Warna teratas sama dengan status bar. splashTutup = cadangan kalau skripnya tidak jalan. */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;overflow:hidden auto;outline:0;
+ padding:24px 24px 20px;background:linear-gradient(180deg,#82202f 0%,#9c2a3c 26%,#bd4450 46%,#e39a98 66%,#f8dfdb 82%,#fff 100%);
+ color:#251619;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;
+ animation:splashTutup .3s ease 2.3s forwards}
+#splash[hidden]{display:none}
+#splash.tutup{opacity:0;pointer-events:none;transition:opacity .25s ease;animation:none}
+#splash>*{position:relative;flex:none}
+#splash .motif{position:absolute;inset:0 0 40%;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M18 18h28v28H18zM32 12.200L51.800 32 32 51.800 12.200 32zM32 0v12.200M32 51.800V64M0 32h12.200M51.800 32H64'/%3E%3C/svg%3E") center top/64px;
+ opacity:.13;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+#splash .bukit{position:absolute;left:0;bottom:0;width:100%;height:24%;pointer-events:none}
+#splash .lambang{margin-top:auto;width:92px;height:92px;border-radius:26px;box-shadow:0 0 0 3px #fff,0 0 70px 26px #ff9a8066,0 14px 28px #4a102066;animation:splashLambang .55s cubic-bezier(.2,.9,.3,1.2) both}
+#splash .lambang svg{display:block;width:100%;height:100%;border-radius:inherit}
+#splash .merek{margin:18px 0 26px;font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px #4a102059;animation:splashNaik .5s ease-out .08s both}
+#splash .kartu{width:100%;max-width:380px;margin:0;padding:24px 24px 22px;background:#fff;border-radius:24px;box-shadow:0 1px 2px #4a10201f,0 22px 48px -12px #4a102073;animation:splashNaik .55s ease-out .14s both}
+#splash .hias{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;color:#c48a2c}
+#splash .hias:before,#splash .hias:after{content:"";width:52px;height:1.5px;background:linear-gradient(90deg,transparent,currentColor)}
+#splash .hias:after{transform:scaleX(-1)}
+#splash .hias svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#splash .kartu p{margin:0;font:400 clamp(18px,5.1vw,21px)/1.5 "Noto Serif",Georgia,serif;text-wrap:balance}
+#splash .kartu strong{display:block;margin-top:8px;font-weight:700;color:#8f2436}
+#splash .kartu footer{margin-top:16px;font-size:14px;font-weight:700;letter-spacing:.05em;color:#6b5659}
+#splash .ketuk{margin:auto 0 0;padding-top:24px;font-size:14px;font-weight:500;color:#82202f;animation:splashMuncul .4s ease-out .5s both}
+@keyframes splashTutup{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes splashLambang{from{opacity:0;transform:scale(.82)}}
+@keyframes splashNaik{from{opacity:0;transform:translateY(16px)}}
+@keyframes splashMuncul{from{opacity:0}}
+@media(max-height:620px){#splash .lambang{width:68px;height:68px;border-radius:20px}#splash .merek{margin:12px 0 18px;font-size:24px}#splash .kartu{padding:18px 20px}}
+@media(prefers-reduced-motion:reduce){#splash{animation-duration:.01s}#splash>*{animation:none!important}#splash.tutup{transition:none}}
 </style>
 </head>
 <body>
+<div id="splash" role="dialog" aria-modal="true" aria-label="Pembuka" tabindex="0">
+ <div class="motif"></div>
+ <svg class="bukit" viewBox="0 0 390 200" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 74C70 30 150 34 220 66S340 92 390 52V200H0z" fill="#fff" fill-opacity=".45"/>
+  <path d="M0 122C60 92 130 128 200 124S330 74 390 106V200H0z" fill="#fff"/>
+ </svg>
+ <div class="lambang"><svg viewBox="18 18 72 72" aria-hidden="true">
+  <defs>
+   <linearGradient id="spLangit" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="72"><stop stop-color="#6b1730"/><stop offset=".5" stop-color="#c23b47"/><stop offset="1" stop-color="#f8a35c"/></linearGradient>
+   <linearGradient id="spJalan" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="92"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#fff6e6"/></linearGradient>
+  </defs>
+  <path fill="url(#spLangit)" d="M0 0h108v108H0z"/>
+  <g fill="#ffd166"><circle cx="54" cy="47" r="28" opacity=".22"/><circle cx="54" cy="47" r="20.5" opacity=".5"/></g>
+  <path fill="#5a1122" d="M0 64c18-8 34-3.500 54-3.500S90 56 108 64v44H0z"/>
+  <path fill="#47101c" d="M0 78c14-8 28-4 38 4-8 6-10 14-10 26H0zM108 74c-16-6-28-1-40 8-5 6-6 14-4 26h44z"/>
+  <path fill="url(#spJalan)" d="M50 60.500h8C59.500 66.500 71 67 71 74.500 71 83 61 85 64 108H28c0-18 5-24 16-28.500 10-4 15-5.500 12-9C53.500 67.800 50 66 50 60.500z"/>
+  <path fill="#fff" d="M52.600 29.800a2.200 2.200 0 0 1 2.800 0l16.900 14.600a1.400 1.400 0 0 1-.9 2.500H68v13.600H40V46.900h-3.400a1.400 1.400 0 0 1-.9-2.500z"/>
+  <path fill="#ffb84d" d="M50 60.500V52a4 4 0 0 1 8 0v8.500z"/>
+ </svg></div>
+ <p class="merek">Jejak Langkah</p>
+ <blockquote class="kartu">
+  <div class="hias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM12 2.100L21.900 12 12 21.900 2.100 12z"/></svg></div>
+  <p>Tidak akan bergeser kedua kaki seorang hamba pada hari kiamat sampai ia ditanya <strong>tentang umurnya, untuk apa ia habiskan.</strong></p>
+  <footer>HR. Tirmidzi</footer>
+ </blockquote>
+ <p class="ketuk">Ketuk untuk lanjut</p>
+</div>
+<script>
+(function(){
+  try {
+    var s = document.getElementById("splash");
+    if (!s) return;
+    var tutup = function(){
+      if (s.classList.contains("tutup")) return;
+      s.classList.add("tutup");
+      setTimeout(function(){ s.hidden = true; }, 250);
+    };
+    s.addEventListener("click", tutup);
+    s.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") { ev.preventDefault(); tutup(); }
+    });
+    setTimeout(tutup, 2000);
+    try { s.focus(); } catch (e) {}
+  } catch (e) {
+    try { var x = document.getElementById("splash"); if (x) { x.hidden = true; if (x.parentNode) x.parentNode.removeChild(x); } } catch (e2) {}
+  }
+})();
+</script>
 <header id="top"></header>
 <main id="app"></main>
 <nav>
@@ -304,6 +404,9 @@ Object.assign(ICONS, {
  dompet:`<path d="M24 10V6.500a2 2 0 0 0-2.500-1.900L6 8.500a2.500 2.500 0 0 0-2 2.500v14a2.500 2.500 0 0 0 2.500 2.500h19A2.500 2.500 0 0 0 28 25V12.500a2.500 2.500 0 0 0-2.500-2.500H6M28 16h-6a2.700 2.700 0 0 0 0 5.500h6"/>`,
  gunting:`<circle cx="8" cy="9" r="4"/><circle cx="8" cy="23" r="4"/><path d="M11.500 11L28 22.500M11.500 21L28 9.500"/>`,
  servis:`<path d="M27 9.500l-4.500 4.500-4-1-1-4L22 4.500a7.500 7.500 0 0 0-9.500 9.700L4.500 22a3.900 3.900 0 0 0 5.500 5.500l7.800-8A7.500 7.500 0 0 0 27 9.500z"/>`,
+  pijat:`<path d="M8 18v-3a2 2 0 0 1 4 0v1M12 16V7a2 2 0 0 1 4 0v8M16 15V5a2 2 0 0 1 4 0v10M20 15V8a2 2 0 0 1 4 0v10c0 5.500-3.500 9-8 9s-8-3.500-8-9"/>`,
+  sinyal:`<path d="M5 27v-5M11 27v-10M17 27V12M23 27V6"/>`,
+ termometer:`<path d="M13 18.500V7a3.500 3.500 0 0 1 7 0v11.500a6.500 6.500 0 1 1-7 0zM16.500 13v10M20 8h3M20 12h3"/>`,
  bulan:`<path d="M19 4.500A12 12 0 1 0 27.500 21 10 10 0 0 1 19 4.500zM25 7v6M22 10h6"/>`,
  kamera:`<path d="M4 11.500A2.500 2.500 0 0 1 6.500 9H10l2-4h8l2 4h3.500a2.500 2.500 0 0 1 2.500 2.500v13a2.500 2.500 0 0 1-2.500 2.500h-19A2.500 2.500 0 0 1 4 24.500z"/><circle cx="16" cy="17.500" r="5"/>`,
  bintang:`<path d="M16 4l3.700 7.600 8.300 1.200-6 5.900 1.400 8.300-7.400-3.900L8.600 27 10 18.700l-6-5.900 8.300-1.200z"/>`,
@@ -327,7 +430,7 @@ function odoText(raw, dec = 1) {
   const v = raw.replace(dec ? /[^\d,]/g : /\D/g, ""), c = v.indexOf(",");
   const int = (c < 0 ? v : v.slice(0,c)).replace(/^0+(?=\d)/, "").slice(0, dec ? 7 : 9);
   if (!int) return "";
-  return int.replace(/\B(?=(\d{3})+$)/g, ".") + (c < 0 ? "" : "," + v.slice(c+1).replace(/,/g,"").slice(0,1));
+  return int.replace(/\B(?=(\d{3})+$)/g, ".") + (c < 0 ? "" : "," + v.slice(c+1).replace(/,/g,"").slice(0,dec));
 }
 const odoNum = t => { const v = odoText(t); return v ? parseFloat(v.replace(/\./g,"").replace(",",".")) : null; };
 const caretChars = (t,n) => t.slice(0,n).replace(/\./g,"").length;
@@ -355,6 +458,14 @@ db.fuel = db.fuel || [];
 db.libur = db.libur || {};
 db.luar = db.luar || {}; // tanda WFH / Dinas per tanggal
 db.log = db.log || []; // logbook kerja
+db.listrik = db.listrik || []; // baca meter listrik dan isi token
+db.rambut = db.rambut || []; // potong rambut
+db.servis = db.servis || []; // servis kendaraan
+db.pam = db.pam || []; // baca meter air
+db.ramadhan = db.ramadhan || []; // satu catatan per tanggal
+db.pijet = db.pijet || [];
+db.sakit = db.sakit || []; // riwayat sakit
+db.pulsa = db.pulsa || [];
 // Versi sebelumnya hanya menyimpan keterangan, tanpa jenis.
 const normalLibur = x => typeof x === "string" ? {jenis:JENIS_LIBUR[0], ket:x} : x;
 for (const k in db.libur) db.libur[k] = normalLibur(db.libur[k]);
@@ -620,11 +731,14 @@ function stats(k) {
 }
 function render() {
   document.querySelectorAll("nav button").forEach(b =>
-    b.dataset.tab === (view.tab === "fuel" ? "more" : view.tab) ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+    b.dataset.tab === (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa"].includes(view.tab) ? "more" : view.tab) ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const warn = broken ? `<p class="err card">Data lama tidak bisa dibaca, jadi penyimpanan dimatikan supaya data itu tidak tertimpa. Jangan uninstall aplikasinya.</p>` : "";
   $("nav").hidden = !db.login;
   $("#top").innerHTML = header();
-  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "more" ? moreView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "log" ? logView() : view.tab === "dash" ? dashView() : historyView());
+  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "listrik" ? listrikView() : view.tab === "rambut" ? rambutView() : view.tab === "servis" ? servisView() : view.tab === "pam" ? pamView() : view.tab === "ramadhan" ? ramadhanView() : view.tab === "pijet" ? pijetView() : view.tab === "sakit" ? sakitView() : view.tab === "pulsa" ? pulsaView() : view.tab === "more" ? moreView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "log" ? logView() : view.tab === "dash" ? dashView() : historyView());
+  if (db.login && view.tab === "listrik") pasangListrik();
+  if (db.login && view.tab === "pam") pasangPam();
+  if (db.login && view.tab === "ramadhan") pasangRm();
 }
 // Peta perjalanan di header, dari rumah sampai rumah lagi. [ikon bawaan, id titik]
 // Titik yang disembunyikan tidak digambar, dan ikon yang diganti pengguna ikut dipakai.
@@ -655,6 +769,14 @@ function header() {
   if (!db.login) return judul("Selamat datang");
   if (view.tab === "setting") return judul("Setting");
   if (view.tab === "fuel") return judul("Bensin", 1, "more");
+  if (view.tab === "listrik") return judul("Listrik", 1, "more");
+  if (view.tab === "rambut") return judul("Rambut", 1, "more");
+  if (view.tab === "servis") return judul("Servis", 1, "more");
+  if (view.tab === "pam") return judul("PAM", 1, "more");
+  if (view.tab === "ramadhan") return judul("Ramadhan", 1, "more");
+  if (view.tab === "pijet") return judul("Pijet", 1, "more");
+  if (view.tab === "sakit") return judul("Sakit", 1, "more");
+  if (view.tab === "pulsa") return judul("Pulsa & Internet", 1, "more");
   if (view.tab === "more") return judul("Lainnya", 1);
   if (view.tab === "history") return judul("Riwayat", 1);
   if (view.tab === "dash") {
@@ -926,7 +1048,7 @@ function parseDmy(t) {
   return shift(k,0) === k ? k : null; // menolak 31-02-2026
 }
 // ---- Export dan import JSON ----
-function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
+function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, listrik:db.listrik, rambut:db.rambut, servis:db.servis, pam:db.pam, ramadhan:db.ramadhan, pijet:db.pijet, sakit:db.sakit, pulsa:db.pulsa, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
 // Isi file diperiksa dan disusun ulang, supaya file rusak atau salah tidak merusak catatan.
 function bacaBackup(text) {
   const src = JSON.parse(text.replace(/^\ufeff/, ""));
@@ -946,6 +1068,13 @@ function bacaBackup(text) {
   const ids = new Set(), fuel = src.fuel.map(x => {
     cek(x && tgl(x.d) && kata(x.v) && kata(x.bbm) && num(x.odo) && num(x.harga) && num(x.rp) && num(x.liter) && typeof x.full === "boolean" && Number.isSafeInteger(x.id) && x.id > 0 && !ids.has(x.id));
     ids.add(x.id); return {id:x.id, d:x.d, v:x.v, odo:x.odo, bbm:x.bbm, harga:x.harga, rp:x.rp, liter:x.liter, full:x.full}; });
+  // Cadangan dari versi sebelum ada Listrik tidak punya daftar ini.
+  cek(src.listrik == null || Array.isArray(src.listrik));
+  const idLs = new Set(), listrik = (src.listrik || []).map(x => {
+    cek(x && tgl(x.d) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.t) && num(x.kwh) && Number.isSafeInteger(x.id) && x.id > 0 && !idLs.has(x.id) && (x.tambah == null ? x.awal == null : num(x.tambah) && x.tambah > 0 && num(x.awal)));
+    idLs.add(x.id); const y = {id:x.id, d:x.d, t:x.t, kwh:r2(x.kwh)};
+    if (x.tambah != null) { y.awal = r2(x.awal); y.tambah = r2(x.tambah); }
+    return y; });
   const libur = {};
   for (const k in src.libur || {}) { const x = normalLibur(src.libur[k]);
     cek(tgl(k) && x && JENIS_LIBUR.includes(x.jenis) && typeof x.ket === "string" && x.ket.trim()); libur[k] = {jenis:x.jenis, ket:x.ket.trim().slice(0,60)}; }
@@ -959,6 +1088,53 @@ function bacaBackup(text) {
     const y = {id:x.id, d:x.d, bagian:x.bagian, judul:x.judul.trim().slice(0,120), detail:typeof x.detail === "string" ? x.detail.slice(0,4000) : "", mulai:x.mulai || "", selesai:x.selesai || "", link, status:x.status || ""};
     if (Number.isSafeInteger(x.asal)) y.asal = x.asal;
     return y; });
+  cek(src.rambut == null || Array.isArray(src.rambut));
+  const idRs = new Set(), teks = (v, n) => typeof v === "string" && v.trim().length <= n, rambut = (src.rambut || []).map(x => {
+    cek(x && tgl(x.d) && (x.t == null || x.t === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(x.t)) && teks(x.nama, 40) && x.nama.trim() && teks(x.lokasi, 60) && Number.isSafeInteger(x.rp) && x.rp >= 0 && Number.isSafeInteger(x.id) && x.id > 0 && !idRs.has(x.id));
+    idRs.add(x.id); return {id:x.id, d:x.d, t:x.t || "", nama:x.nama.trim(), lokasi:x.lokasi.trim(), rp:x.rp}; });
+  cek(src.servis == null || Array.isArray(src.servis));
+  const idSv = new Set(), servis = (src.servis || []).map(x => {
+    cek(x && tgl(x.d) && (x.t == null || x.t === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(x.t)) && KENDARAAN.includes(x.v) && num(x.odo) && x.odo >= 0
+      && Number.isSafeInteger(x.rp) && x.rp >= 0 && teks(x.ket, 80) && x.ket.trim() && (x.lokasi == null || teks(x.lokasi, 60)) && Number.isSafeInteger(x.id) && x.id > 0 && !idSv.has(x.id));
+    idSv.add(x.id); return {id:x.id, d:x.d, t:x.t || "", v:x.v, odo:x.odo, rp:x.rp, ket:x.ket.trim(), lokasi:(x.lokasi || "").trim()}; });
+  cek(src.pam == null || Array.isArray(src.pam));
+  const idPm = new Set(), pam = (src.pam || []).map(x => {
+    cek(x && tgl(x.d) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.t) && num(x.m3) && x.m3 >= 0 && r2(x.m3) === x.m3 && Number.isSafeInteger(x.id) && x.id > 0 && !idPm.has(x.id));
+    idPm.add(x.id); return {id:x.id, d:x.d, t:x.t, m3:x.m3}; });
+  cek(src.ramadhan == null || Array.isArray(src.ramadhan));
+  const idRm = new Set(), tglRm = new Set(), jamRm = t => t == null || t === "" || /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+  const makan = m => m && typeof m === "object" && jamRm(m.t) && Object.hasOwn(LOK_MAKAN, m.lok);
+  const tlwOk = e => e && Object.hasOwn(BATAS_TLW, e.j) && Number.isInteger(e.a) && Number.isInteger(e.b) && e.a >= 1 && e.a <= e.b && e.b <= BATAS_TLW[e.j];
+  const ramadhan = (src.ramadhan || []).map(x => {
+    cek(x && tgl(x.d) && !tglRm.has(x.d) && Number.isSafeInteger(x.id) && x.id > 0 && !idRm.has(x.id) && Object.hasOwn(PUASA, x.puasa) && (x.alasan == null || teks(x.alasan, 60))
+      && ["", "hadir", "tidak"].includes(x.tarawih ?? "") && (x.tarawih !== "hadir" || ["rumah","masjid"].includes(x.tempat)) && (x.masjid == null || teks(x.masjid, 60))
+      && (x.rakaat == null || Number.isInteger(x.rakaat) && x.rakaat >= 1 && x.rakaat <= 40) && Array.isArray(x.tilawah) && x.tilawah.length <= 50 && x.tilawah.every(tlwOk)
+      && (x.ctt == null || teks(x.ctt, 120)) && makan(x.sahur) && makan(x.buka));
+    idRm.add(x.id); tglRm.add(x.d);
+    const hadir = x.tarawih === "hadir";
+    return {id:x.id, d:x.d, puasa:x.puasa, alasan:x.puasa === "penuh" ? "" : (x.alasan || "").trim(), tarawih:x.tarawih || "", tempat:hadir ? x.tempat : "",
+      masjid:hadir && x.tempat === "masjid" ? (x.masjid || "").trim() : "", rakaat:hadir ? x.rakaat ?? null : null, tilawah:x.tilawah.map(e => ({j:e.j, a:e.a, b:e.b})),
+      ctt:(x.ctt || "").trim(), baru:x.baru === true, sahur:{t:x.sahur.t || "", lok:x.sahur.lok}, buka:{t:x.buka.t || "", lok:x.buka.lok}}; });
+  cek(src.pijet == null || Array.isArray(src.pijet));
+  const idPj = new Set(), pijet = (src.pijet || []).map(x => {
+    cek(x && tgl(x.d) && jamRm(x.t) && teks(x.nama, 40) && x.nama.trim() && teks(x.lokasi, 60) && x.lokasi.trim() && Number.isSafeInteger(x.rp) && x.rp >= 0 && (x.ket == null || teks(x.ket, 200)) && Number.isSafeInteger(x.id) && x.id > 0 && !idPj.has(x.id));
+    idPj.add(x.id); return {id:x.id, d:x.d, t:x.t || "", nama:x.nama.trim(), lokasi:x.lokasi.trim(), rp:x.rp, ket:(x.ket || "").trim()}; });
+  cek(src.sakit == null || Array.isArray(src.sakit));
+  const idSk = new Set(), sakit = (src.sakit || []).map(x => {
+    cek(x && tgl(x.d) && teks(x.nama, 40) && x.nama.trim() && teks(x.penyakit, 60) && x.penyakit.trim() && Object.hasOwn(TANGAN, x.tangan) && typeof x.minum === "boolean"
+      && (x.lokasi == null || teks(x.lokasi, 60)) && (x.rp == null || Number.isSafeInteger(x.rp) && x.rp >= 0) && (x.status === "sakit" ? !x.sembuh : x.status === "sembuh" && tgl(x.sembuh) && x.sembuh >= x.d)
+      && (x.ctt == null || teks(x.ctt, 300)) && Number.isSafeInteger(x.id) && x.id > 0 && !idSk.has(x.id));
+    idSk.add(x.id); const berobat = x.tangan !== "tidak";
+    return {id:x.id, d:x.d, nama:x.nama.trim(), penyakit:x.penyakit.trim(), tangan:x.tangan, minum:x.minum, lokasi:berobat ? (x.lokasi || "").trim() : "", rp:berobat ? x.rp ?? null : null,
+      status:x.status, sembuh:x.status === "sembuh" ? x.sembuh : "", ctt:(x.ctt || "").trim()}; });
+  cek(src.pulsa == null || Array.isArray(src.pulsa));
+  const idPl = new Set(), pulsa = (src.pulsa || []).map(x => {
+    cek(x && tgl(x.d) && jamRm(x.t) && teks(x.provider, 30) && x.provider.trim() && (x.jenis === "internet" ? !x.nama : teks(x.nama, 40) && x.nama.trim()) && Number.isSafeInteger(x.rp) && x.rp >= 0 && ["pulsa","paket","internet"].includes(x.jenis)
+      && Number.isSafeInteger(x.id) && x.id > 0 && !idPl.has(x.id));
+    const data = x.jenis === "paket" || x.jenis === "pulsa" && x.jadi === true;
+    cek(!data || num(x.gb) && x.gb > 0 && r2(x.gb) === x.gb && x.gb <= 10000);
+    cek(x.jenis !== "pulsa" || !data || Number.isSafeInteger(x.harga) && x.harga >= 0);
+    idPl.add(x.id); return {id:x.id, d:x.d, t:x.t || "", provider:x.provider.trim(), nama:x.jenis === "internet" ? "" : x.nama.trim(), rp:x.rp, jenis:x.jenis, jadi:data, gb:data ? x.gb : null, harga:x.jenis === "pulsa" && data ? x.harga : null}; });
   let ttk;
   for (const s of STEPS) { const x = src.titik && src.titik[s.id]; if (!x) continue; const y = {};
     if (x.nama != null) { cek(typeof x.nama === "string" && x.nama.trim()); y.nama = x.nama.trim().slice(0,40); }
@@ -975,7 +1151,7 @@ function bacaBackup(text) {
   let bs;
   if (src.bis) { const b = src.bis, l = j => { cek(Array.isArray(b[j]) && b[j].length <= 30 && b[j].every(x => typeof x === "string" && POLA_BIS[j].test(x) && x !== "LAINNYA")); return [...new Set(b[j])]; };
     bs = {rute:l("rute"), kode:l("kode")}; bs.awal = bs.rute.includes(b.awal) ? b.awal : ""; }
-  return {days, fuel, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
+  return {days, fuel, listrik, rambut, servis, pam, ramadhan, pijet, sakit, pulsa, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
 }
 // ---- Import bensin dan logbook: menambah, tidak mengganti ----
 // Nama kolomnya sengaja mudah ditulis dari Excel. File cadangan lengkap juga bisa dipakai.
@@ -988,6 +1164,41 @@ const CONTOH = {
     {tanggal:"2026-12-14", judul:"Rapat harian tim", detail:"Bahas kendala dan pembagian tugas.", mulai:"09:15", selesai:"09:30", link:"https://meet.google.com/abc-defg-hij", status:"Done"},
     {tanggal:"2026-12-14", judul:"Rapikan laporan bulanan", status:"Bring to Tomorrow"},
     {tanggal:"2026-12-14", bagian:"Lembur malam", judul:"Pantau rilis aplikasi", mulai:"21:00", selesai:"22:30", status:"Done"}]}),
+  listrik: () => ({listrik:[
+    {tanggal:"2026-12-14", jam:"06:10", sisa:42.35},
+    {tanggal:"2026-12-14", jam:"18:40", sisa:37.8},
+    {tanggal:"2026-12-14", jam:"19:05", sebelum:37.6, token:66.7, sisa:104.3},
+    {tanggal:"2026-12-14", jam:"22:15", sisa:102.1}]}),
+  rambut: () => ({rambut:[
+    {tanggal:"2026-11-08", jam:"10:30", nama:"Saya", lokasi:"Barbershop Mantap", biaya:35000},
+    {tanggal:"2026-11-22", jam:"", nama:"Adik", lokasi:"Pangkas Rambut Pak Udin", biaya:"Rp 20.000"},
+    {tanggal:"2026-12-13", jam:"09:15", nama:"Saya", lokasi:"Barbershop Mantap", biaya:35000}]}),
+  servis: () => ({servis:[
+    {tanggal:"2026-10-04", jam:"10:00", kendaraan:namaKend(KENDARAAN[0]), odometer:9050.4, catatan:"Ganti Oli", lokasi:"Bengkel Jaya Motor", biaya:55000},
+    {tanggal:"2026-11-15", jam:"", kendaraan:namaKend(KENDARAAN[0]), odometer:"10.020,8", catatan:"Service Rutin", lokasi:"", biaya:"Rp 120.000"},
+    {tanggal:"2026-12-06", jam:"13:30", kendaraan:namaKend(KENDARAAN[2]), odometer:27650, catatan:"Ganti Oli", lokasi:"Bengkel Resmi", biaya:450000}]}),
+  pam: () => ({pam:[
+    {tanggal:"2026-12-14", jam:"06:00", meter:44.10},
+    {tanggal:"2026-12-14", jam:"07:30", meter:"44,17"},
+    {tanggal:"2026-12-14", jam:"21:00", meter:"44,52"},
+    {tanggal:"2026-12-15", jam:"06:05", meter:44.61}]}),
+  ramadhan: () => ({ramadhan:[
+    {tanggal:"2026-02-19", puasa:"Puasa penuh", tarawih:"hadir", tempat:"masjid", masjid:"Masjid Al-Ikhlas", rakaat:11, tilawah:[{juz:1}], sahur:{jam:"04:05", lokasi:"Di rumah"}, berbuka:{jam:"18:12", lokasi:"Di rumah"}},
+    {tanggal:"2026-02-20", puasa:"penuh", tarawih:"hadir", tempat:"rumah", rakaat:8, tilawah:[{halaman:"22-35"}, {surah:"Al-Mulk"}], catatan_tilawah:"Setelah subuh", sahur:{lokasi:"Di rumah"}, berbuka:{jam:"18:12", lokasi:"Kantor"}},
+    {tanggal:"2026-02-21", puasa:"uzur", alasan:"Sakit", tarawih:"tidak", tilawah:[{surah:"Al-Kahf - Maryam"}], sahur:{lokasi:"Di rumah"}, berbuka:{lokasi:"Bukber"}}]}),
+  pijet: () => ({pijet:[
+    {tanggal:"2026-11-01", jam:"19:30", nama:"Saya", lokasi:"Pak Darto (panggil ke rumah)", biaya:100000, keterangan:"Pegal punggung"},
+    {tanggal:"2026-11-20", jam:"", nama:"Ibu", lokasi:"Refleksi Sehat Sentosa", biaya:"Rp 150.000", keterangan:""},
+    {tanggal:"2026-12-12", jam:"16:00", nama:"Saya", lokasi:"Pak Darto (panggil ke rumah)", biaya:100000}]}),
+  sakit: () => ({sakit:[
+    {tanggal:"2026-10-05", nama:"Saya", penyakit:"Demam", penanganan:"Beli obat saja", lokasi:"Apotek K-24", biaya:35000, status:"Sudah sembuh", tanggal_sembuh:"2026-10-07", catatan:"Suhu 38,5"},
+    {tanggal:"2026-11-12", nama:"Adik", penyakit:"Batuk pilek", penanganan:"Berobat ke dokter", minum_obat:true, lokasi:"Klinik Pratama Sehat", biaya:"Rp 120.000", tanggal_sembuh:"2026-11-18"},
+    {tanggal:"2026-12-20", nama:"Ibu", penyakit:"Pegal linu", penanganan:"Tidak berobat", minum_obat:false, status:"Masih sakit"}]}),
+  pulsa: () => ({pulsa:[
+    {tanggal:"2026-11-02", jam:"08:15", provider:"Telkomsel", pemilik:"Saya", jumlah:100000, jenis:"Pulsa", jadi_paket:true, gb:"1,5", harga_paket:25000},
+    {tanggal:"2026-11-20", jam:"", provider:"XL", pemilik:"Ibu", jumlah:55000, jenis:"Paket data", gb:10},
+    {tanggal:"2026-12-05", jam:"19:40", provider:"by.U", pemilik:"Adik", jumlah:50000, jenis:"pulsa", jadi_paket:false},
+    {tanggal:"2026-12-08", jam:"", provider:"IndiHome", jumlah:"Rp 385.000", jenis:"Tagihan internet"}]}),
 };
 const ada = v => v != null && String(v).trim() !== "";
 const sama = (a,b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
@@ -1038,8 +1249,138 @@ function barisLog(x) {
   const link = ada(x.link) ? rapikanLink(String(x.link)) || gagal("link meeting tidak benar") : "";
   return {d, bagian, judul, detail: ada(x.detail) ? String(x.detail).trim().slice(0,4000) : "", mulai, selesai, link, status};
 }
+// sisa = angka meter. Baris isi token punya token (kWh yang diisi) dan sebelum (sisa sebelum isi, boleh kosong).
+function barisListrik(x) {
+  const d = tanggalImport(x), jv = x.jam ?? x.t, t = bacaJam(jv);
+  if (t === "") gagal("jam kosong"); if (t == null) gagal(`jam "${String(jv).slice(0,15)}" tidak benar`);
+  const angka = (v, n) => { const a = bacaAngka(v); return a == null ? gagal(`${n} "${String(v).slice(0,20)}" bukan angka`) : r2(a); };
+  const sv = x.sisa ?? x.kwh; if (!ada(sv)) gagal("sisa kosong");
+  const y = {d, t, kwh:angka(sv, "sisa")};
+  if (ada(x.token ?? x.tambah)) {
+    y.tambah = angka(x.token ?? x.tambah, "token"); if (!(y.tambah > 0)) gagal("token harus lebih dari 0");
+    y.awal = ada(x.sebelum ?? x.awal) ? angka(x.sebelum ?? x.awal, "sebelum") : r2(y.kwh - y.tambah);
+    if (y.awal < 0) gagal("sisa sebelum isi tidak boleh minus");
+  }
+  return y;
+}
+function barisRambut(x) {
+  const d = tanggalImport(x), jv = x.jam ?? x.t, t = ada(jv) ? bacaJam(jv) : "";
+  if (t == null) gagal(`jam "${String(jv).slice(0,15)}" tidak benar`);
+  const nama = ada(x.nama) ? String(x.nama).trim().slice(0,40) : gagal("nama kosong"), lokasi = ada(x.lokasi) ? String(x.lokasi).trim().slice(0,60) : gagal("lokasi kosong");
+  const bv = x.biaya ?? x.rp; if (!ada(bv)) gagal("biaya kosong");
+  const a = bacaAngka(bv); if (a == null) gagal(`biaya "${String(bv).slice(0,20)}" bukan angka`);
+  return {d, t, nama, lokasi, rp:Math.round(a)};
+}
+function barisServis(x) {
+  const d = tanggalImport(x), jv = x.jam ?? x.t, t = ada(jv) ? bacaJam(jv) : "";
+  if (t == null) gagal(`jam "${String(jv).slice(0,15)}" tidak benar`);
+  const kv = x.kendaraan ?? x.v; if (!ada(kv)) gagal("kendaraan kosong");
+  const v = KENDARAAN.find(k => sama(namaKend(k), kv)) || KENDARAAN.find(k => sama(k, kv)) || cariPilihan(kv, KENDARAAN.map(namaKend), "kendaraan");
+  const ov = x.odometer ?? x.odo; if (!ada(ov)) gagal("odometer kosong");
+  const odo = bacaAngka(ov); if (odo == null) gagal(`odometer "${String(ov).slice(0,20)}" bukan angka`);
+  const kt = x.catatan ?? x.ket, ket = ada(kt) ? String(kt).trim().slice(0,80) : gagal("catatan kosong");
+  const lokasi = ada(x.lokasi) ? String(x.lokasi).trim().slice(0,60) : "";
+  const bv = x.biaya ?? x.rp; if (!ada(bv)) gagal("biaya kosong");
+  const a = bacaAngka(bv); if (a == null) gagal(`biaya "${String(bv).slice(0,20)}" bukan angka`);
+  return {d, t, v, odo:r1(odo), rp:Math.round(a), ket, lokasi};
+}
+function barisPam(x) {
+  const d = tanggalImport(x), jv = x.jam ?? x.t, t = bacaJam(jv);
+  if (t === "") gagal("jam kosong"); if (t == null) gagal(`jam "${String(jv).slice(0,15)}" tidak benar`);
+  const mv = x.meter ?? x.m3; if (!ada(mv)) gagal("meter kosong");
+  const m3 = bacaAngka(mv); if (m3 == null) gagal(`meter "${String(mv).slice(0,20)}" bukan angka`);
+  return {d, t, m3:r2(m3)};
+}
+// Bacaan tilawah: {juz:1}, {juz:"2-3"}, {halaman:"22-35"}, {surah:"Al-Mulk"}, {surah:"Al-Kahf - Maryam"} atau {surah:18, sampai:19}.
+// Format cadangan {j, a, b} juga diterima. Nama surah dengan tanda hubung, jadi rentang surah dipisah " - " berspasi.
+const kunciSurah = s => String(s).toLowerCase().replace(/[^a-z]/g, "");
+function bacaTlw(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) gagal("isi tilawah tidak benar");
+  const j = e.j && Object.hasOwn(BATAS_TLW, e.j) ? (e.j === "hal" ? "halaman" : e.j) : ["juz","halaman","surah"].find(k => ada(e[k])) || gagal("tilawah harus berisi juz, halaman, atau surah");
+  const kode = j === "halaman" ? "hal" : j, n = BATAS_TLW[kode];
+  const nomor = v => { const s = String(v).trim();
+    if (kode === "surah" && !/^\d+$/.test(s)) { const i = SURAH.findIndex(m => kunciSurah(m) === kunciSurah(s)); return i < 0 ? gagal(`surah "${s.slice(0,30)}" tidak dikenal`) : i + 1; }
+    return /^\d+$/.test(s) && +s >= 1 && +s <= n ? +s : gagal(`${j} "${s.slice(0,20)}" harus 1 sampai ${n}`); };
+  let bagian;
+  if (e.j) bagian = [e.a, e.b ?? e.a];
+  else if (ada(e.sampai)) bagian = [e[j], e.sampai];
+  else if (typeof e[j] === "number") bagian = [e[j]];
+  else bagian = String(e[j]).split(kode === "surah" ? /\s+-\s+|\s*–\s*|\s+sampai\s+/i : /\s*[-–]\s*|\s+sampai\s+/i);
+  if (bagian.length > 2) gagal(`${j} "${String(e[j]).slice(0,30)}" tidak benar`);
+  const a = nomor(bagian[0]), b = bagian.length > 1 ? nomor(bagian[1]) : a;
+  if (b < a) gagal(`${j} sampai lebih kecil dari awalnya`);
+  return {j:kode, a, b};
+}
+function barisRamadhan(x) {
+  const d = tanggalImport(x), pv = x.puasa; if (!ada(pv)) gagal("puasa kosong");
+  const puasa = Object.keys(PUASA).find(k => sama(k, pv) || sama(PUASA[k], pv) || sama(PUASA_SINGKAT[k], pv)) || gagal(`puasa "${String(pv).slice(0,30)}" tidak dikenal. Pilihannya: penuh, batal, uzur`);
+  const tv = x.tarawih, tarawih = tv === true ? "hadir" : tv === false ? "tidak" : !ada(tv) ? "" : ["hadir","tidak"].find(k => sama(k, tv)) || gagal(`tarawih "${String(tv).slice(0,20)}" harus hadir atau tidak`);
+  const hadir = tarawih === "hadir", tp = x.tempat;
+  const tempat = !hadir ? "" : !ada(tp) ? (ada(x.masjid) ? "masjid" : "rumah") : sama(tp, "masjid") ? "masjid" : sama(tp, "rumah") || sama(tp, "di rumah") ? "rumah" : gagal(`tempat "${String(tp).slice(0,20)}" harus rumah atau masjid`);
+  let rakaat = null;
+  if (hadir && ada(x.rakaat)) { rakaat = Number(String(x.rakaat).trim()); if (!(Number.isInteger(rakaat) && rakaat >= 1 && rakaat <= 40)) gagal(`rakaat "${String(x.rakaat).slice(0,10)}" harus angka 1 sampai 40`); }
+  const tl = !ada(x.tilawah) ? [] : Array.isArray(x.tilawah) ? x.tilawah : gagal("tilawah harus berupa daftar");
+  const makan = (v, n) => { const o = v && typeof v === "object" ? v : {lokasi:v}, jv = o.jam ?? o.t, t = ada(jv) ? bacaJam(jv) : "";
+    if (t == null) gagal(`jam ${n} "${String(jv).slice(0,15)}" tidak benar`);
+    const lv = o.lokasi ?? o.lok, lok = !ada(lv) ? "rumah" : Object.keys(LOK_MAKAN).find(k => sama(k, lv) || sama(LOK_MAKAN[k], lv)) || gagal(`lokasi ${n} "${String(lv).slice(0,20)}" tidak dikenal. Pilihannya: ${Object.values(LOK_MAKAN).join(", ")}`);
+    return {t, lok}; };
+  const ct = x.catatan_tilawah ?? x.ctt;
+  return {d, puasa, alasan:puasa !== "penuh" && ada(x.alasan) ? String(x.alasan).trim().slice(0,60) : "", tarawih, tempat, masjid:tempat === "masjid" && ada(x.masjid) ? String(x.masjid).trim().slice(0,60) : "",
+    rakaat, tilawah:tl.map(bacaTlw), ctt:ada(ct) ? String(ct).trim().slice(0,120) : "", baru:x.khatam_baru === true || x.baru === true, sahur:makan(x.sahur, "sahur"), buka:makan(x.berbuka ?? x.buka, "berbuka")};
+}
+function barisPijet(x) {
+  const y = barisRambut(x), kt = x.keterangan ?? x.ket;
+  return {...y, ket:ada(kt) ? String(kt).trim().slice(0,200) : ""};
+}
+// penanganan dan status boleh ditulis seperti di layar. Tanpa status: sembuh kalau ada tanggal_sembuh.
+// Tanpa minum_obat: ya untuk "Beli obat saja", tidak untuk yang lain.
+function barisSakit(x) {
+  const d = tanggalImport(x), nama = ada(x.nama) ? String(x.nama).trim().slice(0,40) : gagal("nama kosong");
+  const pv = x.penyakit ?? x.sakit, penyakit = ada(pv) ? String(pv).trim().slice(0,60) : gagal("penyakit kosong");
+  const tv = x.penanganan ?? x.tangan, tangan = !ada(tv) ? "tidak" : Object.keys(TANGAN).find(k => sama(k, tv) || sama(TANGAN[k], tv)) || gagal(`penanganan "${String(tv).slice(0,30)}" tidak dikenal. Pilihannya: ${Object.values(TANGAN).join(", ")}`);
+  const mv = x.minum_obat ?? x.minum, minum = !ada(mv) ? tangan === "obat" : mv === true || sama(mv, "ya") ? true : mv === false || sama(mv, "tidak") ? false : gagal(`minum_obat "${String(mv).slice(0,10)}" harus ya atau tidak`);
+  let rp = null;
+  if (tangan !== "tidak" && ada(x.biaya ?? x.rp)) { const a = bacaAngka(x.biaya ?? x.rp); if (a == null) gagal(`biaya "${String(x.biaya ?? x.rp).slice(0,20)}" bukan angka`); rp = Math.round(a); }
+  const sv = x.tanggal_sembuh ?? x.sembuh, sembuh = ada(sv) ? bacaTanggal(sv) || gagal(`tanggal_sembuh "${String(sv).slice(0,20)}" tidak benar`) : "";
+  const st = x.status, status = !ada(st) ? (sembuh ? "sembuh" : "sakit") : sama(st, "sakit") || sama(st, "masih sakit") ? "sakit" : sama(st, "sembuh") || sama(st, "sudah sembuh") ? "sembuh" : gagal(`status "${String(st).slice(0,20)}" harus Masih sakit atau Sudah sembuh`);
+  if (status === "sembuh" && !sembuh) gagal("tanggal_sembuh kosong");
+  if (status === "sembuh" && sembuh < d) gagal("tanggal_sembuh lebih awal dari tanggal mulai");
+  if (sembuh > kalender()) gagal(`tanggal_sembuh ${dmy(sembuh)} belum terjadi`);
+  const ct = x.catatan ?? x.ctt;
+  return {d, nama, penyakit, tangan, minum, lokasi:tangan !== "tidak" && ada(x.lokasi) ? String(x.lokasi).trim().slice(0,60) : "", rp, status, sembuh:status === "sembuh" ? sembuh : "", ctt:ada(ct) ? String(ct).trim().slice(0,300) : ""};
+}
+// jenis: Pulsa, Paket data, atau Tagihan internet. Paket data wajib gb. Pulsa boleh jadi_paket ya, lalu wajib gb dan harga_paket.
+// Tagihan internet tidak perlu pemilik, gb, atau harga paket.
+function barisPulsa(x) {
+  const d = tanggalImport(x), jv = x.jam ?? x.t, t = ada(jv) ? bacaJam(jv) : "";
+  if (t == null) gagal(`jam "${String(jv).slice(0,15)}" tidak benar`);
+  const jn = x.jenis, jenis = !ada(jn) ? "pulsa" : sama(jn, "pulsa") ? "pulsa" : ["paket","paket data","data"].some(k => sama(k, jn)) ? "paket" : ["internet","tagihan internet","tagihan"].some(k => sama(k, jn)) ? "internet" : gagal(`jenis "${String(jn).slice(0,20)}" harus Pulsa, Paket data, atau Tagihan internet`);
+  const pv = x.provider ?? x.operator, provider = ada(pv) ? PROVIDER.concat(PROVIDER_NET).find(p => sama(p, pv)) || String(pv).trim().slice(0,30) : gagal("provider kosong");
+  const nv = x.pemilik ?? x.nama, nama = jenis === "internet" ? "" : ada(nv) ? String(nv).trim().slice(0,40) : gagal("pemilik kosong");
+  const rv = x.jumlah ?? x.rp; if (!ada(rv)) gagal("jumlah kosong");
+  const a = bacaAngka(rv); if (a == null) gagal(`jumlah "${String(rv).slice(0,20)}" bukan angka`);
+  const jp = x.jadi_paket ?? x.jadi, jadi = jenis === "paket" || jenis === "pulsa" && (jp === true || ada(jp) && sama(jp, "ya"));
+  if (ada(jp) && !(jp === true || jp === false || sama(jp, "ya") || sama(jp, "tidak"))) gagal(`jadi_paket "${String(jp).slice(0,10)}" harus ya atau tidak`);
+  let gb = null, harga = null;
+  if (jadi) {
+    if (!ada(x.gb)) gagal("gb kosong");
+    gb = bacaAngka(x.gb); if (gb == null || !(gb > 0) || gb > 10000) gagal(`gb "${String(x.gb).slice(0,20)}" harus lebih dari 0`);
+    gb = r2(gb);
+    if (jenis === "pulsa") { const hv = x.harga_paket ?? x.harga; if (!ada(hv)) gagal("harga_paket kosong");
+      const h = bacaAngka(hv); if (h == null) gagal(`harga_paket "${String(hv).slice(0,20)}" bukan angka`); harga = Math.round(h); }
+  }
+  return {d, t, provider, nama, rp:Math.round(a), jenis, jadi, gb, harga};
+}
 const JENIS_IMPORT = {
   bensin: {nama:"bensin", kunci:["bensin","fuel"], isi:"fuel", baca:barisBensin, kode:x => [x.d, x.v, x.odo].join("|"), tab:"fuel"},
+  listrik: {nama:"listrik", kunci:["listrik"], isi:"listrik", baca:barisListrik, kode:x => [x.d, x.t, x.kwh, x.tambah ?? ""].join("|"), tab:"listrik"},
+  rambut: {nama:"rambut", kunci:["rambut"], isi:"rambut", baca:barisRambut, kode:x => [x.d, x.t, x.nama.toLowerCase(), x.lokasi.toLowerCase(), x.rp].join("|"), tab:"rambut"},
+  servis: {nama:"servis", kunci:["servis"], isi:"servis", baca:barisServis, kode:x => [x.d, x.v, x.odo, x.ket.toLowerCase()].join("|"), tab:"servis"},
+  pam: {nama:"PAM", kunci:["pam"], isi:"pam", baca:barisPam, kode:x => [x.d, x.t, x.m3].join("|"), tab:"pam"},
+  pijet: {nama:"pijet", kunci:["pijet"], isi:"pijet", baca:barisPijet, kode:x => [x.d, x.t, x.nama.toLowerCase(), x.lokasi.toLowerCase(), x.rp].join("|"), tab:"pijet"},
+  pulsa: {nama:"pulsa", kunci:["pulsa"], isi:"pulsa", baca:barisPulsa, kode:x => [x.d, x.t, x.provider.toLowerCase(), x.nama.toLowerCase(), x.rp, x.jenis].join("|"), tab:"pulsa"},
+  sakit: {nama:"sakit", kunci:["sakit"], isi:"sakit", baca:barisSakit, kode:x => [x.d, x.nama.toLowerCase(), x.penyakit.toLowerCase()].join("|"), tab:"sakit"},
+  ramadhan: {nama:"Ramadhan", kunci:["ramadhan"], isi:"ramadhan", baca:barisRamadhan, kode:x => x.d, tab:"ramadhan"},
   logbook: {nama:"logbook", kunci:["logbook","log"], isi:"log", baca:barisLog, kode:x => [x.d, x.bagian, x.judul.toLowerCase(), x.mulai, x.selesai].join("|"), tab:"log"},
 };
 function importTambah(jenis, text) {
@@ -1063,6 +1404,8 @@ function importTambah(jenis, text) {
   sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); if (!baru.length) return; sheet.close();
     const id = idBaru(db[j.isi]);
     view = {tab:j.tab}; if (j.tab === "log") { shownDay = tgl[tgl.length-1]; auto = shownDay === today(); }
+    if (j.tab === "listrik") Object.assign(view, {mode:"stat", hari:tgl[tgl.length-1]});
+    if (j.tab === "ramadhan") view.mode = "riwayat";
     ubah(() => { baru.forEach((x,i) => db[j.isi].push({id:id+i, ...x})); }, `${baru.length} catatan ${j.nama} ditambahkan`); scrollTo(0,0); };
   sheet.showModal(); sheet.scrollTop = 0;
 }
@@ -1072,14 +1415,14 @@ window.importDone = text => {
   if (mode && text != null) return importTambah(mode, text);
   if (text == null) return toast("File tidak bisa dibaca.");
   let x; try { x = bacaBackup(text); } catch (e) { return toast("Ini bukan file cadangan yang benar. Data di HP tidak berubah."); }
-  const isi = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, dan ${x.fuel.length} isi bensin`;
+  const isi = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, dan ${x.pulsa.length} isi pulsa`;
   sheet.className = "motor";
   sheet.innerHTML = `<form><h2>Ganti semua data?</h2><p style="margin:0 0 8px">File cadangan: <b>${isi(x)}</b>.</p>
     <p style="margin:0 0 16px">Data di HP sekarang: <b>${broken ? "tidak bisa dibaca" : isi(db)}</b>. Semuanya akan diganti dengan isi file.</p>
     <button class="go">Ganti dengan cadangan</button><div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
   sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); sheet.close();
     const rusak = broken; broken = false;
-    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
+    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.listrik = x.listrik; db.rambut = x.rambut; db.servis = x.servis; db.pam = x.pam; db.ramadhan = x.ramadhan; db.pijet = x.pijet; db.sakit = x.sakit; db.pulsa = x.pulsa; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
   sheet.showModal();
 };
 function pilihFile(mode = "") {
@@ -1495,8 +1838,8 @@ function ubah(fn, msg) {
   return true;
 }
 // Kotak-kotak di tab Lainnya: [ikon, nama, warna, tab yang dibuka]. Tanpa tab = belum jadi.
-const LAIN = [["bensin","Bensin","#c23b47","fuel"], ["listrik","Listrik","#b86e00"], ["air","PAM","#1b6fb8"], ["dompet","Keuangan","#1c7a4a"],
-  ["gunting","Rambut","#7a4bb0"], ["servis","Servis","#4d5b6b"], ["bulan","Ramadhan","#0f7d70"]];
+const LAIN = [["bensin","Bensin","#c23b47","fuel"], ["listrik","Listrik","#b86e00","listrik"], ["air","PAM","#1b6fb8","pam"], ["dompet","Keuangan","#1c7a4a"],
+  ["gunting","Rambut","#7a4bb0","rambut"], ["pijat","Pijet","#a23d6c","pijet"], ["servis","Servis","#4d5b6b","servis"], ["bulan","Ramadhan","#0f7d70","ramadhan"], ["termometer","Sakit","#b4532a","sakit"], ["sinyal","Pulsa & Internet","#2f6f8f","pulsa"]];
 function moreView() {
   return `<div class="lain">` + LAIN.map(([i,n,w,t]) => `<button ${t ? `data-tab="${t}"` : "disabled"}><span class="kotak" style="background:${w}">${gambar(i)}</span><b>${n}</b>${t ? "" : `<small>Coming soon</small>`}</button>`).join("") + `</div>`;
 }
@@ -1563,9 +1906,995 @@ function ekspor(name, text) {
   else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text])); a.download = name; a.click(); }
 }
 
+// ---- Listrik ----
+// Meter prabayar: angkanya (sisa kWh) turun saat dipakai dan naik saat isi token.
+// Catatan: {id, d, t, kwh}. Isi token juga punya awal (sisa sebelum isi) dan tambah (kWh token); kwh = sisa setelah isi.
+const r2 = n => Math.round(n*100)/100;
+const fmt2 = n => r2(n).toLocaleString("id-ID", {maximumFractionDigits:2});
+const kwhNum = t => { const v = odoText(t, 2); return v ? parseFloat(v.replace(/\./g,"").replace(",",".")) : null; };
+const isToken = x => x.tambah != null;
+const masukLs = x => isToken(x) ? x.awal : x.kwh; // sisa di meter sebelum catatan ini (untuk token: sebelum diisi)
+const urutLs = (a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : a.id - b.id;
+const selisihToken = x => isToken(x) ? r2(x.awal + x.tambah - x.kwh) : 0;
+// pakai = sisa di catatan sebelumnya dikurangi sisa sebelum catatan ini. Token dibandingkan dari sisa sebelum diisi,
+// jadi kWh yang diisi tidak terbaca sebagai pemakaian minus. Pakai minus (angka naik tanpa token) ditandai, tidak dihitung.
+function hitungListrik() {
+  const l = [...db.listrik].sort(urutLs), m = new Map(), hari = {};
+  l.forEach((x,i) => { const p = l[i-1], pakai = p ? r2(p.kwh - masukLs(x)) : null;
+    m.set(x.id, {p, pakai, naik: pakai != null && pakai < 0}); (hari[x.d] ||= []).push(x); });
+  return {l, m, hari};
+}
+function ringkasHari(xs, H) {
+  let total = 0, naik = 0, token = 0, salah = 0;
+  xs.forEach(x => { const h = H.m.get(x.id); if (h.naik) naik++; else if (h.pakai != null) total += h.pakai;
+    if (isToken(x)) { token += x.tambah; if (selisihToken(x)) salah++; } });
+  return {total:r2(total), naik, token:r2(token), salah, awal:H.m.get(xs[0].id).p};
+}
+// Rata-rata harian sebulan: pemakaian dari catatan pertama sampai catatan terakhir di bulan itu
+// (token dan sisa naik tidak dihitung), dibagi jumlah hari kalender di antara tanggal keduanya.
+function rataBulanLs(xs, H) {
+  const a = xs[0], z = xs.at(-1), hari = Math.round((asDate(z.d) - asDate(a.d)) / 864e5);
+  if (!hari) return null;
+  const pakai = r2(xs.slice(1).reduce((s,x) => { const h = H.m.get(x.id); return h.naik ? s : s + h.pakai; }, 0));
+  return {rata: r2(pakai / hari), pakai, hari, a: a.d, z: z.d};
+}
+function kapanLs(y, k) {
+  if (y.d === k) return y.t;
+  if (y.d === shift(k,-1)) return "kemarin " + y.t;
+  return asDate(y.d).toLocaleDateString("id-ID", {weekday:"short", day:"numeric", month:"short"}) + " " + y.t;
+}
+const namaHariLs = k => k === kalender() ? "Hari ini" : k === shift(kalender(),-1) ? "Kemarin" : asDate(k).toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long"});
+const hariTgl = k => asDate(k).toLocaleDateString("id-ID", {weekday:"long"}) + ", " + dmy(k);
+function itemLs(x, h) {
+  const tk = isToken(x), sel = selisihToken(x);
+  const kiri = tk ? `<span><b>${x.t}</b> · <i class="tkn">Isi token</i>+${fmt2(x.tambah)} kWh</span><span class="small mute">Sisa ${fmt2(x.awal)} → ${fmt2(x.kwh)} kWh</span>`
+    : `<span><b>${x.t}</b> · sisa ${fmt2(x.kwh)} kWh</span>`;
+  const sejak = h.p ? `<span class="small mute">${tk ? "Terpakai sebelum isi, sejak " : "Sejak "}${kapanLs(h.p, x.d)}</span>` : `<span class="small mute">Catatan pertama</span>`;
+  const tanda = (h.naik ? `<span class="small bad">${tk ? "Sisa sebelum isi" : "Sisa"} naik ${fmt2(-h.pakai)} kWh dari catatan sebelumnya (${fmt2(h.p.kwh)} kWh).${tk ? "" : " Isi token belum dicatat?"}</span>` : "")
+    + (sel ? `<span class="small bad">Sebelum + token = ${fmt2(r2(x.awal + x.tambah))} kWh, bukan ${fmt2(x.kwh)}</span>` : "");
+  const kanan = h.pakai == null ? `<span class="mute">–</span>` : h.naik ? `<b class="bad">Cek</b>` : `<b>${fmt2(h.pakai)}</b><span class="small mute">kWh</span>`;
+  return `<button class="hari isi ls num${tk ? " token" : ""}" data-lsedit="${x.id}"><span>${kiri}${sejak}${tanda}</span><span class="k">${kanan}</span></button>`;
+}
+function daftarHariLs(k, H) {
+  const xs = H.hari[k] || [];
+  if (!xs.length) return `<p class="mute catatan" style="margin-top:16px">Belum ada catatan pada ${hariTgl(k)}.</p>`;
+  const r = ringkasHari(xs, H);
+  return `<div class="bulan"><h2>${namaHariLs(k)}</h2><span class="small mute num">${xs.length} catatan · terpakai ${fmt2(r.total)} kWh${r.token ? ` · token +${fmt2(r.token)} kWh` : ""}</span></div>
+    <div class="card list">${xs.map(x => itemLs(x, H.m.get(x.id))).join("")}</div>`;
+}
+function listrikView() {
+  const H = hitungListrik(), mode = view.mode || "catat", k = view.hari || (view.hari = kalender());
+  const seg = `<div class="seg motor lsmode">${[["catat","Catat"],["stat","Statistik"]].map(([m,l]) => `<button data-lsmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
+  if (mode === "stat") return seg + statLs(k, H);
+  return seg + `<form id="lform" class="card now motor" novalidate autocomplete="off" data-d="${k}"><div class="judul"><span class="bulat">${gambar("listrik")}</span><h2>Catat meter listrik</h2></div>
+    ${isiListrik("ls", {d:k, t:nowT()})}<button class="go">Simpan</button></form><div id="lsdaftar">${daftarHariLs(k, H)}</div>`;
+}
+function statLs(k, H) {
+  if (!H.l.length) return `<p class="card mute">Belum ada catatan listrik. Catat sisa kWh di meter lewat bagian Catat.</p>`;
+  const xs = H.hari[k] || [];
+  let h = `<div class="tgl lsnav"><button data-lsshift="-1" aria-label="Hari sebelumnya" ${k <= H.l[0].d ? "disabled" : ""}>‹</button>
+    <button class="pilih" data-lspilih aria-label="${longDate(k)}, ganti tanggal">${longDate(k)}</button>
+    <button data-lsshift="1" aria-label="Hari berikutnya" ${k >= kalender() ? "disabled" : ""}>›</button></div>`;
+  if (!xs.length) h += `<p class="card mute">Tidak ada catatan di hari ini.</p>`;
+  else {
+    const r = ringkasHari(xs, H), akhir = xs.at(-1), jauh = r.awal && r.awal.d < shift(k,-1);
+    const ket = (r.awal ? `Dihitung dari sisa ${fmt2(r.awal.kwh)} kWh (${kapanLs(r.awal, k)}) sampai ${fmt2(akhir.kwh)} kWh (${akhir.t}).` : "Catatan pertama belum punya pembanding, jadi pemakaian dihitung mulai catatan kedua.")
+      + (jauh ? " Pemakaian sejak hari itu ikut terhitung karena tidak ada catatan di antaranya." : "") + (r.token ? " Token yang diisi tidak dihitung sebagai pemakaian." : "");
+    const cek = [r.naik ? `${r.naik} catatan sisanya naik tanpa isi token, tidak ikut dihitung.` : "", r.salah ? `${r.salah} isi token angkanya tidak cocok.` : ""].filter(Boolean).join(" ");
+    h += `<section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Terpakai</span><b>${fmt2(r.total)}<small> kWh</small></b></div>
+      <div><span class="mute">${r.token ? "Isi token" : "Catatan"}</span><b>${r.token ? "+" + fmt2(r.token) + "<small> kWh</small>" : xs.length}</b></div></div>
+      <p class="small mute" style="margin:8px 0 0">${ket}</p>${cek ? `<div class="salah">${cek} Ketuk catatannya untuk memeriksa.</div>` : ""}</section>
+      <div class="card list">${xs.map(x => itemLs(x, H.m.get(x.id))).join("")}</div>`;
+  }
+  const bulan = {};
+  Object.keys(H.hari).sort().reverse().forEach(d => (bulan[d.slice(0,7)] ||= []).push(d));
+  h += `<h2 class="subjudul">Riwayat harian</h2>`;
+  for (const m in bulan) {
+    const ds = bulan[m], rs = ds.map(d => ringkasHari(H.hari[d], H)), jml = r2(rs.reduce((a,r) => a + r.total, 0)), tk = r2(rs.reduce((a,r) => a + r.token, 0));
+    const rt = rataBulanLs([...ds].reverse().flatMap(d => H.hari[d]), H);
+    const rata = rt ? `<b>${fmt2(rt.rata)} kWh</b> (tanggal ${+rt.a.slice(8)}–${+rt.z.slice(8)}, ${rt.hari} hari)` : `– (perlu catatan di dua tanggal berbeda)`;
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${ds.length} hari tercatat · terpakai ${fmt2(jml)} kWh${tk ? ` · token +${fmt2(tk)} kWh` : ""}</span><span class="small mute num lsrata">Rata-rata harian ${rata}</span></div><div class="card list">`
+      + ds.map((d,i) => { const r = rs[i];
+        return `<button class="hari num" data-lshari="${d}"${d === k ? ` aria-current="date"` : ""}><span><b>${asDate(d).toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"short"})}</b>
+          <span class="small mute">${H.hari[d].length} catatan${r.token ? ` · <i class="tkn">Isi token</i>+${fmt2(r.token)} kWh` : ""}</span>${r.naik || r.salah ? `<span class="small bad">Ada angka yang perlu dicek</span>` : ""}</span>
+          <span class="k"><b>${fmt2(r.total)}</b><span class="small mute">kWh</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+const IKON_TGL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg>`;
+const kotakKwh = (id, name, label, v) => { const t = v == null ? "" : fmt2(v);
+  return `<div class="f"><label for="${id}">${label}</label><div class="odobox"><input class="odo" id="${id}" name="${name}" inputmode="decimal" autocomplete="off" value="${t}" data-prev="${t}">
+    <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button></div></div>`; };
+function isiListrik(pre, e) {
+  const tk = isToken(e);
+  return `<div class="f"><span class="lbl">Jenis catatan</span>${pilihan("jenis", [["baca","Baca meter"],["token","Isi token"]], tk ? "token" : "baca", 1)}</div>
+   <div class="f"><label for="${pre}d">Hari dan tanggal</label><button type="button" id="${pre}d" class="tglbtn num" data-lstgl><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${timeField(pre + "t", 0, e.t, {sekarang:1})}
+   <div data-jenis="baca"${tk ? " hidden" : ""}>${kotakKwh(pre + "k", "kwh", "Sisa kWh di meter", tk ? null : e.kwh)}</div>
+   <div data-jenis="token"${tk ? "" : " hidden"}>${kotakKwh(pre + "a", "awal", "Sisa sebelum isi (kWh)", tk ? e.awal : null)}${kotakKwh(pre + "i", "tambah", "Token yang diisi (kWh)", tk ? e.tambah : null)}${kotakKwh(pre + "z", "akhir", "Sisa setelah isi (kWh)", tk ? e.kwh : null)}</div>
+   <p class="small mute hint" data-lsinfo></p><p class="err" role="alert" hidden></p>`;
+}
+// Sisa setelah isi = sebelum + token, sampai pengguna mengetik sendiri angka setelah isi.
+function pasangFormLs(f, id, gantiTgl) {
+  const w = f.querySelector(".waktu"), info = f.querySelector("[data-lsinfo]"), g = f.querySelector('[data-nama="jenis"]'), token = () => g.dataset.nilai === "token";
+  const sebelum = () => { const d = f.dataset.d, x = {d, t:readTime(w) || (d === kalender() ? nowT() : "23:59"), id:id || Infinity};
+    return db.listrik.filter(y => y.id !== id && urutLs(y, x) < 0).sort(urutLs).pop(); };
+  const isiAkhir = () => { if ("manual" in f.akhir.dataset) return; const a = kwhNum(f.awal.value), b = kwhNum(f.tambah.value);
+    f.akhir.value = f.akhir.dataset.prev = a != null && b != null ? fmt2(r2(a + b)) : ""; };
+  const upd = () => {
+    const p = sebelum(), tk = token(), sisa = kwhNum(tk ? f.awal.value : f.kwh.value), k = f.dataset.d;
+    f.kwh.placeholder = f.awal.placeholder = p ? "Terakhir " + fmt2(p.kwh) : "Contoh: 45,6";
+    let msg, bad = false;
+    if (!p) msg = "Catatan pertama. Pemakaian dihitung mulai catatan berikutnya.";
+    else if (sisa == null) msg = `Sebelumnya ${fmt2(p.kwh)} kWh, ${kapanLs(p, k)}.`;
+    else if (sisa > p.kwh) { bad = true; msg = `${tk ? "Sisa sebelum isi" : "Angka ini"} lebih besar dari sebelumnya (${fmt2(p.kwh)} kWh, ${kapanLs(p, k)}), padahal meter turun saat dipakai.${tk ? "" : " Kalau baru isi token, pilih Isi token."}`; }
+    else msg = `Terpakai ${fmt2(r2(p.kwh - sisa))} kWh sejak ${kapanLs(p, k)}.`;
+    if (tk) { const a = kwhNum(f.awal.value), b = kwhNum(f.tambah.value), z = kwhNum(f.akhir.value);
+      if (a != null && b != null && z != null && r2(a + b - z)) { bad = true; msg += ` Sebelum + token = ${fmt2(r2(a + b))} kWh, tapi setelah isi ${fmt2(z)} kWh.`; } }
+    info.textContent = msg; info.classList.toggle("bad", bad); info.classList.toggle("mute", !bad);
+  };
+  // Ditunda supaya angkanya sudah dirapikan (titik ribuan, koma) oleh pengetik odometer.
+  f.addEventListener("input", ev => { const el = ev.target; setTimeout(() => {
+    if (el.name === "akhir") { if (el.value) el.dataset.manual = ""; else delete el.dataset.manual; }
+    if (el.name === "awal" || el.name === "tambah") isiAkhir();
+    if (el === jamInput(w)) delete w.dataset.auto;
+    upd(); }); });
+  f.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.setap) delete w.dataset.auto;
+    if ("now" in b.dataset && f.id === "lform" && f.dataset.d === kalender()) w.dataset.auto = "";
+    if ("koma" in b.dataset) setTimeout(upd); });
+  g.addEventListener("pilih", () => {
+    f.querySelectorAll("[data-jenis]").forEach(x => x.hidden = x.dataset.jenis !== g.dataset.nilai);
+    // Sisa sebelum isi diambil dari angka yang sudah diketik, atau dari catatan terakhir.
+    if (token() && !f.awal.value) { const p = sebelum(), v = kwhNum(f.kwh.value) ?? (p && p.kwh); if (v != null) f.awal.value = f.awal.dataset.prev = fmt2(v); isiAkhir(); }
+    delete f.dataset.ok; upd(); });
+  w.addEventListener("jam", upd);
+  f.querySelector("[data-lstgl]").onclick = () => pickDate(f.dataset.d, k => db.listrik.some(x => x.d === k), k => {
+    f.dataset.d = k; f.querySelector("[data-lstgl] span").textContent = hariTgl(k);
+    if (k !== kalender()) delete w.dataset.auto;
+    upd(); if (gantiTgl) gantiTgl(k); });
+  upd();
+}
+function simpanLs(f, id) {
+  const err = f.querySelector(".err"), fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); return false; };
+  err.hidden = true;
+  const t = needTime(f); if (!t) return false;
+  const d = f.dataset.d, tk = nilaiPil(f, "jenis") === "token", x = {id: id || idBaru(db.listrik), d, t};
+  if (tk) { const a = kwhNum(f.awal.value), b = kwhNum(f.tambah.value), z = kwhNum(f.akhir.value);
+    if (a == null) return fail("Isi sisa kWh sebelum isi token.", f.awal);
+    if (!b) return fail("Isi jumlah kWh token yang diisi.", f.tambah);
+    if (z == null) return fail("Isi sisa kWh setelah isi token.", f.akhir);
+    Object.assign(x, {kwh:z, awal:a, tambah:b}); }
+  else { const k = kwhNum(f.kwh.value); if (k == null) return fail("Isi sisa kWh di meter dulu.", f.kwh); x.kwh = k; }
+  const lain = db.listrik.filter(y => y.id !== x.id), p = lain.filter(y => urutLs(y,x) < 0).sort(urutLs).pop(), n = lain.filter(y => urutLs(y,x) > 0).sort(urutLs)[0];
+  const mulai = masukLs(x), lewat = p ? Math.max(1, Math.round((asDate(d) - asDate(p.d))/864e5)) : 1;
+  let aneh = "";
+  if (d === kalender() && t > nowT()) aneh = `Jam ${t} belum lewat.`;
+  else if (tk && selisihToken(x)) aneh = `Sebelum + token = ${fmt2(r2(x.awal + x.tambah))} kWh, tapi sisa setelah isi ${fmt2(x.kwh)} kWh.`;
+  else if (p && mulai > p.kwh) aneh = `${tk ? "Sisa sebelum isi" : "Angka ini"} lebih besar dari catatan sebelumnya (${fmt2(p.kwh)} kWh, ${kapanLs(p, d)}), padahal meter turun saat dipakai.${tk ? "" : " Kalau baru isi token, pilih Isi token."}`;
+  else if (n && x.kwh < masukLs(n)) aneh = `Lebih kecil dari catatan sesudahnya (${fmt2(masukLs(n))} kWh, ${kapanLs(n, d)}).`;
+  else if (p && p.kwh - mulai > 60*lewat) aneh = `Terpakai ${fmt2(r2(p.kwh - mulai))} kWh sejak catatan sebelumnya.`;
+  const cek = [d, t, tk, f.kwh.value, f.awal.value, f.tambah.value, f.akhir.value].join("|");
+  if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+  const pakai = p && mulai <= p.kwh ? `, terpakai ${fmt2(r2(p.kwh - mulai))} kWh` : "";
+  return ubah(() => { db.listrik = lain.concat(x); }, tk ? `Isi token ${fmt2(x.tambah)} kWh tercatat${pakai}` : `Sisa ${fmt2(x.kwh)} kWh tercatat${pakai}`);
+}
+function pasangListrik() {
+  const f = $("#lform"); if (!f) return;
+  if (f.dataset.d === kalender()) f.querySelector(".waktu").dataset.auto = "";
+  pasangFormLs(f, 0, k => { view.hari = k; $("#lsdaftar").innerHTML = daftarHariLs(k, hitungListrik()); });
+  f.onsubmit = ev => { ev.preventDefault(); simpanLs(f, 0); };
+}
+function openListrik(id) {
+  const x = db.listrik.find(y => y.id === id); if (!x) return;
+  sheet.className = "motor";
+  sheet.innerHTML = `<form autocomplete="off" novalidate data-d="${x.d}"><h2>${isToken(x) ? "Ubah isi token" : "Ubah catatan listrik"}</h2>${isiListrik("le", x)}<button class="go">Simpan</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link danger" data-lshapus>Hapus</button></div></form>`;
+  const f = sheet.querySelector("form");
+  if (isToken(x) && selisihToken(x)) f.akhir.dataset.manual = "";
+  pasangFormLs(f, id);
+  f.onsubmit = ev => { ev.preventDefault(); if (simpanLs(f, id)) sheet.close(); };
+  f.querySelector("[data-lshapus]").onclick = () => { if (ubah(() => { db.listrik = db.listrik.filter(y => y.id !== id); }, isToken(x) ? "Isi token dihapus" : "Catatan listrik dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// Jam opsional (Rambut, Servis): tersembunyi dan kosong sampai "+ Tambah jam" ditekan. Kolom yang tersembunyi selalu kosong.
+const jamOpsional = (id, t) => `<div class="f jamops"><button type="button" class="link jamtambah" data-jamtambah${t ? " hidden" : ""}>+ Tambah jam</button>
+  <div data-jamisi${t ? "" : " hidden"}>${timeField(id, 0, t, {sekarang:1})}<button type="button" class="link jamhapus" data-jamhapus>Hapus jam</button></div></div>`;
+function pasangJamOpsional(f) {
+  f.querySelectorAll(".jamops").forEach(box => {
+    const isi = box.querySelector("[data-jamisi]"), tambah = box.querySelector("[data-jamtambah]"), w = box.querySelector(".waktu");
+    Object.assign(jamInput(w), {placeholder:"--:--"}).dataset.kosong = "";
+    tambah.onclick = () => { isiJam(w, nowT()); isi.hidden = false; tambah.hidden = true; };
+    box.querySelector("[data-jamhapus]").onclick = () => { jamInput(w).value = ""; showTime(w); isi.hidden = true; tambah.hidden = false; tambah.focus(); };
+  });
+}
+
+// ---- Rambut ----
+// Catatan: {id, d, t, nama, lokasi, rp}. t boleh "" (jam tidak dicatat); dalam satu hari yang tanpa jam diurutkan paling awal.
+// rp = biaya dalam rupiah bulat, 0 berarti gratis.
+const urutRs = (a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : a.id - b.id;
+const kunciNama = s => s.trim().toLowerCase();
+// Isian yang pernah dipakai, yang terbaru dulu. Huruf besar-kecil yang berbeda dianggap sama.
+function pernah(kolom, saring) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.rambut].sort(urutRs).reverse()) { const v = x[kolom]; if (!v || (saring && !saring(x)) || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+function rambutView() {
+  const list = [...db.rambut].sort(urutRs).reverse(), months = {}, sebelum = new Map(), terakhir = {};
+  // Jarak dari potong sebelumnya untuk orang yang sama.
+  [...list].reverse().forEach(x => { const k = kunciNama(x.nama); if (terakhir[k]) sebelum.set(x.id, Math.round((asDate(x.d) - asDate(terakhir[k].d))/864e5)); terakhir[k] = x; });
+  list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
+  let h = `<div class="rsatas motor"><button class="go" data-rsadd>+ Catat potong rambut</button></div>`;
+  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan potong rambut. Tekan tombol di atas setelah potong rambut.</p>`;
+  for (const m in months) {
+    const xs = months[m];
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali · ${rupiah(xs.reduce((a,x) => a + x.rp, 0))}</span></div>
+     <div class="card list">` + xs.map(x => { const n = sebelum.get(x.id);
+      return `<button class="hari isi num" data-rsedit="${x.id}"><span><b>${esc(x.nama)}</b><span class="small mute">${esc(x.lokasi)}</span>
+        <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""}${n != null ? ` · ${n} hari sejak potong sebelumnya` : ""}</span></span>
+        <span class="k"><span${x.rp ? "" : ` class="mute"`}>${x.rp ? rupiah(x.rp) : "Gratis"}</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+const saranRs = (kolom, isi) => isi.length ? `<div class="saran">${isi.slice(0,5).map(v => `<button type="button" class="chip" data-saran="${kolom}">${esc(v)}</button>`).join("")}</div>` : "";
+function openRambut(id) {
+  const old = db.rambut.find(x => x.id === id), e = old || {d:kalender(), t:"", nama:"", lokasi:"", rp:null};
+  const nama = pernah("nama"), lokasi = pernah("lokasi"), biaya = e.rp == null ? "" : e.rp.toLocaleString("id-ID");
+  const daftar = (id, l) => `<datalist id="${id}">${l.map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
+  sheet.className = "motor";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${old ? "Ubah potong rambut" : "Potong rambut"}</h2>
+   <div class="f"><label for="rsd">Hari dan tanggal</label><button type="button" id="rsd" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${jamOpsional("rst", e.t)}
+   <div class="f"><label for="rsn">Siapa yang potong rambut</label><input id="rsn" name="nama" list="rsnl" maxlength="40" autocapitalize="words" placeholder="Contoh: Saya" value="${esc(e.nama)}">${daftar("rsnl", nama)}${saranRs("nama", nama)}</div>
+   <div class="f"><label for="rsl">Lokasi</label><input id="rsl" name="lokasi" list="rsll" maxlength="60" autocapitalize="words" placeholder="Contoh: Barbershop dekat rumah" value="${esc(e.lokasi)}">${daftar("rsll", lokasi)}${saranRs("lokasi", lokasi)}</div>
+   <div class="f"><label for="rsb">Biaya (Rp)</label><input id="rsb" name="biaya" class="num" inputmode="numeric" autocomplete="off" placeholder="35.000" value="${biaya}" data-prev="${biaya}">
+    <p class="small mute hint">Isi 0 kalau gratis.</p></div>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-rshapus>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err");
+  pasangJamOpsional(f);
+  let tgl = e.d;
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  $("#rsd").onclick = () => pickDate(tgl, k => db.rambut.some(x => x.d === k), k => { tgl = k; $("#rsd span").textContent = hariTgl(k); });
+  // Memilih nama mengisi lokasi terakhirnya, memilih lokasi mengisi biaya terakhir di sana, selama kolomnya masih kosong.
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-saran]"); if (!b) return;
+    const v = b.textContent, k = b.dataset.saran; f[k].value = v;
+    if (k === "nama" && !f.lokasi.value) f.lokasi.value = pernah("lokasi", x => kunciNama(x.nama) === kunciNama(v))[0] || "";
+    const lok = f.lokasi.value;
+    if (lok && !f.biaya.value) { const y = [...db.rambut].sort(urutRs).reverse().find(x => kunciNama(x.lokasi) === kunciNama(lok)); if (y) f.biaya.value = f.biaya.dataset.prev = y.rp.toLocaleString("id-ID"); } });
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const w = f.querySelector(".waktu"), t = jamInput(w).value.trim() ? readTime(w) : "";
+    if (t == null) return fail("Jamnya belum benar, contohnya 09:30. Tekan Hapus jam kalau tidak ingat.", jamInput(w));
+    const nama = f.nama.value.trim(), lokasi = f.lokasi.value.trim();
+    if (!nama) return fail("Isi siapa yang potong rambut.", f.nama);
+    if (!lokasi) return fail("Isi lokasinya.", f.lokasi);
+    if (!f.biaya.value.trim()) return fail("Isi biayanya. Tulis 0 kalau gratis.", f.biaya);
+    const rp = intNum(f.biaya.value), cek = [tgl, t, rp].join("|");
+    const aneh = t && tgl === kalender() && t > nowT() ? `Jam ${t} belum lewat.` : rp > 1000000 ? `Biayanya ${rupiah(rp)}.` : "";
+    if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+    // Tulisan nama dan lokasi disamakan dengan yang sudah pernah dipakai.
+    const samakan = (v, l) => l.find(x => kunciNama(x) === kunciNama(v)) || v;
+    const x = {id: id || idBaru(db.rambut), d:tgl, t, nama:samakan(nama, old ? [] : pernah("nama")), lokasi:samakan(lokasi, old ? [] : pernah("lokasi")), rp};
+    if (ubah(() => { db.rambut = db.rambut.filter(y => y.id !== x.id).concat(x); }, `Potong rambut ${x.nama} tersimpan`)) sheet.close(); };
+  const del = f.querySelector("[data-rshapus]");
+  if (del) del.onclick = () => { if (ubah(() => { db.rambut = db.rambut.filter(y => y.id !== id); }, "Catatan potong rambut dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- Servis ----
+// Catatan: {id, d, t, v, odo, rp, ket, lokasi}. v = kunci kendaraan (KENDARAAN), t dan lokasi boleh "".
+const urutSv = urutRs;
+function pernahSv(kolom) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.servis].sort(urutSv).reverse()) { const v = x[kolom]; if (!v || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+// Odometer terakhir yang diketahui untuk kendaraan itu sampai tanggal d, dari catatan bensin dan servis.
+function odoSebelum(v, d, kecuali) {
+  const l = [...db.fuel.filter(x => x.v === v && x.d <= d), ...db.servis.filter(x => x.v === v && x.d <= d && x.id !== kecuali)];
+  return l.length ? Math.max(...l.map(x => x.odo)) : null;
+}
+function servisView() {
+  const pilih = KENDARAAN.includes(view.kend) ? view.kend : "", semua = [...db.servis].sort(urutSv).reverse();
+  const list = semua.filter(x => !pilih || x.v === pilih), months = {}, jarak = new Map(), terakhir = {};
+  [...semua].reverse().forEach(x => { if (terakhir[x.v] != null && x.odo >= terakhir[x.v]) jarak.set(x.id, r1(x.odo - terakhir[x.v])); terakhir[x.v] = x.odo; });
+  list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
+  let h = `<div class="rsatas motor"><button class="go" data-svadd>+ Catat servis</button></div>`;
+  if (!semua.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan servis. Tekan tombol di atas setelah servis kendaraan.</p>`;
+  h += `<div class="saran svfilter motor" role="group" aria-label="Pilih kendaraan">${[["", "Semua"], ...KENDARAAN.map(v => [v, namaKend(v)])].map(([v,n]) => `<button class="chip" data-svkend="${esc(v)}" aria-pressed="${v === pilih}">${esc(n)}</button>`).join("")}</div>`;
+  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan servis untuk ${esc(namaKend(pilih))}.</p>`;
+  for (const m in months) {
+    const xs = months[m];
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali · ${rupiah(xs.reduce((a,x) => a + x.rp, 0))}</span></div>
+     <div class="card list">` + xs.map(x => { const j = jarak.get(x.id);
+      return `<button class="hari isi num" data-svedit="${x.id}"><span><span class="kend">${gambar(ikonKend(x.v))}<span><b>${esc(namaKend(x.v))}</b> · ${esc(x.ket)}</span></span>
+        ${x.lokasi ? `<span class="small mute">${esc(x.lokasi)}</span>` : ""}
+        <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""}</span>
+        <span class="small mute">Odo KM : ${fmt(x.odo)}${j != null ? ` (${fmt(j)} km sejak servis sebelumnya)` : ""}</span></span>
+        <span class="k"><span${x.rp ? "" : ` class="mute"`}>${x.rp ? rupiah(x.rp) : "Gratis"}</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+function openServis(id) {
+  const old = db.servis.find(x => x.id === id), lastV = ([...db.servis].sort((a,b) => b.id - a.id)[0] || {}).v;
+  const e = old || {d:kalender(), t:"", v:KENDARAAN.includes(view.kend) ? view.kend : KENDARAAN.includes(lastV) ? lastV : KENDARAAN[0], odo:null, rp:null, ket:"", lokasi:""};
+  const ket = pernahSv("ket"), lokasi = pernahSv("lokasi"), biaya = e.rp == null ? "" : e.rp.toLocaleString("id-ID"), o = e.odo == null ? "" : fmt(e.odo);
+  const daftar = (id, l) => `<datalist id="${id}">${l.map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
+  sheet.className = "motor";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${old ? "Ubah servis" : "Servis kendaraan"}</h2>
+   <div class="f"><label for="svv">Kendaraan</label><select id="svv" name="v">${KENDARAAN.map(v => `<option value="${v}"${v === e.v ? " selected" : ""}>${esc(namaKend(v))}</option>`).join("")}</select></div>
+   <div class="f"><label for="svd">Hari dan tanggal</label><button type="button" id="svd" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${jamOpsional("svt", e.t)}
+   <div class="f"><label for="svo">Odometer (km)</label><div class="odobox"><input id="svo" name="odo" class="num" inputmode="decimal" autocomplete="off" value="${o}" data-prev="${o}">
+    <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button>${tombolKamera("svo")}</div></div>
+   <div class="f"><label for="svk">Catatan servis</label><input id="svk" name="ket" list="svkl" maxlength="80" autocapitalize="sentences" placeholder="Contoh: Ganti Oli" value="${esc(e.ket)}">${daftar("svkl", ket)}${saranRs("ket", ket)}</div>
+   <div class="f"><label for="svl">Lokasi (boleh kosong)</label><input id="svl" name="lokasi" list="svll" maxlength="60" autocapitalize="words" placeholder="Contoh: Bengkel Jaya Motor" value="${esc(e.lokasi)}">${daftar("svll", lokasi)}${saranRs("lokasi", lokasi)}</div>
+   <div class="f"><label for="svb">Biaya (Rp)</label><input id="svb" name="biaya" class="num" inputmode="numeric" autocomplete="off" placeholder="75.000" value="${biaya}" data-prev="${biaya}">
+    <p class="small mute hint">Isi 0 kalau gratis.</p></div>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-svhapus>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err");
+  pasangJamOpsional(f);
+  let tgl = e.d;
+  const hint = () => { const p = odoSebelum(f.v.value, tgl, id); f.odo.placeholder = p != null ? "Terakhir " + fmt(p) : "Contoh: 12.345,6"; };
+  f.v.onchange = hint; hint();
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  $("#svd").onclick = () => pickDate(tgl, k => db.servis.some(x => x.d === k), k => { tgl = k; $("#svd span").textContent = hariTgl(k); hint(); });
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-saran]"); if (b) f[b.dataset.saran].value = b.textContent; });
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const w = f.querySelector(".waktu"), t = jamInput(w).value.trim() ? readTime(w) : "";
+    if (t == null) return fail("Jamnya belum benar, contohnya 09:30. Tekan Hapus jam kalau tidak ingat.", jamInput(w));
+    const odo = odoNum(f.odo.value), ket = f.ket.value.trim(), lok = f.lokasi.value.trim();
+    if (odo == null) return fail("Isi odometer dulu.", f.odo);
+    if (!ket) return fail("Isi catatan servisnya, misalnya Ganti Oli.", f.ket);
+    if (!f.biaya.value.trim()) return fail("Isi biayanya. Tulis 0 kalau gratis.", f.biaya);
+    const rp = intNum(f.biaya.value), p = odoSebelum(f.v.value, tgl, id), cek = [f.v.value, tgl, t, odo, rp].join("|");
+    const aneh = t && tgl === kalender() && t > nowT() ? `Jam ${t} belum lewat.` : p != null && odo < p ? `Odometer lebih kecil dari catatan ${namaKend(f.v.value)} sebelumnya (${fmt(p)}).` : rp > 10000000 ? `Biayanya ${rupiah(rp)}.` : "";
+    if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+    const samakan = (v, l) => l.find(x => kunciNama(x) === kunciNama(v)) || v;
+    const x = {id: id || idBaru(db.servis), d:tgl, t, v:f.v.value, odo, rp, ket:samakan(ket, old ? [] : pernahSv("ket")), lokasi:lok ? samakan(lok, old ? [] : pernahSv("lokasi")) : ""};
+    if (ubah(() => { db.servis = db.servis.filter(y => y.id !== x.id).concat(x); }, `Servis ${namaKend(x.v)} tersimpan`)) sheet.close(); };
+  const del = f.querySelector("[data-svhapus]");
+  if (del) del.onclick = () => { if (ubah(() => { db.servis = db.servis.filter(y => y.id !== id); }, "Catatan servis dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- PAM ----
+// Meter air hanya naik. Catatan: {id, d, t, m3}, m3 dengan 2 desimal. Pemakaian = m3 sekarang − m3 sebelumnya, ditampilkan dalam liter.
+// Angka yang turun ditandai dan tidak dijumlahkan.
+const fmtM3 = n => r2(n).toLocaleString("id-ID", {minimumFractionDigits:2, maximumFractionDigits:2});
+const fmtL = n => Math.round(n).toLocaleString("id-ID");
+const literAntara = (a, b) => Math.round(r2(b - a) * 1000);
+function hitungPam() {
+  const l = [...db.pam].sort(urutLs), m = new Map(), hari = {};
+  l.forEach((x,i) => { const p = l[i-1], liter = p ? literAntara(p.m3, x.m3) : null;
+    m.set(x.id, {p, liter, turun: liter != null && liter < 0}); (hari[x.d] ||= []).push(x); });
+  return {l, m, hari};
+}
+function ringkasHariPam(xs, H) {
+  let total = 0, turun = 0;
+  xs.forEach(x => { const h = H.m.get(x.id); if (h.turun) turun++; else if (h.liter != null) total += h.liter; });
+  return {total, turun, awal:H.m.get(xs[0].id).p};
+}
+// Rekap bulan: pemakaian dari catatan pertama sampai catatan terakhir di bulan itu (angka turun tidak dihitung),
+// dibagi jumlah hari kalender di antara tanggal keduanya.
+function rekapBulanPam(xs, H) {
+  const a = xs[0], z = xs.at(-1), hari = Math.round((asDate(z.d) - asDate(a.d)) / 864e5);
+  const liter = xs.slice(1).reduce((s,x) => { const h = H.m.get(x.id); return h.turun ? s : s + h.liter; }, 0);
+  return {liter, hari, rata: hari ? Math.round(liter / hari) : null, a:a.d, z:z.d};
+}
+function itemPam(x, h) {
+  const sejak = h.p ? `<span class="small mute">Sejak ${kapanLs(h.p, x.d)}</span>` : `<span class="small mute">Catatan pertama</span>`;
+  const tanda = h.turun ? `<span class="small bad">Angka meter turun ${fmtM3(h.p.m3 - x.m3)} m³ dari catatan sebelumnya (${fmtM3(h.p.m3)} m³). Meter air hanya naik.</span>` : "";
+  const kanan = h.liter == null ? `<span class="mute">–</span>` : h.turun ? `<b class="bad">Cek</b>` : `<b>${fmtL(h.liter)}</b><span class="small mute">liter</span>`;
+  return `<button class="hari isi ls num" data-pmedit="${x.id}"><span><span><b>${x.t}</b> · meter ${fmtM3(x.m3)} m³</span>${sejak}${tanda}</span><span class="k">${kanan}</span></button>`;
+}
+function daftarHariPam(k, H) {
+  const xs = H.hari[k] || [];
+  if (!xs.length) return `<p class="mute catatan" style="margin-top:16px">Belum ada catatan pada ${hariTgl(k)}.</p>`;
+  const r = ringkasHariPam(xs, H);
+  return `<div class="bulan"><h2>${namaHariLs(k)}</h2><span class="small mute num">${xs.length} catatan · terpakai ${fmtL(r.total)} liter</span></div>
+    <div class="card list">${xs.map(x => itemPam(x, H.m.get(x.id))).join("")}</div>`;
+}
+function pamView() {
+  const H = hitungPam(), mode = view.mode || "catat", k = view.hari || (view.hari = kalender());
+  const seg = `<div class="seg bus lsmode">${[["catat","Catat"],["stat","Statistik"]].map(([m,l]) => `<button data-lsmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
+  if (mode === "stat") return seg + statPam(k, H);
+  return seg + `<form id="pform" class="card now bus" novalidate autocomplete="off" data-d="${k}"><div class="judul"><span class="bulat">${gambar("air")}</span><h2>Catat meter air</h2></div>
+    ${isiPam("pm", {d:k, t:nowT()})}<button class="go">Simpan</button></form><div id="pmdaftar">${daftarHariPam(k, H)}</div>`;
+}
+function statPam(k, H) {
+  if (!H.l.length) return `<p class="card mute">Belum ada catatan meter air. Catat angka meter lewat bagian Catat.</p>`;
+  const xs = H.hari[k] || [];
+  let h = `<div class="tgl lsnav"><button data-lsshift="-1" aria-label="Hari sebelumnya" ${k <= H.l[0].d ? "disabled" : ""}>‹</button>
+    <button class="pilih" data-pmpilih aria-label="${longDate(k)}, ganti tanggal">${longDate(k)}</button>
+    <button data-lsshift="1" aria-label="Hari berikutnya" ${k >= kalender() ? "disabled" : ""}>›</button></div>`;
+  if (!xs.length) h += `<p class="card mute">Tidak ada catatan di hari ini.</p>`;
+  else {
+    const r = ringkasHariPam(xs, H), akhir = xs.at(-1), jauh = r.awal && r.awal.d < shift(k,-1);
+    const ket = (r.awal ? `Dihitung dari meter ${fmtM3(r.awal.m3)} m³ (${kapanLs(r.awal, k)}) sampai ${fmtM3(akhir.m3)} m³ (${akhir.t}).` : "Catatan pertama belum punya pembanding, jadi pemakaian dihitung mulai catatan kedua.")
+      + (jauh ? " Pemakaian sejak hari itu ikut terhitung karena tidak ada catatan di antaranya." : "");
+    h += `<section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Terpakai</span><b>${fmtL(r.total)}<small> liter</small></b></div>
+      <div><span class="mute">Catatan</span><b>${xs.length}</b></div></div>
+      <p class="small mute" style="margin:8px 0 0">${ket}</p>${r.turun ? `<div class="salah">${r.turun} catatan angkanya turun, tidak ikut dihitung. Ketuk catatannya untuk memeriksa.</div>` : ""}</section>
+      <div class="card list">${xs.map(x => itemPam(x, H.m.get(x.id))).join("")}</div>`;
+  }
+  const bulan = {};
+  Object.keys(H.hari).sort().reverse().forEach(d => (bulan[d.slice(0,7)] ||= []).push(d));
+  h += `<h2 class="subjudul">Riwayat harian</h2>`;
+  for (const m in bulan) {
+    const ds = bulan[m], rs = ds.map(d => ringkasHariPam(H.hari[d], H)), rk = rekapBulanPam([...ds].reverse().flatMap(d => H.hari[d]), H);
+    const rata = rk.rata != null ? `<b>${fmtL(rk.rata)} liter</b> (tanggal ${+rk.a.slice(8)}–${+rk.z.slice(8)}, ${rk.hari} hari)` : `– (perlu catatan di dua tanggal berbeda)`;
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${ds.length} hari tercatat · terpakai ${fmtL(rk.liter)} liter</span><span class="small mute num lsrata">Rata-rata harian ${rata}</span></div><div class="card list">`
+      + ds.map((d,i) => { const r = rs[i];
+        return `<button class="hari num" data-lshari="${d}"${d === k ? ` aria-current="date"` : ""}><span><b>${asDate(d).toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"short"})}</b>
+          <span class="small mute">${H.hari[d].length} catatan</span>${r.turun ? `<span class="small bad">Ada angka yang perlu dicek</span>` : ""}</span>
+          <span class="k"><b>${fmtL(r.total)}</b><span class="small mute">liter</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+function isiPam(pre, e) {
+  const t = e.m3 == null ? "" : fmtM3(e.m3);
+  return `<div class="f"><label for="${pre}d">Hari dan tanggal</label><button type="button" id="${pre}d" class="tglbtn num" data-pmtgl><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${timeField(pre + "t", 0, e.t, {sekarang:1})}
+   <div class="f"><label for="${pre}m">Angka meter (m³)</label><div class="odobox"><input class="odo" id="${pre}m" name="m3" inputmode="decimal" autocomplete="off" value="${t}" data-prev="${t}">
+    <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button></div></div>
+   <p class="small mute hint" data-pminfo></p><p class="err" role="alert" hidden></p>`;
+}
+// Angka meter selalu 2 desimal: "44,1" dibaca 44,10.
+const m3Num = t => kwhNum(t);
+function pasangFormPam(f, id, gantiTgl) {
+  const w = f.querySelector(".waktu"), info = f.querySelector("[data-pminfo]");
+  const sebelum = () => { const d = f.dataset.d, x = {d, t:readTime(w) || (d === kalender() ? nowT() : "23:59"), id:id || Infinity};
+    return db.pam.filter(y => y.id !== id && urutLs(y, x) < 0).sort(urutLs).pop(); };
+  const upd = () => {
+    const p = sebelum(), v = m3Num(f.m3.value), k = f.dataset.d;
+    f.m3.placeholder = p ? "Terakhir " + fmtM3(p.m3) : "Contoh: 44,10";
+    let msg, bad = false;
+    if (!p) msg = "Catatan pertama. Pemakaian dihitung mulai catatan berikutnya.";
+    else if (v == null) msg = `Sebelumnya ${fmtM3(p.m3)} m³, ${kapanLs(p, k)}.`;
+    else if (v < p.m3) { bad = true; msg = `Angka ini lebih kecil dari sebelumnya (${fmtM3(p.m3)} m³, ${kapanLs(p, k)}), padahal meter air hanya naik.`; }
+    else msg = `Terpakai ${fmtL(literAntara(p.m3, v))} liter sejak ${kapanLs(p, k)}.`;
+    info.textContent = msg; info.classList.toggle("bad", bad); info.classList.toggle("mute", !bad);
+  };
+  f.addEventListener("input", ev => { const el = ev.target; setTimeout(() => { if (el === jamInput(w)) delete w.dataset.auto; upd(); }); });
+  f.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.setap) delete w.dataset.auto;
+    if ("now" in b.dataset && f.id === "pform" && f.dataset.d === kalender()) w.dataset.auto = "";
+    if ("koma" in b.dataset) setTimeout(upd); });
+  w.addEventListener("jam", upd);
+  f.querySelector("[data-pmtgl]").onclick = () => pickDate(f.dataset.d, k => db.pam.some(x => x.d === k), k => {
+    f.dataset.d = k; f.querySelector("[data-pmtgl] span").textContent = hariTgl(k);
+    if (k !== kalender()) delete w.dataset.auto;
+    upd(); if (gantiTgl) gantiTgl(k); });
+  upd();
+}
+function simpanPam(f, id) {
+  const err = f.querySelector(".err"), fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); return false; };
+  err.hidden = true;
+  const t = needTime(f); if (!t) return false;
+  const v = m3Num(f.m3.value); if (v == null) return fail("Isi angka meter air dulu, misalnya 44,10.", f.m3);
+  const d = f.dataset.d, x = {id: id || idBaru(db.pam), d, t, m3:r2(v)};
+  const lain = db.pam.filter(y => y.id !== x.id), p = lain.filter(y => urutLs(y,x) < 0).sort(urutLs).pop(), n = lain.filter(y => urutLs(y,x) > 0).sort(urutLs)[0];
+  const lewat = p ? Math.max(1, Math.round((asDate(d) - asDate(p.d))/864e5)) : 1;
+  let aneh = "";
+  if (d === kalender() && t > nowT()) aneh = `Jam ${t} belum lewat.`;
+  else if (p && x.m3 < p.m3) aneh = `Angka ini lebih kecil dari catatan sebelumnya (${fmtM3(p.m3)} m³, ${kapanLs(p, d)}), padahal meter air hanya naik.`;
+  else if (n && x.m3 > n.m3) aneh = `Lebih besar dari catatan sesudahnya (${fmtM3(n.m3)} m³, ${kapanLs(n, d)}).`;
+  else if (p && x.m3 - p.m3 > 5*lewat) aneh = `Terpakai ${fmtL(literAntara(p.m3, x.m3))} liter sejak catatan sebelumnya.`;
+  const cek = [d, t, f.m3.value].join("|");
+  if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+  const pakai = p && x.m3 >= p.m3 ? `, terpakai ${fmtL(literAntara(p.m3, x.m3))} liter` : "";
+  return ubah(() => { db.pam = lain.concat(x); }, `Meter air ${fmtM3(x.m3)} m³ tercatat${pakai}`);
+}
+function pasangPam() {
+  const f = $("#pform"); if (!f) return;
+  if (f.dataset.d === kalender()) f.querySelector(".waktu").dataset.auto = "";
+  pasangFormPam(f, 0, k => { view.hari = k; $("#pmdaftar").innerHTML = daftarHariPam(k, hitungPam()); });
+  f.onsubmit = ev => { ev.preventDefault(); simpanPam(f, 0); };
+}
+function openPam(id) {
+  const x = db.pam.find(y => y.id === id); if (!x) return;
+  sheet.className = "bus";
+  sheet.innerHTML = `<form autocomplete="off" novalidate data-d="${x.d}"><h2>Ubah catatan meter air</h2>${isiPam("pe", x)}<button class="go">Simpan</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link danger" data-pmhapus>Hapus</button></div></form>`;
+  const f = sheet.querySelector("form");
+  pasangFormPam(f, id);
+  f.onsubmit = ev => { ev.preventDefault(); if (simpanPam(f, id)) sheet.close(); };
+  f.querySelector("[data-pmhapus]").onclick = () => { if (ubah(() => { db.pam = db.pam.filter(y => y.id !== id); }, "Catatan meter air dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- Ramadhan ----
+// Satu catatan per tanggal: {id, d, puasa, alasan, tarawih, tempat, masjid, rakaat, tilawah, ctt, baru, sahur, buka}.
+// puasa salah satu PUASA, alasan boleh "". tarawih "" (tidak diisi), "hadir", atau "tidak"; kalau hadir, tempat "rumah" atau "masjid",
+// masjid boleh "", rakaat angka atau null. tilawah = [{j:"juz"|"hal"|"surah", a, b}], dari a sampai b (nomor juz, halaman, atau surah).
+// baru = khatam baru dimulai di tanggal ini. sahur dan buka = {t, lok}: t boleh "", lok salah satu LOK_MAKAN.
+const PUASA = {penuh:"Puasa penuh", batal:"Batal", uzur:"Tidak puasa (uzur)"}, PUASA_SINGKAT = {penuh:"Puasa", batal:"Batal", uzur:"Uzur"};
+const LOK_MAKAN = {rumah:"Di rumah", kantor:"Kantor", jalan:"Jalan", bukber:"Bukber"};
+const JENIS_TLW = {juz:"Juz", hal:"Halaman", surah:"Surah"}, HAL_QURAN = 604, BATAS_TLW = {juz:30, hal:HAL_QURAN, surah:114};
+const SURAH = ["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra'","Al-Kahf","Maryam","Taha",
+  "Al-Anbiya'","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara'","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba'","Fatir","Yasin","As-Saffat","Sad","Az-Zumar","Gafir",
+  "Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jasiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hasyr","Al-Mumtahanah",
+  "As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Tagabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddassir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba'","An-Nazi'at","'Abasa",
+  "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Gasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat",
+  "Al-Qari'ah","At-Takasur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kausar","Al-Kafirun","An-Nasr","Al-Lahab","Al-Ikhlas","Al-Falaq","An-Nas"];
+// Halaman awal tiap surah di mushaf standar Madinah (604 halaman).
+const AWAL_SURAH = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,
+  477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,
+  586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+// Progres khatam dihitung dalam halaman mushaf Madinah. Juz 1 = halaman 1–21, juz 2–29 masing-masing 20 halaman, juz 30 = halaman 582–604.
+// Surah = halaman awalnya sampai sebelum halaman awal surah berikutnya, paling sedikit halaman awalnya sendiri.
+const awalJuz = n => n === 1 ? 1 : 20*n - 18, akhirJuz = n => n === 30 ? HAL_QURAN : 20*n + 1;
+const akhirSurah = s => Math.max(AWAL_SURAH[s-1], s < 114 ? AWAL_SURAH[s] - 1 : HAL_QURAN);
+const halTlw = e => e.j === "juz" ? [awalJuz(e.a), akhirJuz(e.b)] : e.j === "surah" ? [AWAL_SURAH[e.a-1], akhirSurah(e.b)] : [e.a, e.b];
+const urutRm = (a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+const tglRm = k => asDate(k).toLocaleDateString("id-ID", {day:"numeric", month:"short", year:"numeric"});
+// Putaran khatam dimulai dari catatan pertama, atau dari catatan bertanda baru. Halaman yang dibaca ulang dalam satu putaran dihitung sekali.
+function putaranKhatam() {
+  const o = [];
+  for (const x of [...db.ramadhan].sort(urutRm)) {
+    if (!o.length || x.baru) o.push({mulai:x.d, akhir:x.d, hal:new Set()});
+    const p = o.at(-1); p.akhir = x.d;
+    x.tilawah.forEach(e => { const [a,b] = halTlw(e); for (let h = a; h <= b; h++) p.hal.add(h); });
+  }
+  return o.map((p,i) => { let juz = 0;
+    for (let n = 1; n <= 30; n++) { let penuh = true; for (let h = awalJuz(n); h <= akhirJuz(n) && penuh; h++) penuh = p.hal.has(h); if (penuh) juz++; }
+    return {mulai:p.mulai, akhir:p.akhir, ke:i+1, n:p.hal.size, juz}; });
+}
+const persenKhatam = n => Math.floor(n / HAL_QURAN * 100);
+function kartuKhatam(p) {
+  if (!p) return `<section class="card porsi khatam"><p class="small mute" style="margin:0">Progres khatam muncul setelah ada tilawah yang disimpan.</p></section>`;
+  const selesai = p.n >= HAL_QURAN;
+  return `<section class="card porsi num lsringkas khatam rmd"><div class="dua"><div><span class="mute">Khatam ke-${p.ke}</span><b>${persenKhatam(p.n)}<small>%</small></b></div>
+    <div><span class="mute">Juz lengkap</span><b>${p.juz}<small> / 30</small></b></div></div>
+    <div class="batang" role="progressbar" aria-label="Progres khatam ke-${p.ke}" aria-valuemin="0" aria-valuemax="${HAL_QURAN}" aria-valuenow="${p.n}"><span style="width:${(p.n / HAL_QURAN * 100).toFixed(1)}%"></span></div>
+    <p class="small mute" style="margin:8px 0 0">${p.n} dari ${HAL_QURAN} halaman, mulai ${tglRm(p.mulai)}.${selesai ? " Khatam! Nyalakan Mulai khatam baru di catatan berikutnya." : ""}</p></section>`;
+}
+const labelTlw = e => e.j === "surah" ? SURAH[e.a-1] + (e.b !== e.a ? "–" + SURAH[e.b-1] : "") : (e.j === "juz" ? "Juz " : "Hal. ") + e.a + (e.b !== e.a ? "–" + e.b : "");
+function pernahRm(kolom) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.ramadhan].sort(urutRm).reverse()) { const v = x[kolom]; if (!v || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+let nTlw = 0;
+function isiTlw(e, i) {
+  if (e.j === "surah") {
+    const opsi = (v, kosong) => `<option value="">${kosong}</option>` + SURAH.map((n,s) => `<option value="${s+1}"${s+1 === v ? " selected" : ""}>${s+1}. ${esc(n)}</option>`).join("");
+    return `<div class="f"><label for="tla${i}">Dari surah</label><select id="tla${i}" data-tla>${opsi(e.a, "Pilih surah")}</select></div>
+      <div class="f"><label for="tlb${i}">Sampai surah</label><select id="tlb${i}" data-tlb>${opsi(e.b !== e.a ? e.b : null, "Surah yang sama")}</select></div>`;
+  }
+  const l = JENIS_TLW[e.j].toLowerCase();
+  return `<div class="pasang f"><div><label for="tla${i}">Dari ${l}</label><input id="tla${i}" data-tla class="num" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="1–${BATAS_TLW[e.j]}" value="${e.a ?? ""}"></div>
+    <div><label for="tlb${i}">Sampai ${l}</label><input id="tlb${i}" data-tlb class="num" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Boleh kosong" value="${e.b != null && e.b !== e.a ? e.b : ""}"></div></div>`;
+}
+function barisTlw(e) {
+  const i = ++nTlw;
+  return `<div class="tlw" data-tlw data-j="${e.j}">${pilihan("tj" + i, Object.entries(JENIS_TLW), e.j, 1)}<div class="tlisi">${isiTlw(e, i)}</div>
+    <button type="button" class="link jamhapus" data-tlhapus>Hapus bacaan</button></div>`;
+}
+function ramadhanView() {
+  const mode = view.mode === "riwayat" ? "riwayat" : "catat";
+  const seg = `<div class="seg rmd lsmode">${[["catat","Catat"],["riwayat","Riwayat"]].map(([m,l]) => `<button data-lsmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
+  return seg + (mode === "riwayat" ? riwayatRm() : formRm(view.hari || (view.hari = kalender())));
+}
+function formRm(k) {
+  const x = db.ramadhan.find(y => y.d === k), P = putaranKhatam(), p = P.filter(q => q.mulai <= k).at(-1) || P[0];
+  const e = x || {puasa:"penuh", alasan:"", tarawih:"", tempat:"rumah", masjid:"", rakaat:null, tilawah:[], ctt:"", baru:false, sahur:{t:"", lok:"rumah"}, buka:{t:"", lok:"rumah"}};
+  const masjid = pernahRm("masjid"), tl = e.tilawah.length ? e.tilawah : [{j:"juz", a:null, b:null}];
+  return `<form id="rmform" class="card now rmd" novalidate autocomplete="off" data-d="${k}"><div class="judul"><span class="bulat">${gambar("bulan")}</span><h2>${x ? "Ubah catatan Ramadhan" : "Catat Ramadhan"}</h2></div>
+   <div class="f"><label for="rmtgl">Hari dan tanggal</label><button type="button" id="rmtgl" class="tglbtn num" data-rmtgl><span>${hariTgl(k)}</span>${IKON_TGL}</button>
+    <p class="small mute hint">${x ? "Tanggal ini sudah tercatat. Simpan untuk mengganti isinya." : "Satu catatan untuk setiap tanggal."}</p></div>
+   <fieldset class="rmsek"><legend>Puasa</legend>${pilihan("puasa", Object.entries(PUASA), e.puasa, 1)}
+    <div class="f" data-rmalasan${e.puasa === "penuh" ? " hidden" : ""} style="margin-top:12px"><label for="rma">Alasan (boleh kosong)</label><input id="rma" name="alasan" maxlength="60" autocapitalize="sentences" placeholder="Contoh: Sakit" value="${esc(e.alasan)}"></div></fieldset>
+   <fieldset class="rmsek"><legend>Tarawih / shalat malam</legend>${pilihan("tarawih", [["hadir","Hadir"],["tidak","Tidak"]], e.tarawih)}
+    <div data-rmhadir${e.tarawih === "hadir" ? "" : " hidden"} style="margin-top:12px">
+     <div class="f"><span class="lbl">Tempat</span>${pilihan("tempat", [["rumah","Di rumah"],["masjid","Masjid"]], e.tempat || "rumah", 1)}</div>
+     <div class="f" data-rmmasjid${e.tempat === "masjid" ? "" : " hidden"}><label for="rmm">Nama masjid (boleh kosong)</label><input id="rmm" name="masjid" list="rmml" maxlength="60" autocapitalize="words" placeholder="Contoh: Masjid Al-Ikhlas" value="${esc(e.masjid)}">
+      <datalist id="rmml">${masjid.map(v => `<option value="${esc(v)}">`).join("")}</datalist>${saranRs("masjid", masjid)}</div>
+     <div class="f"><label for="rmk">Jumlah rakaat (boleh kosong)</label><input id="rmk" name="rakaat" class="num" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Contoh: 11" value="${e.rakaat ?? ""}">
+      <div class="saran">${[8,11,20,23].map(n => `<button type="button" class="chip" data-saran="rakaat">${n}</button>`).join("")}</div></div></div></fieldset>
+   <fieldset class="rmsek"><legend>Tilawah</legend>${kartuKhatam(p)}
+    <div data-tlwdaftar>${tl.map(barisTlw).join("")}</div>
+    <button type="button" class="link jamtambah" data-tltambah>+ Tambah bacaan</button>
+    <div class="f"><label for="rmc">Catatan tilawah (boleh kosong)</label><input id="rmc" name="ctt" maxlength="120" autocapitalize="sentences" placeholder="Contoh: Setelah subuh" value="${esc(e.ctt)}"></div>
+    <div class="rmbaru"><span><b>Mulai khatam baru di tanggal ini</b><span class="small mute">Bacaan sebelum tanggal ini tidak dihitung lagi.</span></span>
+     <button type="button" class="saklar" role="switch" aria-checked="${!!e.baru}" aria-label="Mulai khatam baru di tanggal ini" data-rmbaru><i></i></button></div></fieldset>
+   <fieldset class="rmsek"><legend>Sahur dan berbuka</legend>
+    ${["sahur","buka"].map(s => `<div class="rmmakan"><span class="lbl">${s === "sahur" ? "Sahur" : "Berbuka"}</span>${pilihan("l" + s, Object.entries(LOK_MAKAN), e[s].lok, 1)}${jamOpsional("rm" + s, e[s].t)}</div>`).join("")}</fieldset>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   ${x ? `<div class="two"><span></span><button type="button" class="link danger" data-rmhapus>Hapus catatan</button></div>` : ""}</form>`;
+}
+function pasangRm() {
+  const f = $("#rmform"); if (!f) return;
+  pasangJamOpsional(f);
+  const tampil = () => {
+    f.querySelector("[data-rmalasan]").hidden = nilaiPil(f, "puasa") === "penuh";
+    f.querySelector("[data-rmhadir]").hidden = nilaiPil(f, "tarawih") !== "hadir";
+    f.querySelector("[data-rmmasjid]").hidden = nilaiPil(f, "tempat") !== "masjid";
+  };
+  // Kejadian "pilih" tidak naik ke atas, jadi ditangkap di fase capture.
+  f.addEventListener("pilih", ev => { const g = ev.target, row = g.parentNode.closest("[data-tlw]");
+    if (row && g.parentNode === row && row.dataset.j !== g.dataset.nilai) { row.dataset.j = g.dataset.nilai; row.querySelector(".tlisi").innerHTML = isiTlw({j:g.dataset.nilai, a:null, b:null}, ++nTlw); }
+    tampil(); }, true);
+  f.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    if ("saran" in b.dataset) f[b.dataset.saran].value = b.textContent;
+    else if ("rmbaru" in b.dataset) b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true");
+    else if ("tlhapus" in b.dataset) b.closest("[data-tlw]").remove();
+    else if ("tltambah" in b.dataset) { const d = f.querySelector("[data-tlwdaftar]"), akhir = d.lastElementChild;
+      d.insertAdjacentHTML("beforeend", barisTlw({j:akhir ? akhir.dataset.j : "juz", a:null, b:null})); d.lastElementChild.querySelector("[data-tla]").focus(); }
+    else if ("rmhapus" in b.dataset) ubah(() => { db.ramadhan = db.ramadhan.filter(y => y.d !== f.dataset.d); }, `Catatan Ramadhan ${dmy(f.dataset.d)} dihapus`); });
+  f.querySelector("[data-rmtgl]").onclick = () => pickDate(f.dataset.d, k => db.ramadhan.some(x => x.d === k), k => { view.hari = k; render(); scrollTo(0,0); });
+  f.onsubmit = ev => { ev.preventDefault(); simpanRm(f); };
+}
+function simpanRm(f) {
+  const err = f.querySelector(".err"), fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); return false; };
+  err.hidden = true;
+  const d = f.dataset.d, puasa = nilaiPil(f, "puasa"), tarawih = nilaiPil(f, "tarawih"), hadir = tarawih === "hadir", tempat = hadir ? nilaiPil(f, "tempat") : "";
+  let rakaat = null;
+  const rk = f.rakaat.value.trim();
+  if (hadir && rk) { rakaat = /^\d{1,2}$/.test(rk) ? +rk : 0; if (rakaat < 1 || rakaat > 40) return fail("Jumlah rakaat diisi angka 1 sampai 40, atau dikosongkan.", f.rakaat); }
+  const tilawah = [];
+  for (const row of f.querySelectorAll("[data-tlw]")) {
+    const j = row.dataset.j, ia = row.querySelector("[data-tla]"), ib = row.querySelector("[data-tlb]"), va = ia.value.trim(), vb = ib.value.trim();
+    if (!va && !vb) continue;
+    const n = BATAS_TLW[j], l = JENIS_TLW[j].toLowerCase(), angka = v => /^\d{1,3}$/.test(v) && +v >= 1 && +v <= n;
+    if (!va) return fail(j === "surah" ? "Pilih surah awalnya." : `Isi dari ${l} berapa.`, ia);
+    if (!angka(va)) return fail(`Nomor ${l} diisi 1 sampai ${n}.`, ia);
+    if (vb && !angka(vb)) return fail(`Nomor ${l} diisi 1 sampai ${n}.`, ib);
+    const a = +va, b = vb ? +vb : a;
+    if (b < a) return fail(`Sampai ${l} harus sama atau sesudah ${j === "surah" ? SURAH[a-1] : l + " " + a}.`, ib);
+    tilawah.push({j, a, b});
+  }
+  const jam = {};
+  for (const s of ["sahur","buka"]) { const w = f.querySelector("#rm" + s).closest(".waktu"), t = jamInput(w).value.trim() ? readTime(w) : "";
+    if (t == null) return fail(`Jam ${s === "sahur" ? "sahur" : "berbuka"} belum benar, contohnya 04:15. Tekan Hapus jam kalau tidak ingat.`, jamInput(w));
+    jam[s] = t; }
+  const masjid = hadir && tempat === "masjid" ? f.masjid.value.trim() : "", samakan = (v, l) => l.find(y => kunciNama(y) === kunciNama(v)) || v;
+  const old = db.ramadhan.find(y => y.d === d);
+  const x = {id:old ? old.id : idBaru(db.ramadhan), d, puasa, alasan:puasa === "penuh" ? "" : f.alasan.value.trim(), tarawih, tempat, masjid:masjid && samakan(masjid, pernahRm("masjid")), rakaat,
+    tilawah, ctt:f.ctt.value.trim(), baru:f.querySelector("[data-rmbaru]").getAttribute("aria-checked") === "true", sahur:{t:jam.sahur, lok:nilaiPil(f, "lsahur")}, buka:{t:jam.buka, lok:nilaiPil(f, "lbuka")}};
+  return ubah(() => { db.ramadhan = db.ramadhan.filter(y => y.d !== d).concat(x); }, `Catatan Ramadhan ${dmy(d)} tersimpan`);
+}
+function ringkasRm(x) {
+  const tr = !x.tarawih ? "Tarawih –" : x.tarawih === "tidak" ? "Tidak tarawih" : `Tarawih ${x.tempat === "masjid" ? "di " + (x.masjid || "masjid") : "di rumah"}${x.rakaat ? `, ${x.rakaat} rakaat` : ""}`;
+  const tl = (x.tilawah.length ? "Tilawah " + x.tilawah.map(labelTlw).join(", ") : "Tilawah –") + (x.baru ? " · khatam baru" : "");
+  const mk = s => `${s === "sahur" ? "Sahur" : "Buka"}${x[s].t ? " " + x[s].t : ""} ${LOK_MAKAN[x[s].lok].toLowerCase()}`;
+  return {tr, tl, mk:mk("sahur") + " · " + mk("buka")};
+}
+function riwayatRm() {
+  const list = [...db.ramadhan].sort(urutRm).reverse();
+  if (!list.length) return `<p class="card mute">Belum ada catatan Ramadhan. Isi lewat bagian Catat.</p>`;
+  const P = putaranKhatam(), bulan = {};
+  let h = kartuKhatam(P.at(-1));
+  if (P.length > 1) h += `<p class="small mute catatan">${P.slice(0,-1).reverse().map(p => `Khatam ke-${p.ke}: ${persenKhatam(p.n)}% (${tglRm(p.mulai)} sampai ${tglRm(p.akhir)})`).join("<br>")}</p>`;
+  list.forEach(x => (bulan[x.d.slice(0,7)] ||= []).push(x));
+  for (const m in bulan) h += `<div class="bulan"><h2>${monthName(m)}</h2></div><div class="card list">` + bulan[m].map(x => { const r = ringkasRm(x);
+    return `<button class="hari isi num rmbaris" data-rmhari="${x.d}"><span><b>${asDate(x.d).toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"short"})}</b>
+      ${x.alasan ? `<span class="small mute">Alasan: ${esc(x.alasan)}</span>` : ""}<span class="small mute">${esc(r.tr)}</span><span class="small mute">${esc(r.tl)}</span><span class="small mute">${r.mk}</span></span>
+      <span class="k"><span class="rmpuasa ${x.puasa}">${PUASA_SINGKAT[x.puasa]}</span></span></button>`; }).join("") + `</div>`;
+  return h;
+}
+
+// ---- Pijet ----
+// Catatan: {id, d, t, nama, lokasi, rp, ket}. Seperti Rambut: t boleh "", lokasi = tempat atau tukang pijetnya, ket boleh "".
+function pernahPj(kolom, saring) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.pijet].sort(urutRs).reverse()) { const v = x[kolom]; if (!v || (saring && !saring(x)) || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+function pijetView() {
+  const list = [...db.pijet].sort(urutRs).reverse(), months = {}, sebelum = new Map(), terakhir = {};
+  [...list].reverse().forEach(x => { const k = kunciNama(x.nama); if (terakhir[k]) sebelum.set(x.id, Math.round((asDate(x.d) - asDate(terakhir[k].d))/864e5)); terakhir[k] = x; });
+  list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
+  let h = `<div class="rsatas pjt"><button class="go" data-pjadd>+ Catat pijet</button></div>`;
+  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan pijet. Tekan tombol di atas setelah pijet.</p>`;
+  for (const m in months) {
+    const xs = months[m];
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali · ${rupiah(xs.reduce((a,x) => a + x.rp, 0))}</span></div>
+     <div class="card list">` + xs.map(x => { const n = sebelum.get(x.id);
+      return `<button class="hari isi num" data-pjedit="${x.id}"><span><b>${esc(x.nama)}</b><span class="small mute">${esc(x.lokasi)}</span>
+        <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""}${n != null ? ` · ${n} hari sejak pijet sebelumnya` : ""}</span>
+        ${x.ket ? `<span class="small mute pjket">${esc(x.ket)}</span>` : ""}</span>
+        <span class="k"><span${x.rp ? "" : ` class="mute"`}>${x.rp ? rupiah(x.rp) : "Gratis"}</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+function openPijet(id) {
+  const old = db.pijet.find(x => x.id === id), e = old || {d:kalender(), t:"", nama:"", lokasi:"", rp:null, ket:""};
+  const nama = pernahPj("nama"), lokasi = pernahPj("lokasi"), biaya = e.rp == null ? "" : e.rp.toLocaleString("id-ID");
+  const daftar = (id, l) => `<datalist id="${id}">${l.map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
+  sheet.className = "pjt";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${old ? "Ubah pijet" : "Pijet"}</h2>
+   <div class="f"><label for="pjd">Hari dan tanggal</label><button type="button" id="pjd" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${jamOpsional("pjt", e.t)}
+   <div class="f"><label for="pjn">Siapa yang dipijet</label><input id="pjn" name="nama" list="pjnl" maxlength="40" autocapitalize="words" placeholder="Contoh: Saya" value="${esc(e.nama)}">${daftar("pjnl", nama)}${saranRs("nama", nama)}</div>
+   <div class="f"><label for="pjl">Lokasi / tukang pijet</label><input id="pjl" name="lokasi" list="pjll" maxlength="60" autocapitalize="words" placeholder="Contoh: Pak Darto, panggil ke rumah" value="${esc(e.lokasi)}">${daftar("pjll", lokasi)}${saranRs("lokasi", lokasi)}</div>
+   <div class="f"><label for="pjb">Biaya (Rp)</label><input id="pjb" name="biaya" class="num" inputmode="numeric" autocomplete="off" placeholder="100.000" value="${biaya}" data-prev="${biaya}">
+    <p class="small mute hint">Isi 0 kalau gratis.</p></div>
+   <div class="f"><label for="pjk">Keterangan (boleh kosong)</label><textarea id="pjk" name="ket" maxlength="200" rows="2" autocapitalize="sentences" placeholder="Contoh: Pegal punggung, pijat refleksi">${esc(e.ket)}</textarea></div>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-pjhapus>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err");
+  pasangJamOpsional(f);
+  let tgl = e.d;
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  $("#pjd").onclick = () => pickDate(tgl, k => db.pijet.some(x => x.d === k), k => { tgl = k; $("#pjd span").textContent = hariTgl(k); });
+  // Memilih nama mengisi lokasi terakhirnya, memilih lokasi mengisi biaya terakhir di sana, selama kolomnya masih kosong.
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-saran]"); if (!b) return;
+    const v = b.textContent, k = b.dataset.saran; f[k].value = v;
+    if (k === "nama" && !f.lokasi.value) f.lokasi.value = pernahPj("lokasi", x => kunciNama(x.nama) === kunciNama(v))[0] || "";
+    const lok = f.lokasi.value;
+    if (lok && !f.biaya.value) { const y = [...db.pijet].sort(urutRs).reverse().find(x => kunciNama(x.lokasi) === kunciNama(lok)); if (y) f.biaya.value = f.biaya.dataset.prev = y.rp.toLocaleString("id-ID"); } });
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const w = f.querySelector(".waktu"), t = jamInput(w).value.trim() ? readTime(w) : "";
+    if (t == null) return fail("Jamnya belum benar, contohnya 19:30. Tekan Hapus jam kalau tidak ingat.", jamInput(w));
+    const nama = f.nama.value.trim(), lokasi = f.lokasi.value.trim();
+    if (!nama) return fail("Isi siapa yang dipijet.", f.nama);
+    if (!lokasi) return fail("Isi lokasi atau nama tukang pijetnya.", f.lokasi);
+    if (!f.biaya.value.trim()) return fail("Isi biayanya. Tulis 0 kalau gratis.", f.biaya);
+    const rp = intNum(f.biaya.value), cek = [tgl, t, rp].join("|");
+    const aneh = t && tgl === kalender() && t > nowT() ? `Jam ${t} belum lewat.` : rp > 2000000 ? `Biayanya ${rupiah(rp)}.` : "";
+    if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+    const samakan = (v, l) => l.find(x => kunciNama(x) === kunciNama(v)) || v;
+    const x = {id: id || idBaru(db.pijet), d:tgl, t, nama:samakan(nama, old ? [] : pernahPj("nama")), lokasi:samakan(lokasi, old ? [] : pernahPj("lokasi")), rp, ket:f.ket.value.trim()};
+    if (ubah(() => { db.pijet = db.pijet.filter(y => y.id !== x.id).concat(x); }, `Pijet ${x.nama} tersimpan`)) sheet.close(); };
+  const del = f.querySelector("[data-pjhapus]");
+  if (del) del.onclick = () => { if (ubah(() => { db.pijet = db.pijet.filter(y => y.id !== id); }, "Catatan pijet dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- Sakit ----
+// Catatan: {id, d, nama, penyakit, tangan, minum, lokasi, rp, status, sembuh, ctt}. d = tanggal mulai sakit.
+// tangan salah satu TANGAN; lokasi selalu "" untuk "tidak". rp = biaya berobat rupiah bulat atau null.
+// status "sakit" atau "sembuh"; sembuh = tanggal sembuh (>= d) atau "" selama masih sakit.
+const TANGAN = {tidak:"Tidak berobat", obat:"Beli obat saja", dokter:"Berobat ke dokter"};
+// Lama sakit dihitung termasuk hari pertama dan hari sembuh: mulai dan sembuh di hari yang sama = 1 hari.
+const lamaSakit = (a, b) => Math.round((asDate(b) - asDate(a)) / 864e5) + 1;
+const urutSk = (a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.id - b.id;
+const tglSk = k => asDate(k).toLocaleDateString("id-ID", {weekday:"short", day:"numeric", month:"short"});
+function pernahSk(kolom) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.sakit].sort(urutSk).reverse()) { const v = x[kolom]; if (!v || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+function barisSakitView(x) {
+  const buka = x.status === "sakit", lama = lamaSakit(x.d, buka ? kalender() : x.sembuh);
+  const obat = [TANGAN[x.tangan], x.lokasi, x.minum ? "minum obat" : "tanpa obat"].filter(Boolean).join(" · ");
+  const isi = `<button class="hari isi num" data-skedit="${x.id}"><span><span><b>${esc(x.nama)}</b> · ${esc(x.penyakit)}</span>
+      <span class="small mute">${buka ? `Mulai ${tglSk(x.d)}` : x.sembuh === x.d ? tglSk(x.d) : `${tglSk(x.d)} sampai ${tglSk(x.sembuh)}`}</span>
+      <span class="small mute">${esc(obat)}${x.rp ? ` · ${rupiah(x.rp)}` : ""}</span>${x.ctt ? `<span class="small mute pjket">${esc(x.ctt)}</span>` : ""}</span>
+    <span class="k">${buka ? `<span class="small skbuka">Hari ke-</span><b class="skbuka">${lama}</b>` : `<b>${lama}</b><span class="small mute">hari</span>`}</span></button>`;
+  return buka ? `<div class="skbaris">${isi}<button type="button" class="btn kecil sksembuh" data-sksembuh="${x.id}">Sudah sembuh hari ini</button></div>` : isi;
+}
+function sakitView() {
+  const semua = [...db.sakit].sort(urutSk).reverse(), orang = pernahSk("nama"), pilih = orang.some(n => kunciNama(n) === kunciNama(view.orang || "")) ? view.orang : "";
+  const list = semua.filter(x => !pilih || kunciNama(x.nama) === kunciNama(pilih)), buka = list.filter(x => x.status === "sakit"), riwayat = list.filter(x => x.status === "sembuh"), months = {};
+  let h = `<div class="rsatas skt"><button class="go" data-skadd>+ Catat sakit</button></div>`;
+  if (!semua.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan sakit. Semoga sehat selalu. Tekan tombol di atas kalau ada yang sakit.</p>`;
+  if (orang.length > 1) h += `<div class="saran svfilter skt" role="group" aria-label="Pilih orang">${["", ...orang].map(n => `<button class="chip" data-skorang="${esc(n)}" aria-pressed="${n === pilih}">${n ? esc(n) : "Semua"}</button>`).join("")}</div>`;
+  if (buka.length) h += `<div class="bulan"><h2>Masih sakit</h2><span class="small mute num">${buka.length} orang</span></div><div class="card list skpin">${buka.map(barisSakitView).join("")}</div>`;
+  riwayat.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
+  for (const m in months) { const xs = months[m], rp = xs.reduce((a,x) => a + (x.rp || 0), 0);
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali sakit${rp ? ` · ${rupiah(rp)}` : ""}</span></div><div class="card list">${xs.map(barisSakitView).join("")}</div>`; }
+  if (!list.length) h += `<p class="card mute" style="margin-top:12px">Belum ada catatan sakit untuk ${esc(pilih)}.</p>`;
+  return h;
+}
+function sembuhHariIni(id) {
+  const x = db.sakit.find(y => y.id === id); if (!x) return;
+  const k = kalender() < x.d ? x.d : kalender();
+  ubah(() => { Object.assign(x, {status:"sembuh", sembuh:k}); }, `${x.nama} sembuh, sakit ${lamaSakit(x.d, k)} hari`);
+}
+function openSakit(id) {
+  const old = db.sakit.find(x => x.id === id), e = old || {d:kalender(), nama:pernahSk("nama").find(n => kunciNama(n) === kunciNama(view.orang || "")) || "", penyakit:"", tangan:"tidak", minum:false, lokasi:"", rp:null, status:"sakit", sembuh:"", ctt:""};
+  const nama = pernahSk("nama"), sakit = pernahSk("penyakit"), lokasi = pernahSk("lokasi"), biaya = e.rp == null ? "" : e.rp.toLocaleString("id-ID");
+  const daftar = (id, l) => `<datalist id="${id}">${l.map(v => `<option value="${esc(v)}">`).join("")}</datalist>`;
+  sheet.className = "skt";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${old ? "Ubah catatan sakit" : "Catat sakit"}</h2>
+   <div class="f"><label for="skd">Mulai sakit</label><button type="button" id="skd" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   <div class="f"><label for="skn">Siapa yang sakit</label><input id="skn" name="nama" list="sknl" maxlength="40" autocapitalize="words" placeholder="Contoh: Saya" value="${esc(e.nama)}">${daftar("sknl", nama)}${saranRs("nama", nama)}</div>
+   <div class="f"><label for="skp">Sakit apa</label><input id="skp" name="penyakit" list="skpl" maxlength="60" autocapitalize="sentences" placeholder="Contoh: Demam" value="${esc(e.penyakit)}">${daftar("skpl", sakit)}${saranRs("penyakit", sakit)}</div>
+   <div class="f"><span class="lbl">Penanganan</span>${pilihan("tangan", Object.entries(TANGAN), e.tangan, 1)}</div>
+   <div class="f"><span class="lbl">Minum obat</span>${pilihan("minum", [["ya","Ya"],["tidak","Tidak"]], e.minum ? "ya" : "tidak", 1)}</div>
+   <div data-skberobat${e.tangan === "tidak" ? " hidden" : ""}>
+    <div class="f"><label for="skl">Apotek, klinik, atau dokter (boleh kosong)</label><input id="skl" name="lokasi" list="skll" maxlength="60" autocapitalize="words" placeholder="Contoh: Apotek K-24" value="${esc(e.lokasi)}">${daftar("skll", lokasi)}${saranRs("lokasi", lokasi)}</div>
+    <div class="f"><label for="skb">Total biaya berobat (Rp, boleh kosong)</label><input id="skb" name="biaya" class="num" inputmode="numeric" autocomplete="off" placeholder="Contoh: 75.000" value="${biaya}" data-prev="${biaya}"></div></div>
+   <div class="f"><span class="lbl">Status</span>${pilihan("status", [["sakit","Masih sakit"],["sembuh","Sudah sembuh"]], e.status, 1)}</div>
+   <div class="f" data-sksembuhf${e.status === "sembuh" ? "" : " hidden"}><label for="sks">Tanggal sembuh</label><button type="button" id="sks" class="tglbtn num"><span></span>${IKON_TGL}</button><p class="small mute hint" data-sklama></p></div>
+   <div class="f"><label for="skc">Catatan (boleh kosong)</label><textarea id="skc" name="ctt" maxlength="300" rows="2" autocapitalize="sentences" placeholder="Contoh: Suhu 38,5, istirahat di rumah">${esc(e.ctt)}</textarea></div>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-skhapus>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err");
+  let tgl = e.d, sembuh = e.sembuh || (kalender() < e.d ? e.d : kalender());
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  const tampil = () => {
+    f.querySelector("[data-skberobat]").hidden = nilaiPil(f, "tangan") === "tidak";
+    const s = nilaiPil(f, "status") === "sembuh", lama = f.querySelector("[data-sklama]");
+    f.querySelector("[data-sksembuhf]").hidden = !s;
+    $("#sks span").textContent = hariTgl(sembuh);
+    lama.textContent = sembuh < tgl ? "Tanggal sembuh lebih awal dari mulai sakit." : `Lama sakit ${lamaSakit(tgl, sembuh)} hari (termasuk hari pertama dan hari sembuh).`;
+    lama.classList.toggle("bad", sembuh < tgl); lama.classList.toggle("mute", sembuh >= tgl);
+  };
+  // Kejadian "pilih" tidak naik ke atas, jadi ditangkap di fase capture.
+  f.addEventListener("pilih", ev => { if (ev.target.dataset.nama === "tangan" && ev.target.dataset.nilai === "obat") setPil(f.querySelector('[data-nama="minum"]'), "ya"); tampil(); }, true);
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-saran]"); if (b) f[b.dataset.saran].value = b.textContent; });
+  $("#skd").onclick = () => pickDate(tgl, k => db.sakit.some(x => x.d === k), k => { tgl = k; $("#skd span").textContent = hariTgl(k); tampil(); });
+  $("#sks").onclick = () => pickDate(sembuh, () => false, k => { sembuh = k; tampil(); });
+  tampil();
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const nm = f.nama.value.trim(), py = f.penyakit.value.trim(), tangan = nilaiPil(f, "tangan"), status = nilaiPil(f, "status");
+    if (!nm) return fail("Isi siapa yang sakit.", f.nama);
+    if (!py) return fail("Isi sakit apa, misalnya Demam.", f.penyakit);
+    if (tgl > kalender()) return fail("Tanggal mulai sakit belum terjadi.", $("#skd"));
+    if (status === "sembuh" && sembuh < tgl) return fail("Tanggal sembuh harus sama atau sesudah tanggal mulai sakit.", $("#sks"));
+    if (status === "sembuh" && sembuh > kalender()) return fail("Tanggal sembuh belum terjadi.", $("#sks"));
+    const rp = tangan !== "tidak" && f.biaya.value.trim() ? intNum(f.biaya.value) : null, cek = [tgl, rp].join("|");
+    if (rp > 50000000 && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(`Biayanya ${rupiah(rp)}. Kalau memang benar, tekan simpan sekali lagi.`); }
+    const samakan = (v, l) => l.find(x => kunciNama(x) === kunciNama(v)) || v, lok = tangan === "tidak" ? "" : f.lokasi.value.trim();
+    const x = {id: id || idBaru(db.sakit), d:tgl, nama:samakan(nm, old ? [] : nama), penyakit:samakan(py, old ? [] : sakit), tangan, minum:nilaiPil(f, "minum") === "ya",
+      lokasi:lok && samakan(lok, old ? [] : lokasi), rp, status, sembuh:status === "sembuh" ? sembuh : "", ctt:f.ctt.value.trim()};
+    if (ubah(() => { db.sakit = db.sakit.filter(y => y.id !== x.id).concat(x); }, status === "sembuh" ? `Catatan sakit ${x.nama} tersimpan, ${lamaSakit(x.d, x.sembuh)} hari` : `Catatan sakit ${x.nama} tersimpan. Semoga lekas sembuh`)) sheet.close(); };
+  const del = f.querySelector("[data-skhapus]");
+  if (del) del.onclick = () => { if (ubah(() => { db.sakit = db.sakit.filter(y => y.id !== id); }, "Catatan sakit dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
+// ---- Pulsa ----
+// Catatan: {id, d, t, provider, nama, rp, jenis, jadi, gb, harga}. t boleh "". nama = pemilik kartu.
+// jenis "pulsa", "paket", atau "internet" (tagihan internet rumah). jadi = pembelian ini menghasilkan kuota data: selalu true untuk paket, dan untuk pulsa kalau dijadikan paket.
+// gb = kuota dalam GB (2 desimal) kalau jadi. harga = harga paket kalau pulsa dijadikan paket; untuk paket langsung, harganya = rp.
+// Tagihan internet: nama selalu "", jadi false, gb dan harga null.
+const PROVIDER = ["Telkomsel", "XL", "Indosat"], PROVIDER_NET = ["IconNet", "Balifiber", "IndiHome"];
+const JENIS_PULSA = {pulsa:"Pulsa", paket:"Paket data", internet:"Tagihan internet"};
+const daftarProvider = jenis => jenis === "internet" ? PROVIDER_NET : PROVIDER;
+const fmtGb = n => r2(n).toLocaleString("id-ID", {maximumFractionDigits:2});
+const gbNum = t => kwhNum(t);
+// Harga data dari satu catatan: harga paket, atau jumlah bayar untuk paket langsung. null kalau tidak ada kuota.
+const hargaData = x => !x.jadi ? null : x.jenis === "paket" ? x.rp : x.harga;
+const perGb = (rp, gb) => gb > 0 ? Math.round(rp / gb) : null;
+function pernahPl(kolom) {
+  const lihat = new Set(), o = [];
+  for (const x of [...db.pulsa].sort(urutRs).reverse()) { const v = x[kolom]; if (!v || (kolom === "provider" && x.jenis === "internet") || lihat.has(kunciNama(v))) continue; lihat.add(kunciNama(v)); o.push(v); }
+  return o;
+}
+function pulsaView() {
+  const mode = view.mode === "stat" ? "stat" : "catat";
+  const seg = `<div class="seg plt lsmode">${[["catat","Catat"],["stat","Statistik"]].map(([m,l]) => `<button data-lsmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
+  return seg + (mode === "stat" ? statPulsa() : daftarPulsa());
+}
+function daftarPulsa() {
+  const list = [...db.pulsa].sort(urutRs).reverse(), months = {};
+  list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
+  let h = `<div class="rsatas plt"><button class="go" data-pladd>+ Catat pulsa atau tagihan</button></div>`;
+  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan. Tekan tombol di atas setelah isi pulsa, beli paket data, atau bayar tagihan internet.</p>`;
+  for (const m in months) {
+    const xs = months[m];
+    h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali · ${rupiah(xs.reduce((a,x) => a + x.rp, 0))}</span></div>
+     <div class="card list">` + xs.map(x => { const hd = hargaData(x), g = perGb(hd ?? 0, x.gb);
+      const jenis = x.jenis === "internet" ? "Tagihan internet" : x.jenis === "paket" ? `Paket data ${fmtGb(x.gb)} GB` : x.jadi ? `Pulsa, dijadikan paket ${fmtGb(x.gb)} GB (${rupiah(x.harga)})` : "Pulsa";
+      return `<button class="hari isi num${x.jenis === "internet" ? " plnet" : ""}" data-pledit="${x.id}"><span><span>${x.jenis === "internet" ? `<b>Tagihan internet</b> · ${esc(x.provider)}` : `<b>${esc(x.nama)}</b> · ${esc(x.provider)}`}</span>
+        <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""}</span>
+        <span class="small mute">${jenis}${g != null ? ` · <b class="good">${rupiah(g)}/GB</b>` : ""}</span></span>
+        <span class="k"><span${x.rp ? "" : ` class="mute"`}>${rupiah(x.rp)}</span></span></button>`; }).join("") + `</div>`;
+  }
+  return h;
+}
+// Ringkasan sekumpulan catatan: total bayar, total GB, dan rata-rata harga per GB = total harga data ÷ total GB (hanya catatan yang ada kuotanya).
+function ringkasPulsa(xs) {
+  const data = xs.filter(x => x.jadi), gb = data.reduce((a,x) => a + x.gb, 0), harga = data.reduce((a,x) => a + hargaData(x), 0);
+  return {n:xs.length, rp:xs.reduce((a,x) => a + x.rp, 0), gb:r2(gb), harga, perGb:perGb(harga, gb)};
+}
+function tabelPulsa(judul, kunci, xs) {
+  const grup = {};
+  xs.forEach(x => (grup[x[kunci]] ||= []).push(x));
+  const baris = Object.keys(grup).map(k => ({k, ...ringkasPulsa(grup[k])})).sort((a,b) => b.rp - a.rp);
+  return `<section class="card plstat num"><h2 style="margin:0 0 6px">${judul}</h2><table><thead><tr><th>${kunci === "provider" ? "Provider" : "Pemilik"}</th><th>Bayar</th><th>GB</th><th>Rp/GB</th></tr></thead><tbody>`
+    + baris.map(b => `<tr><td>${esc(b.k)}</td><td>${rupiah(b.rp)}</td><td>${b.gb ? fmtGb(b.gb) : "–"}</td><td>${b.perGb != null ? rupiah(b.perGb) : "–"}</td></tr>`).join("") + `</tbody></table></section>`;
+}
+function statPulsa() {
+  if (!db.pulsa.length) return `<p class="card mute">Belum ada catatan pulsa. Catat lewat bagian Catat.</p>`;
+  const tahun = [...new Set(db.pulsa.map(x => +x.d.slice(0,4)))].sort(), kini = +kalender().slice(0,4);
+  const th = tahun.includes(view.tahun) ? view.tahun : tahun.includes(kini) ? kini : tahun.at(-1), i = tahun.indexOf(th);
+  const semua = db.pulsa.filter(x => +x.d.slice(0,4) === th), xs = semua.filter(x => x.jenis !== "internet"), net = semua.filter(x => x.jenis === "internet"), r = ringkasPulsa(xs);
+  const netRp = net.reduce((a,x) => a + x.rp, 0);
+  return `<div class="tgl lsnav plt"><button data-pltahun="${tahun[i-1]}" aria-label="Tahun sebelumnya" ${i <= 0 ? "disabled" : ""}>‹</button>
+    <span class="pilih num" aria-live="polite">${th}</span>
+    <button data-pltahun="${tahun[i+1]}" aria-label="Tahun berikutnya" ${i >= tahun.length - 1 ? "disabled" : ""}>›</button></div>
+   <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Pulsa dan paket</span><b>${rupiah(r.rp)}</b></div><div><span class="mute">Isi pulsa</span><b>${r.n}<small> kali</small></b></div></div>
+    <div class="dua" style="margin-top:10px"><div><span class="mute">Total kuota</span><b>${fmtGb(r.gb)}<small> GB</small></b></div><div><span class="mute">Rata-rata per GB</span><b>${r.perGb != null ? rupiah(r.perGb) : "–"}</b></div></div>
+    ${net.length ? `<div class="dua plnetbaris" style="margin-top:10px"><div><span class="mute">Internet rumah</span><b>${rupiah(netRp)}</b></div><div><span class="mute">Tagihan</span><b>${net.length}<small> kali</small></b></div></div>` : ""}
+    <p class="small mute" style="margin:8px 0 0">Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.${r.harga !== r.rp ? ` Total harga paket data ${th}: ${rupiah(r.harga)}.` : ""}${net.length ? ` Tagihan internet tidak ikut hitungan GB dan per GB. Total semua ${th}: ${rupiah(r.rp + netRp)}.` : ""}</p></section>
+   ${xs.length ? tabelPulsa("Per provider", "provider", xs) + tabelPulsa("Per pemilik kartu", "nama", xs) : ""}`;
+}
+function openPulsa(id) {
+  const old = db.pulsa.find(x => x.id === id), e = old || {d:kalender(), t:"", provider:PROVIDER[0], nama:"", rp:null, jenis:"pulsa", jadi:false, gb:null, harga:null};
+  const nama = pernahPl("nama"), biaya = e.rp == null ? "" : e.rp.toLocaleString("id-ID"), harga = e.harga == null ? "" : e.harga.toLocaleString("id-ID"), gb = e.gb == null ? "" : fmtGb(e.gb);
+  sheet.className = "plt";
+  sheet.innerHTML = `<form autocomplete="off" novalidate><h2>${old ? "Ubah catatan" : "Catat pulsa atau tagihan"}</h2>
+   <div class="f"><span class="lbl">Jenis</span>${pilihan("jenis", Object.entries(JENIS_PULSA), e.jenis, 1)}</div>
+   <div class="f"><label for="pld">Hari dan tanggal</label><button type="button" id="pld" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+   ${jamOpsional("plt", e.t)}
+   <div class="f"><span class="lbl">Provider</span><div data-plprov></div>
+    <div data-pllain hidden style="margin-top:8px"><label for="plp">Nama provider</label><input id="plp" name="providerlain" maxlength="30" autocapitalize="words" placeholder="Contoh: by.U" value="${daftarProvider(e.jenis).includes(e.provider) ? "" : esc(e.provider)}"></div></div>
+   <div class="f" data-plnama><label for="pln">Pemilik kartu</label><input id="pln" name="nama" list="plnl" maxlength="40" autocapitalize="words" placeholder="Contoh: Saya" value="${esc(e.nama)}"><datalist id="plnl">${nama.map(v => `<option value="${esc(v)}">`).join("")}</datalist>${saranRs("nama", nama)}</div>
+   <div class="f"><label for="plb">Jumlah bayar (Rp)</label><input id="plb" name="biaya" class="num" inputmode="numeric" autocomplete="off" placeholder="100.000" value="${biaya}" data-prev="${biaya}"></div>
+   <div class="f" data-pljadi${e.jenis === "pulsa" ? "" : " hidden"}><span class="lbl">Pulsa ini dijadikan paket data?</span>${pilihan("jadi", [["ya","Ya"],["tidak","Tidak"]], e.jadi ? "ya" : "tidak", 1)}</div>
+   <div data-pldata${e.jadi ? "" : " hidden"}>
+    <div class="f"><label for="plg">Kuota (GB)</label><div class="odobox"><input id="plg" name="gb" class="num" inputmode="decimal" autocomplete="off" placeholder="Contoh: 1,5" value="${gb}" data-prev="${gb}">
+     <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button></div></div>
+    <div class="f" data-plharga><label for="plh">Harga paket (Rp)</label><input id="plh" name="hargapaket" class="num" inputmode="numeric" autocomplete="off" placeholder="25.000" value="${harga}" data-prev="${harga}"></div>
+    <p class="small mute hint plinfo" data-plinfo></p></div>
+   <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+   <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-plhapus>Hapus</button>` : ""}</div></form>`;
+  const f = sheet.querySelector("form"), err = f.querySelector(".err");
+  pasangJamOpsional(f);
+  let tgl = e.d;
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; err.scrollIntoView({block:"center"}); if (el) el.focus({preventScroll:true}); };
+  const adaData = () => nilaiPil(f, "jenis") === "paket" || nilaiPil(f, "jenis") === "pulsa" && nilaiPil(f, "jadi") === "ya";
+  // Pilihan provider ikut jenis: pulsa/paket atau internet rumah. Pilihan sebelumnya diingat per kelompok.
+  const ingat = {pulsa:e.jenis === "internet" ? PROVIDER[0] : e.provider, internet:e.jenis === "internet" ? e.provider : "IndiHome"};
+  let kelompok = "";
+  const pasangProvider = () => {
+    const jenis = nilaiPil(f, "jenis"), k = jenis === "internet" ? "internet" : "pulsa";
+    if (k === kelompok) return;
+    if (kelompok) { const p = nilaiPil(f, "provider"); ingat[kelompok] = p === "lain" ? f.providerlain.value.trim() : p; }
+    kelompok = k;
+    const l = daftarProvider(jenis), v = ingat[k], lain = !l.includes(v);
+    f.querySelector("[data-plprov]").innerHTML = pilihan("provider", [...l.map(p => [p, p]), ["lain", "Lainnya"]], lain ? "lain" : v, 1);
+    if (lain) f.providerlain.value = v;
+    f.providerlain.placeholder = k === "internet" ? "Contoh: First Media" : "Contoh: by.U";
+  };
+  const tampil = () => {
+    pasangProvider();
+    const jenis = nilaiPil(f, "jenis"), paket = jenis === "paket", net = jenis === "internet";
+    f.querySelector("[data-pllain]").hidden = nilaiPil(f, "provider") !== "lain";
+    f.querySelector("[data-plnama]").hidden = net;
+    f.querySelector("[data-pljadi]").hidden = jenis !== "pulsa";
+    f.querySelector("[data-pldata]").hidden = !adaData();
+    f.querySelector("[data-plharga]").hidden = paket;
+    const g = gbNum(f.gb.value), h = paket ? (f.biaya.value.trim() ? intNum(f.biaya.value) : null) : (f.hargapaket.value.trim() ? intNum(f.hargapaket.value) : null);
+    const info = f.querySelector("[data-plinfo]"), p = g > 0 && h != null ? perGb(h, g) : null;
+    info.innerHTML = p != null ? `Harga per GB: <b>${rupiah(p)}</b> (${rupiah(h)} ÷ ${fmtGb(g)} GB)${paket ? ", dari jumlah bayar" : ""}.` : paket ? "Harga per GB dihitung dari jumlah bayar dibagi kuota." : "Isi kuota dan harga paket untuk melihat harga per GB.";
+  };
+  // Kejadian "pilih" tidak naik ke atas, jadi ditangkap di fase capture.
+  f.addEventListener("pilih", tampil, true);
+  f.addEventListener("input", () => setTimeout(tampil));
+  f.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+    if ("saran" in b.dataset) f[b.dataset.saran].value = b.textContent;
+    if ("koma" in b.dataset) setTimeout(tampil); });
+  $("#pld").onclick = () => pickDate(tgl, k => db.pulsa.some(x => x.d === k), k => { tgl = k; $("#pld span").textContent = hariTgl(k); });
+  tampil();
+  f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
+    const w = f.querySelector(".waktu"), t = jamInput(w).value.trim() ? readTime(w) : "";
+    if (t == null) return fail("Jamnya belum benar, contohnya 19:30. Tekan Hapus jam kalau tidak ingat.", jamInput(w));
+    const pil = nilaiPil(f, "provider"), provider = pil === "lain" ? f.providerlain.value.trim() : pil, jenis = nilaiPil(f, "jenis"), net = jenis === "internet", nm = net ? "" : f.nama.value.trim(), data = adaData();
+    if (!provider) return fail("Isi nama provider.", f.providerlain);
+    if (!net && !nm) return fail("Isi pemilik kartunya.", f.nama);
+    if (!f.biaya.value.trim()) return fail(net ? "Isi jumlah tagihannya." : "Isi jumlah bayarnya.", f.biaya);
+    const rp = intNum(f.biaya.value);
+    let gb = null, harga = null;
+    if (data) {
+      gb = gbNum(f.gb.value); if (!(gb > 0)) return fail("Isi kuotanya dalam GB, misalnya 1,5.", f.gb);
+      if (gb > 10000) return fail("Kuotanya terlalu besar.", f.gb);
+      gb = r2(gb);
+      if (jenis === "pulsa") { if (!f.hargapaket.value.trim()) return fail("Isi harga paketnya.", f.hargapaket); harga = intNum(f.hargapaket.value); }
+    }
+    const cek = [tgl, t, rp, gb, harga].join("|");
+    const aneh = t && tgl === kalender() && t > nowT() ? `Jam ${t} belum lewat.` : rp > (net ? 5000000 : 1000000) ? `Jumlahnya ${rupiah(rp)}.` : jenis === "pulsa" && harga > rp ? `Harga paket (${rupiah(harga)}) lebih besar dari jumlah bayar (${rupiah(rp)}).` : "";
+    if (aneh && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail(aneh + " Kalau memang benar, tekan simpan sekali lagi."); }
+    const samakan = (v, l) => l.find(x => kunciNama(x) === kunciNama(v)) || v;
+    const x = {id: id || idBaru(db.pulsa), d:tgl, t, provider:samakan(provider, daftarProvider(jenis).concat(old ? [] : pernahPl("provider"))), nama:net ? "" : samakan(nm, old ? [] : nama), rp, jenis, jadi:data, gb, harga};
+    if (ubah(() => { db.pulsa = db.pulsa.filter(y => y.id !== x.id).concat(x); }, net ? `Tagihan internet ${x.provider} tersimpan` : `Isi pulsa ${x.nama} tersimpan`)) sheet.close(); };
+  const del = f.querySelector("[data-plhapus]");
+  if (del) del.onclick = () => { if (ubah(() => { db.pulsa = db.pulsa.filter(y => y.id !== id); }, "Catatan pulsa dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+
 // ---- Hapus semua data dan data demo ----
-const isiData = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, dan ${Object.keys(x.libur).length + Object.keys(x.luar).length} tanda libur/WFH/Dinas`;
-const adaCatatan = () => !!(Object.keys(db.days).length || db.log.length || db.fuel.length || Object.keys(db.libur).length || Object.keys(db.luar).length);
+const isiData = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, ${x.pulsa.length} isi pulsa, dan ${Object.keys(x.libur).length + Object.keys(x.luar).length} tanda libur/WFH/Dinas`;
+const adaCatatan = () => !!(Object.keys(db.days).length || db.log.length || db.fuel.length || db.listrik.length || db.rambut.length || db.servis.length || db.pam.length || db.ramadhan.length || db.pijet.length || db.sakit.length || db.pulsa.length || Object.keys(db.libur).length || Object.keys(db.luar).length);
 // Lembar konfirmasi. kata = yang harus diketik dulu, "" kalau tidak ada catatan yang bisa hilang.
 function openYakin({judul, isi, kata, tombol, warna, lanjut}) {
   sheet.className = "motor";
@@ -1583,7 +2912,7 @@ function openHapusSemua() {
   if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.jam && !db.lengkap) return toast("Belum ada data yang bisa dihapus.");
   openYakin({judul:"Hapus semua data?", kata:"HAPUS", tombol:"Hapus semua data", warna:"bahaya",
     isi:`<p style="margin:0 0 8px">Yang dihapus: <b>${isiData(db)}</b>.</p><p style="margin:0 0 16px">Pengaturan titik, bis, kendaraan, jam kerja, dan nama lengkap ikut kembali ke awal. Username dan password tetap.</p>`,
-    lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
+    lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
 }
 function openDemo() {
   const th = today().slice(0,4), rentang = `1 Januari sampai ${asDate(today()).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`, ada = adaCatatan();
@@ -1609,7 +2938,7 @@ function dataDemo(th) {
   let benih = th;
   const acak = () => { benih = benih + 0x6D2B79F5 | 0; let t = Math.imul(benih ^ benih >>> 15, 1 | benih); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const antara = (a,b) => a + Math.floor(acak()*(b - a + 1)), pilih = l => l[antara(0, l.length-1)], peluang = p => acak() < p, jam = n => p2(Math.floor(n/60) % 24) + ":" + p2(n % 60);
-  const akhir = today(), kini = kalender() === akhir ? mins(nowT()) : 1439, x = {days:{}, fuel:[], libur:{}, luar:{}, log:[]};
+  const akhir = today(), kini = kalender() === akhir ? mins(nowT()) : 1439, x = {days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], libur:{}, luar:{}, log:[]};
   // Hanya libur nasional yang tanggalnya tetap setiap tahun.
   const tandai = (tujuan, bt, jenis, ket) => { const k = th + "-" + bt; if (k <= akhir) tujuan[k] = {jenis, ket}; };
   [["01-01","Tahun Baru"],["05-01","Hari Buruh"],["06-01","Hari Pancasila"],["08-17","Hari Kemerdekaan"],["12-25","Natal"]].forEach(l => tandai(x.libur, l[0], "Libur Nasional", l[1]));
@@ -1696,6 +3025,94 @@ function dataDemo(th) {
   }
   // Selalu ada satu tugas yang terbawa ke hari ini, supaya fiturnya terlihat.
   if (kerjaAkhir && !bawa) x.log.push({id:x.log.length + 1, d:kerjaAkhir, bagian:"kerja", judul:"Rapikan laporan bulanan", detail:"Tinggal bagian ringkasan.", mulai:"", selesai:"", link:"", status:"Bring to Tomorrow"});
+  // Listrik prabayar: baca meter pagi, sore, dan malam. Isi token kalau sisanya tinggal sedikit.
+  let sisa = 64.3, lalu = null, hariKe = 0;
+  for (let k = th + "-01-01"; k <= akhir; k = shift(k,1), hariKe++) {
+    if (peluang(.05)) continue; // lupa mencatat
+    for (const [a,b,p] of [[330,400,.9],[1050,1140,.55],[1260,1350,.85]]) {
+      const t = antara(a,b), m = hariKe*1440 + t; if (!peluang(p) || (k === akhir && t > kini)) continue;
+      if (lalu != null) sisa = r2(Math.max(0, sisa - (m - lalu)/60*antara(32,58)/100));
+      lalu = m;
+      if (sisa < 5 || (sisa < 15 && peluang(.6))) { const tambah = pilih([33.5, 66.7, 100.2, 133.6]), awal = sisa; sisa = r2(sisa + tambah);
+        x.listrik.push({id:x.listrik.length + 1, d:k, t:jam(t), kwh:sisa, awal, tambah}); }
+      else x.listrik.push({id:x.listrik.length + 1, d:k, t:jam(t), kwh:sisa});
+    }
+  }
+  // Rambut: tiap orang potong setiap 3 sampai 6 minggu, biasanya di tempat yang sama.
+  [["Saya", [["Barbershop Mantap", 35000], ["Pangkas Rambut Pak Udin", 20000]], 21, 42], ["Adik", [["Pangkas Rambut Pak Udin", 20000], ["Di rumah", 0]], 28, 49]].forEach(([nama, tempat, a, b]) => {
+    for (let k = shift(th + "-01-01", antara(2,20)); k <= akhir; k = shift(k, antara(a,b))) {
+      const t = antara(9*60, 19*60), [lokasi, rp] = peluang(.8) ? tempat[0] : tempat[1];
+      if (k === akhir && t > kini) break;
+      x.rambut.push({id:x.rambut.length + 1, d:k, t:jam(Math.floor(t/15)*15), nama, lokasi, rp});
+    }
+  });
+  // Servis: tiap kira-kira 2.000 km atau 2 bulan (mobil 5.000 km atau 4 bulan), odometer diambil dari catatan bensin di hari itu.
+  KENDARAAN.forEach(v => {
+    const mobil = ikonKend(v) === "mobil", jarak = mobil ? 5000 : 2000, lama = mobil ? 120 : 60, isi = x.fuel.filter(y => y.v === v).sort((a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.odo - b.odo);
+    const tempat = mobil ? [["Bengkel Resmi", 450000], ["Bengkel Sumber Jaya", 350000]] : [["Bengkel Jaya Motor", 55000], ["AHASS Cabang Kota", 60000]];
+    let batas = isi.length ? isi[0].odo + antara(300, jarak) : Infinity, tempo = isi.length ? shift(isi[0].d, antara(10, lama)) : "", n = 0;
+    for (const y of isi) { if (y.odo < batas && y.d < tempo) continue;
+      tempo = shift(y.d, lama + antara(-10, 15));
+      const rutin = ++n % 3 === 0, [lokasi, rp] = peluang(.75) ? tempat[0] : tempat[1], t = peluang(.25) ? "" : jam(antara(8*60, 16*60) - antara(8*60, 16*60) % 15);
+      x.servis.push({id:x.servis.length + 1, d:y.d, t:y.d === akhir && t && mins(t) > kini ? "" : t, v, odo:r1(y.odo + antara(1, 9)), rp:rutin ? rp * 2 + 25000 : rp, ket:rutin ? "Service Rutin" : "Ganti Oli", lokasi:peluang(.15) ? "" : lokasi});
+      batas = y.odo + jarak + antara(-200, 300); }
+  });
+  // PAM: meter air dibaca pagi, kadang sore dan malam. Pemakaian sekitar 350-650 liter sehari.
+  let air = r2(antara(30000, 90000)/100), lalu2 = null, hariAir = 0;
+  for (let k = th + "-01-01"; k <= akhir; k = shift(k,1), hariAir++) {
+    if (peluang(.06)) continue;
+    for (const [a,b,p] of [[300,420,.9],[1020,1140,.45],[1230,1350,.55]]) {
+      const t = antara(a,b), m = hariAir*1440 + t; if (!peluang(p) || (k === akhir && t > kini)) continue;
+      if (lalu2 != null) air = r2(air + (m - lalu2)/1440*antara(35,65)/100);
+      lalu2 = m; x.pam.push({id:x.pam.length + 1, d:k, t:jam(t), m3:air});
+    }
+  }
+  // Ramadhan: 30 hari mulai 1 Ramadhan tahun itu. Tilawah sekitar satu juz sehari, kadang dua, jadi khatam pertama selesai sebelum akhir bulan.
+  const awalRm = {2025:"03-01", 2026:"02-19", 2027:"02-08", 2028:"01-28"}[th];
+  let jz = 1, baruRm = false;
+  for (let i = 0; awalRm && i < 30; i++) {
+    const k = shift(th + "-" + awalRm, i); if (k > akhir) break;
+    const puasa = i === 9 ? "uzur" : i === 16 ? "batal" : "penuh", hadir = puasa !== "uzur" && peluang(.85), masjid = hadir && peluang(.75), tilawah = [];
+    if (jz <= 30 && peluang(.9)) for (let n = peluang(.3) ? 2 : 1; n && jz <= 30; n--, jz++)
+      if (peluang(.6)) tilawah.push({j:"juz", a:jz, b:jz});
+      else { const tengah = awalJuz(jz) + 9; tilawah.push({j:"hal", a:awalJuz(jz), b:tengah}, {j:"hal", a:tengah + 1, b:akhirJuz(jz)}); }
+    if (peluang(.15)) tilawah.push({j:"surah", a:pilih([36, 67, 18]), b:0}), tilawah.at(-1).b = tilawah.at(-1).a;
+    const kerja = asDate(k).getDay() % 6 && !x.libur[k];
+    x.ramadhan.push({id:x.ramadhan.length + 1, d:k, puasa, alasan:puasa === "uzur" ? "Sakit demam" : "", tarawih:hadir ? "hadir" : "tidak", tempat:hadir ? (masjid ? "masjid" : "rumah") : "",
+      masjid:masjid ? pilih(["Masjid Al-Ikhlas", "Masjid Al-Ikhlas", "Masjid Raya Baiturrahman"]) : "", rakaat:hadir ? (masjid ? pilih([11, 23]) : pilih([8, 11])) : null, tilawah,
+      ctt:peluang(.15) ? pilih(["Setelah subuh", "Di bis", "Tadarus di masjid"]) : "", baru:baruRm,
+      sahur:{t:peluang(.6) ? jam(antara(210, 260)) : "", lok:peluang(.95) ? "rumah" : "jalan"},
+      buka:{t:peluang(.5) ? jam(antara(1085, 1100)) : "", lok:kerja && peluang(.4) ? "kantor" : peluang(.12) ? "bukber" : peluang(.08) ? "jalan" : "rumah"}});
+    baruRm = jz > 30; if (baruRm) jz = 1;
+  }
+  // Pijet: sekitar 3 sampai 6 minggu sekali, kebanyakan akhir pekan.
+  const PIJET = [["Pak Darto (panggil ke rumah)", 100000], ["Refleksi Sehat Sentosa", 150000], ["Mbok Sri", 80000]];
+  const KET_PIJET = ["Pegal punggung", "Kaki capek habis jalan jauh", "Leher kaku", "Pijat refleksi", "", "", ""];
+  for (let k = shift(th + "-01-01", antara(5, 25)); k <= akhir; k = shift(k, antara(21, 42))) {
+    const libur = asDate(k).getDay() % 6 === 0, [lokasi, rp] = peluang(.6) ? PIJET[0] : pilih(PIJET), t = peluang(.3) ? "" : jam(libur ? antara(36, 80) * 15 : antara(76, 84) * 15);
+    x.pijet.push({id:x.pijet.length + 1, d:k, t:k === akhir && t && mins(t) > kini ? "" : t, nama:peluang(.75) ? "Saya" : "Ibu", lokasi, rp, ket:pilih(KET_PIJET)});
+  }
+  // Sakit: beberapa kali setahun untuk tiga orang. Yang terakhir dimulai dua hari lalu dan masih sakit.
+  const SAKIT = [["Demam", "obat", ["Apotek K-24", 35000]], ["Batuk pilek", "obat", ["Apotek Kimia Farma", 45000]], ["Batuk pilek", "tidak"], ["Sakit gigi", "dokter", ["drg. Rina", 250000]],
+    ["Diare", "obat", ["Apotek K-24", 25000]], ["Radang tenggorokan", "dokter", ["Klinik Pratama Sehat", 120000]], ["Pusing", "tidak"]];
+  for (let k = shift(th + "-01-01", antara(10, 30)); shift(k, 6) < akhir; k = shift(k, antara(28, 60))) {
+    const [penyakit, tangan, tempat] = pilih(SAKIT), lama = antara(1, tangan === "tidak" ? 3 : 6);
+    x.sakit.push({id:x.sakit.length + 1, d:k, nama:pilih(["Saya", "Saya", "Ibu", "Adik"]), penyakit, tangan, minum:tangan !== "tidak" || peluang(.2), lokasi:tempat ? tempat[0] : "", rp:tempat ? tempat[1] : null,
+      status:"sembuh", sembuh:shift(k, lama - 1), ctt:peluang(.25) ? pilih(["Istirahat di rumah", "Izin tidak masuk kerja", "Suhu sempat 38,5"]) : ""});
+  }
+  if (shift(akhir, -2) >= th + "-01-01") x.sakit.push({id:x.sakit.length + 1, d:shift(akhir, -2), nama:"Adik", penyakit:"Batuk pilek", tangan:"obat", minum:true, lokasi:"Apotek K-24", rp:30000, status:"sakit", sembuh:"", ctt:""});
+  // Pulsa: tiap kartu diisi sekitar sebulan sekali. Saya dan Ibu memakai Telkomsel dan XL, Adik memakai by.U.
+  [["Saya", "Telkomsel"], ["Ibu", "XL"], ["Adik", "by.U"]].forEach(([nama, provider], i) => {
+    for (let k = shift(th + "-01-01", antara(1, 12) + i * 3); k <= akhir; k = shift(k, antara(25, 35))) {
+      const paket = peluang(.45), jadi = paket || peluang(.5), t = peluang(.3) ? "" : jam(antara(32, 84) * 15), gb = pilih([1.5, 3, 5, 10, 15]);
+      const rp = paket ? gb * pilih([5000, 6000, 7000]) + pilih([0, 5000]) : pilih([25000, 50000, 100000]);
+      x.pulsa.push({id:x.pulsa.length + 1, d:k, t:k === akhir && t && mins(t) > kini ? "" : t, provider, nama, rp, jenis:paket ? "paket" : "pulsa", jadi, gb:jadi ? gb : null,
+        harga:!paket && jadi ? Math.min(rp, Math.round(gb * pilih([8000, 10000, 12000]) / 1000) * 1000) : null});
+    }
+  });
+  // Tagihan internet rumah: dibayar sekitar tanggal 5 sampai 12 setiap bulan.
+  for (let b = 1; b <= 12; b++) { const k = `${th}-${p2(b)}-${p2(antara(5, 12))}`; if (k > akhir) break;
+    x.pulsa.push({id:x.pulsa.length + 1, d:k, t:"", provider:"IndiHome", nama:"", rp:385000, jenis:"internet", jadi:false, gb:null, harga:null}); }
   return x;
 }
 
@@ -1729,12 +3146,12 @@ function loginView() {
 }
 function settingView() {
   const angka = (v,n,l) => `<div><label for="${n}-${v}">${l}</label><input id="${n}-${v}" name="${v}-${n}" class="num" inputmode="decimal" autocomplete="off" value="${fmt(spek(v)[n])}"></div>`;
-  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan, logbook, dan bensin dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
+  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan, logbook, bensin, listrik, rambut, servis, PAM, Ramadhan, pijet, sakit, dan pulsa dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
     <div class="row"><button class="btn" data-backup>Export data</button><button class="btn" data-restore>Import data</button></div></section>
    <section class="card"><h2>Tambah dari file</h2><p class="mute small" style="margin:0 0 12px">Untuk memindahkan catatan lama, misalnya dari Excel. File JSON (.txt atau .json) ini menambah data, tidak menghapus yang sudah ada.</p>
-    <div class="row"><button class="btn" data-impor="bensin">Import bensin</button><button class="btn" data-impor="logbook">Import logbook</button></div>
-    <div class="row"><button class="link rata" data-contoh="bensin">Contoh file bensin</button><button class="link rata" data-contoh="logbook">Contoh file logbook</button></div></section>
-   <section class="card"><h2>Data demo</h2><p class="mute small" style="margin:0 0 12px">Catatan karangan (perjalanan, logbook, dan bensin) dari 1 Januari sampai hari ini, untuk mencoba aplikasi. Menggantikan data yang ada.</p>
+    ${[["bensin","logbook"],["listrik","rambut"],["servis","pam"],["ramadhan","pijet"],["sakit","pulsa"]].map(l => `<div class="row" style="margin-top:8px">${l.map(j => `<button class="btn" data-impor="${j}">Import ${JENIS_IMPORT[j]?.nama || j}</button>`).join("")}</div>
+    <div class="row">${l.map(j => `<button class="link rata" data-contoh="${j}">Contoh file ${JENIS_IMPORT[j]?.nama || j}</button>`).join("")}</div>`).join("")}</section>
+   <section class="card"><h2>Data demo</h2><p class="mute small" style="margin:0 0 12px">Catatan karangan (perjalanan, logbook, bensin, listrik, rambut, servis, PAM, Ramadhan, pijet, sakit, dan pulsa) dari 1 Januari sampai hari ini, untuk mencoba aplikasi. Menggantikan data yang ada.</p>
     <button class="btn" style="width:100%" data-demo>Muat data demo</button></section>
    ${jamView()}
    ${titikView()}
@@ -2039,13 +3456,18 @@ function jepret() {
 }
 
 window.handleBack = () => {
+  const splash = document.getElementById("splash");
+  if (splash && !splash.hidden && !splash.classList.contains("tutup")) {
+    try { splash.classList.add("tutup"); splash.hidden = true; } catch (e) {}
+    return true;
+  }
   if (kamDlg.open) { kamDlg.close(); return true; }
   if (kalDlg.open) { kalDlg.close(); return true; }
   if (sheet.open) { sheet.close(); return true; }
   if (!db.login) return false;
   if (view.fromHistory) { const month = shownDay.slice(0,7); shownDay = today(); auto = true; view = {tab:"history", month}; render(); return true; }
   if (["today","log"].includes(view.tab) && shownDay !== today()) { openDay(today()); return true; }
-  if (view.tab === "fuel") { view = {tab:"more"}; render(); scrollTo(0,0); return true; }
+  if (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa"].includes(view.tab)) { view = {tab:"more"}; render(); scrollTo(0,0); return true; }
   if (view.tab !== "today") { view = {tab:"today"}; openDay(today()); return true; }
   return false;
 };
@@ -2061,6 +3483,9 @@ document.addEventListener("submit", ev => {
 document.addEventListener("change", ev => { if ("bawal" in ev.target.dataset) { const v = ev.target.value; simpanBis(b => { b.awal = v; }, v ? `Rute ${v} terpilih otomatis` : "Rute tidak dipilih otomatis"); }
   if ("bulan" in ev.target.dataset) { view.month = ev.target.value; render(); scrollTo(0,0); } });
 document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.target.matches(".spek .num")) formatOdo(ev.target, ev.inputType);
+  else if (["kwh","awal","tambah","akhir","m3"].includes(ev.target.name)) formatOdo(ev.target, ev.inputType, 2);
+  else if (ev.target.name === "biaya" || ev.target.name === "hargapaket") formatOdo(ev.target, ev.inputType, 0);
+  else if (ev.target.name === "gb") formatOdo(ev.target, ev.inputType, 2);
   else if (ev.target.name === "harga" || ev.target.name === "rp") { formatOdo(ev.target, ev.inputType, 0); showLiter(ev.target.form); }
   else if (ev.target.closest(".waktu")) typeTime(ev.target, ev.inputType);
   else if (ev.target.name === "bus" && !ev.isComposing) { const el = ev.target, p = el.selectionStart, v = el.value.toUpperCase(); if (v !== el.value) { el.value = v; el.setSelectionRange(p,p); } } });
@@ -2097,6 +3522,28 @@ document.addEventListener("click", ev => {
   else if ("restore" in d) pilihFile();
   else if (d.impor) pilihFile(d.impor);
   else if (d.contoh) ekspor(`contoh-import-${d.contoh}.txt`, JSON.stringify(CONTOH[d.contoh](), null, 1));
+  else if (d.lsmode) { view.mode = d.lsmode; render(); scrollTo(0,0); }
+  else if (d.lsshift) { const k = shift(view.hari, +d.lsshift); if (k <= kalender()) { view.hari = k; render(); } }
+  else if ("lspilih" in d) pickDate(view.hari, k => db.listrik.some(x => x.d === k), k => { view.hari = k; render(); });
+  else if (d.lshari) { view.hari = d.lshari; render(); scrollTo(0,0); }
+  else if (d.lsedit) openListrik(+d.lsedit);
+  else if ("pmpilih" in d) pickDate(view.hari, k => db.pam.some(x => x.d === k), k => { view.hari = k; render(); });
+  else if (d.pmedit) openPam(+d.pmedit);
+  else if ("pjadd" in d) openPijet(0);
+  else if ("skadd" in d) openSakit(0);
+  else if (d.skedit) openSakit(+d.skedit);
+  else if (d.sksembuh) sembuhHariIni(+d.sksembuh);
+  else if ("skorang" in d) { view.orang = d.skorang; render(); }
+  else if ("pladd" in d) openPulsa(0);
+  else if (d.pledit) openPulsa(+d.pledit);
+  else if (d.pltahun) { view.tahun = +d.pltahun; render(); }
+  else if (d.pjedit) openPijet(+d.pjedit);
+  else if (d.rmhari) { view.mode = "catat"; view.hari = d.rmhari; render(); scrollTo(0,0); }
+  else if ("rsadd" in d) openRambut();
+  else if (d.rsedit) openRambut(+d.rsedit);
+  else if ("svadd" in d) openServis();
+  else if (d.svedit) openServis(+d.svedit);
+  else if ("svkend" in d) { view.kend = d.svkend; render(); }
   else if ("fadd" in d) openFuel();
   else if (d.fedit) openFuel(+d.fedit);
   else if (d.mon) { const [y,m] = view.month.split("-").map(Number), x = new Date(y, m-1 + +d.mon, 1);
@@ -2104,7 +3551,7 @@ document.addEventListener("click", ev => {
   else if (d.shift) { const k = shift(shownDay, +d.shift); if (k <= kalender()) openDay(k); }
   else if ("today" in d) openDay(today());
   else if (d.kamera) bukaKamera(d.kamera);
-  else if ("koma" in d) { const o = b.closest("form").odo; if (o.value && !o.value.includes(",")) o.value = o.dataset.prev = o.value + ","; o.focus(); o.setSelectionRange(o.value.length, o.value.length); }
+  else if ("koma" in d) { const o = b.closest(".odobox").querySelector("input"); if (o.value && !o.value.includes(",")) o.value = o.dataset.prev = o.value + ","; o.focus(); o.setSelectionRange(o.value.length, o.value.length); }
   else if (d.odo) { const f = b.closest("form"); f.odo.value = f.odo.dataset.prev = d.odo; }
   else if (d.v) { const g = b.parentNode; g.dataset.seat = g.dataset.seat === d.v ? "" : d.v;
     g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === g.dataset.seat)); }
@@ -2131,7 +3578,12 @@ function tick(resume) {
     const baru = db.days[shownDay] && db.days[shownDay].tiba && new Date().getHours() < 4;
     if (!baru || resume === true) { shownDay = n; if (db.login && ["today","log"].includes(view.tab)) render(); }
   }
-  document.querySelectorAll(".jam input").forEach(x => x.placeholder = now12());
+  document.querySelectorAll(".jam input:not([data-kosong])").forEach(x => x.placeholder = now12());
+  // Jam di form Listrik ikut berjalan selama belum diubah sendiri.
+  const lw = $("#lform .waktu[data-auto]");
+  if (lw && !document.querySelector("dialog[open]") && readTime(lw) !== nowT()) { isiJam(lw, nowT()); lw.dispatchEvent(new Event("jam")); }
+  const pw = $("#pform .waktu[data-auto]");
+  if (pw && !document.querySelector("dialog[open]") && readTime(pw) !== nowT()) { isiJam(pw, nowT()); pw.dispatchEvent(new Event("jam")); }
   if (view.tab === "dash" && nowT() !== lastDash) { lastDash = nowT(); render(); }
   const c = $("#clock"); if (c) c.textContent = nowT();
 }

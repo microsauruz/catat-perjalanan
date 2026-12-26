@@ -1,0 +1,65 @@
+{
+ "ramadhan": [
+  {
+   "tanggal": "2026-02-19",
+   "puasa": "Puasa penuh",
+   "tarawih": "hadir",
+   "tempat": "masjid",
+   "masjid": "Masjid Al-Ikhlas",
+   "rakaat": 11,
+   "tilawah": [
+    {
+     "juz": 1
+    }
+   ],
+   "sahur": {
+    "jam": "04:05",
+    "lokasi": "Di rumah"
+   },
+   "berbuka": {
+    "jam": "18:12",
+    "lokasi": "Di rumah"
+   }
+  },
+  {
+   "tanggal": "2026-02-20",
+   "puasa": "penuh",
+   "tarawih": "hadir",
+   "tempat": "rumah",
+   "rakaat": 8,
+   "tilawah": [
+    {
+     "halaman": "22-35"
+    },
+    {
+     "surah": "Al-Mulk"
+    }
+   ],
+   "catatan_tilawah": "Setelah subuh",
+   "sahur": {
+    "lokasi": "Di rumah"
+   },
+   "berbuka": {
+    "jam": "18:12",
+    "lokasi": "Kantor"
+   }
+  },
+  {
+   "tanggal": "2026-02-21",
+   "puasa": "uzur",
+   "alasan": "Sakit",
+   "tarawih": "tidak",
+   "tilawah": [
+    {
+     "surah": "Al-Kahf - Maryam"
+    }
+   ],
+   "sahur": {
+    "lokasi": "Di rumah"
+   },
+   "berbuka": {
+    "lokasi": "Bukber"
+   }
+  }
+ ]
+}
