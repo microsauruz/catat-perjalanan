@@ -3,6 +3,7 @@ package id.catatperjalanan.umum;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -150,6 +151,10 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void kabarShare(boolean ok, String pesan) {
+        web.evaluateJavascript("shareDone(" + ok + "," + JSONObject.quote(pesan == null ? "" : pesan) + ")", null);
+    }
+
     private void sendImport(Uri uri) {
         String text = null;
         try (InputStream in = getContentResolver().openInputStream(uri)) {
@@ -263,6 +268,51 @@ public class MainActivity extends Activity {
                 if (out != null) file.failWrite(out);
                 return false;
             }
+        }
+
+        /** Menulis cadangan ke cache, lalu membuka WhatsApp untuk mengirim file yang sama. */
+        @JavascriptInterface
+        public void shareWhatsApp(String name, String text) {
+            runOnUiThread(() -> {
+                try {
+                    String aman = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", "_");
+                    if (aman.isEmpty() || text == null) {
+                        kabarShare(false, "WhatsApp tidak bisa dibuka. File cadangan tidak bisa disiapkan.");
+                        return;
+                    }
+                    File dir = new File(getCacheDir(), "cadangan");
+                    if (!dir.exists() && !dir.mkdirs()) {
+                        kabarShare(false, "WhatsApp tidak bisa dibuka. File cadangan tidak bisa disiapkan.");
+                        return;
+                    }
+                    File file = new File(dir, aman);
+                    try (FileOutputStream out = new FileOutputStream(file)) {
+                        out.write(text.getBytes(StandardCharsets.UTF_8));
+                    }
+                    Uri uri = new Uri.Builder().scheme("content").authority("id.catatperjalanan.umum.cadangan").appendPath(aman).build();
+                    String[] paket = {"com.whatsapp", "com.whatsapp.w4b"};
+                    for (String p : paket) {
+                        Intent i = new Intent(Intent.ACTION_SEND);
+                        i.setType("text/plain");
+                        i.putExtra(Intent.EXTRA_STREAM, uri);
+                        i.putExtra(Intent.EXTRA_SUBJECT, aman);
+                        i.setPackage(p);
+                        i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        i.setClipData(ClipData.newRawUri(aman, uri));
+                        if (i.resolveActivity(getPackageManager()) == null) continue;
+                        try {
+                            startActivity(i);
+                            kabarShare(true, "");
+                            return;
+                        } catch (ActivityNotFoundException | SecurityException e) {
+                            // Coba paket WhatsApp berikutnya.
+                        }
+                    }
+                    kabarShare(false, "WhatsApp tidak bisa dibuka. Pastikan WhatsApp terpasang, atau pakai Export to File.");
+                } catch (IOException | RuntimeException e) {
+                    kabarShare(false, "WhatsApp tidak bisa dibuka. Pakai Export to File.");
+                }
+            });
         }
 
         @JavascriptInterface

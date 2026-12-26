@@ -3,6 +3,15 @@
 
     <!-- Satu-satunya izin: kamera, untuk membaca odometer. Tanpa izin internet, jadi semua data tetap di HP. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- WhatsApp perlu terlihat supaya cadangan bisa dikirim. Tidak ada izin internet. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
@@ -27,5 +36,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider
+            android:name=".CadanganProvider"
+            android:authorities="id.catatperjalanan.umum.cadangan"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

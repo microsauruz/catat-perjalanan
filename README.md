@@ -32,7 +32,7 @@
 
 Berangkat jam berapa? Telat berapa menit? Bulan ini lembur berapa jam? Motor harus isi bensin kapan?
 
-Jejak Langkah menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan hadits HR. Tirmidzi, lalu tertutup sendiri setelah sekitar 2 detik atau setelah diketuk. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
+Jejak Langkah menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan hadits HR. Tirmidzi, lalu tertutup sendiri setelah 3 detik atau setelah diketuk. Tampilan, hadits, dan gradasi merah putih tetap. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
 
 ```mermaid
 flowchart LR
@@ -62,9 +62,11 @@ flowchart LR
 | **Ramadhan** | Satu halaman per hari untuk puasa, tarawih, tilawah dengan progres khatam, serta sahur dan berbuka |
 | **Sakit** | Riwayat sakit keluarga: mulai, penanganan, biaya, dan lama sakit sampai sembuh |
 | **Pulsa & Internet** | Mencatat isi pulsa, paket data, dan tagihan internet rumah, dengan harga per GB dan statistik tahunan |
+| **Galon & Gas** | Mencatat beli dan pasang galon atau gas, termasuk jarak hari antar pasang barang yang sama |
+| **Tinggi & Berat Badan** | Mencatat ukur berat dan tinggi, lalu membandingkan dengan ukur sebelumnya untuk orang yang sama |
 | **Dashboard** | Membandingkan waktu untuk kantor dan keluarga |
 | **Laporan PDF** | Membuat laporan A4 untuk logbook, perjalanan, dan bensin |
-| **Data** | Cadangan, import dari Excel lewat JSON, data demo, dan hapus semua data |
+| **Data** | Cadangan lewat file atau WhatsApp, import dari Excel lewat JSON, data demo, dan hapus semua data |
 
 <details>
 <summary><b>Daftar fitur lengkap</b></summary>
@@ -170,8 +172,26 @@ flowchart LR
 - Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.
 - Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
 
+**Galon & Gas**
+- Satu menu untuk galon dan gas. Dibuka langsung di daftar, terbaru di atas, dengan tombol **+ Catat galon atau gas**.
+- Setiap catatan wajib memilih **Galon** atau **Gas**, lalu penanda **Beli**, **Pasang**, atau keduanya. Minimal salah satu.
+- Kalau beli: tanggal beli wajib. Harga dalam rupiah bulat dan lokasi beli (misalnya nama warung) boleh kosong.
+- Kalau pasang: tanggal pasang wajib.
+- Jam boleh kosong; **+ Tambah jam** dan **Hapus jam** seperti Rambut.
+- Di daftar: label Galon atau Gas, label Beli dan/atau Pasang. Untuk catatan pasang, tampil berapa hari dari pasang sebelumnya barang yang sama. Pasang pertama menulis **Belum ada pembanding**.
+- Urutan memakai tanggal pasang kalau ada, selain itu tanggal beli.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
+**Tinggi & Berat Badan**
+- Dibuka langsung di daftar, terbaru di atas, dengan tombol **+ Catat ukur badan**.
+- Siapa yang diukur wajib. Tanggal ukur wajib. Jam boleh kosong seperti Rambut.
+- Berat dalam kg, boleh 2 angka di belakang koma, tidak wajib. Tinggi dalam cm, bilangan bulat tanpa desimal, tidak wajib. Minimal salah satu harus diisi.
+- Di daftar: siapa, apa yang diukur (BB, TB, atau BB & TB), nilai yang diisi, dan dibanding ukur terakhir orang yang sama: naik, turun, atau tetap untuk tiap ukuran yang ada di kedua catatan, plus jarak harinya. Ukur pertama orang itu menulis **Belum ada pembanding**.
+- Aplikasi tidak menghitung IMT dan tidak memberi saran medis.
+- Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
+
 **Lainnya**
-- Tab kelima berisi kotak fitur tambahan. Saat ini yang bisa dipakai adalah Bensin, Listrik, PAM, Rambut, Pijet, Servis, Ramadhan, Sakit, dan Pulsa & Internet.
+- Tab kelima berisi kotak fitur tambahan, dari yang sering dipakai. Urutannya kiri ke kanan lalu baris berikutnya: Listrik, PAM, Bensin, Tinggi & Berat Badan, Pulsa & Internet, Galon & Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, Keuangan.
 - Menyusul: Keuangan.
 
 **Laporan PDF**
@@ -181,9 +201,14 @@ flowchart LR
 
 **Data**
 - Export dan import semua data dalam satu file JSON (`.txt`).
-- Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, dan Pulsa & Internet menambah data, tidak menghapus yang sudah ada. Tombolnya di Setting tetap bertuliskan **Import pulsa**.
+- Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, Pulsa & Internet, Galon & Gas, dan Tinggi & Berat Badan menambah data, tidak menghapus yang sudah ada. Tombol pulsa di Setting tetap bertuliskan **Import pulsa**. Tombol badan bertuliskan **Import tinggi & berat**.
 - Data demo dari 1 Januari sampai hari ini, untuk mencoba semua tab dan laporan.
 - Hapus semua data, dengan konfirmasi dan tombol Urungkan.
+
+**Setting**
+- **Export data** menawarkan dua pilihan: **Export to File** menyimpan file cadangan seperti sebelumnya, dan **Kirim ke WhatsApp** membagikan file cadangan yang sama. Kirim ke WhatsApp memakai aplikasi WhatsApp yang terpasang di HP. Kalau WhatsApp tidak bisa dibuka, aplikasi menampilkan pesan dan tidak gagal diam-diam.
+- **Tambah dari file** disembunyikan secara bawaan. Tekan **Tampilkan tambah dari file** untuk membuka tombol import dan contoh file, lalu **Sembunyikan tambah dari file** untuk menutupnya lagi.
+- Kartu lain di Setting tetap ada: Import data, data demo, jam kerja, titik, bis, kendaraan, nama lengkap, akun, hapus semua data, tentang aplikasi, dan keluar.
 
 </details>
 
@@ -208,7 +233,7 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan hadits HR. Tirmidzi"><br><b>Pembuka</b><br>Tertutup sendiri atau setelah diketuk</td>
+    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan hadits HR. Tirmidzi"><br><b>Pembuka</b><br>Tertutup sendiri setelah 3 detik atau setelah diketuk</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik.png" alt="Catatan listrik meter prabayar"><br><b>Listrik</b><br>Sisa kWh dan isi token</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik-statistik.png" alt="Statistik listrik dengan rata-rata harian"><br><b>Statistik listrik</b><br>Hari tercatat dan rata-rata harian</td>
   </tr>
@@ -225,6 +250,11 @@ flowchart LR
   <tr>
     <td align="center"><img src="docs/screenshots/pulsa.png" alt="Daftar pulsa, paket data, dan tagihan internet"><br><b>Pulsa &amp; Internet</b><br>Pulsa, paket data, dan tagihan internet</td>
     <td align="center"><img src="docs/screenshots/pulsa-statistik.png" alt="Statistik tahunan pulsa dan internet rumah"><br><b>Statistik pulsa</b><br>Harga per GB dan internet rumah</td>
+    <td align="center"><img src="docs/screenshots/galon.png" alt="Daftar beli dan pasang galon atau gas"><br><b>Galon &amp; Gas</b><br>Beli, pasang, dan jarak antar pasang</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/badan.png" alt="Daftar ukur tinggi dan berat badan"><br><b>Tinggi &amp; Berat Badan</b><br>Siapa, nilai, dan selisih ukur sebelumnya</td>
+    <td></td>
     <td></td>
   </tr>
 </table>
@@ -238,7 +268,7 @@ flowchart LR
     <td align="center" width="33%"><img src="docs/screenshots/bensin.png" alt="Riwayat bensin dengan km per liter dan prediksi"><br><b>Bensin</b><br>Km per liter dan prediksi isi berikutnya</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Bensin, Listrik, PAM, Keuangan, Rambut, Pijet, Servis, Ramadhan, Sakit, dan Pulsa &amp; Internet"><br><b>Lainnya</b><br>Fitur tambahan, Keuangan masih menyusul</td>
+    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Listrik, PAM, Bensin, Tinggi &amp; Berat Badan, Pulsa &amp; Internet, Galon &amp; Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, dan Keuangan"><br><b>Lainnya</b><br>Fitur tambahan, Keuangan masih menyusul</td>
     <td></td>
     <td></td>
   </tr>
@@ -269,6 +299,11 @@ flowchart LR
     <td align="center"><img src="docs/screenshots/atur-bis.png" alt="Pengaturan daftar rute dan kode bis"><br><b>Rute dan kode bis</b><br>Isi sesuai bis yang kamu naiki</td>
     <td align="center"><img src="docs/screenshots/data-demo.png" alt="Layar setelah data demo dimuat"><br><b>Data demo</b><br>Langsung lihat contoh laporannya</td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/setting-tertutup.png" alt="Setting dengan Tambah dari file tersembunyi"><br><b>Setting</b><br>Tambah dari file tersembunyi</td>
+    <td align="center"><img src="docs/screenshots/setting-terbuka.png" alt="Setting setelah Tambah dari file ditampilkan"><br><b>Tambah dari file</b><br>Bisa ditampilkan dan disembunyikan lagi</td>
+    <td align="center"><img src="docs/screenshots/setting-export.png" alt="Pilihan Export to File dan Kirim ke WhatsApp"><br><b>Export data</b><br>File atau aplikasi WhatsApp di HP</td>
+  </tr>
 </table>
 
 </details>
@@ -296,16 +331,16 @@ Kalau sudah selesai mencoba, tekan **Setting > Hapus semua data** dan mulai menc
 - Foto odometer dibaca di HP, lalu dibuang. Tidak disimpan dan tidak dikirim. Aplikasi tidak punya izin internet.
 - Login hanya pengaman ringan: password disimpan tanpa enkripsi, dan tidak ikut di file cadangan.
 - File cadangan dan laporan perjalanan memuat rutinitasmu. Pikirkan dulu sebelum membagikannya.
-- **Setting > Import data** mengganti semua data di HP, jadi lakukan **Export data** dulu.
+- **Setting > Import data** mengganti semua data di HP, jadi lakukan **Export data** dulu. **Export data** bisa disimpan sebagai file atau dikirim lewat aplikasi WhatsApp di HP.
 
 Buat cadangan secara berkala. Kalau HP hilang atau aplikasinya di-uninstall, file cadangan adalah cara pasti untuk memulihkan catatan.
 
 <details>
 <summary><b>Memindahkan catatan dari Excel</b></summary>
 
-Ubah catatanmu menjadi file JSON (`.txt` atau `.json`), lalu buka **Setting > Import bensin**, **Import logbook**, **Import listrik**, **Import PAM**, **Import rambut**, **Import pijet**, **Import servis**, **Import Ramadhan**, **Import sakit**, atau **Import pulsa**. Tombol terakhir untuk Pulsa & Internet. Aplikasi menampilkan ringkasan dulu, melewati catatan yang sudah ada, dan menyebutkan baris yang salah.
+Ubah catatanmu menjadi file JSON (`.txt` atau `.json`), lalu buka **Setting**, tekan **Tampilkan tambah dari file**, lalu **Import bensin**, **Import logbook**, **Import listrik**, **Import PAM**, **Import rambut**, **Import pijet**, **Import servis**, **Import Ramadhan**, **Import sakit**, **Import pulsa**, **Import galon & gas**, atau **Import tinggi & berat**. Tombol pulsa untuk Pulsa & Internet. Aplikasi menampilkan ringkasan dulu, melewati catatan yang sudah ada, dan menyebutkan baris yang salah.
 
-Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/contoh-import-logbook.txt), [listrik](contoh/contoh-import-listrik.txt), [PAM](contoh/contoh-import-pam.txt), [rambut](contoh/contoh-import-rambut.txt), [pijet](contoh/contoh-import-pijet.txt), [servis](contoh/contoh-import-servis.txt), [Ramadhan](contoh/contoh-import-ramadhan.txt), [sakit](contoh/contoh-import-sakit.txt), dan [Pulsa & Internet](contoh/contoh-import-pulsa.txt).
+Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/contoh-import-logbook.txt), [listrik](contoh/contoh-import-listrik.txt), [PAM](contoh/contoh-import-pam.txt), [rambut](contoh/contoh-import-rambut.txt), [pijet](contoh/contoh-import-pijet.txt), [servis](contoh/contoh-import-servis.txt), [Ramadhan](contoh/contoh-import-ramadhan.txt), [sakit](contoh/contoh-import-sakit.txt), [Pulsa & Internet](contoh/contoh-import-pulsa.txt), [Galon & Gas](contoh/contoh-import-galon.txt), dan [Tinggi & Berat Badan](contoh/contoh-import-badan.txt).
 
 | Bensin | Isi |
 |---|---|
@@ -392,6 +427,24 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 | `gb` | Wajib untuk Paket data dan Pulsa yang dijadikan paket, misalnya `10` atau `"1,5"` |
 | `harga_paket` | Wajib untuk Pulsa yang dijadikan paket |
 
+| Galon & Gas | Isi |
+|---|---|
+| `barang` | Wajib: `Galon` atau `Gas` |
+| `beli`, `pasang` | `ya` atau `tidak`. Minimal salah satu `ya` |
+| `tanggal_beli` | Wajib kalau beli |
+| `harga` | Boleh kosong. Rupiah bulat, misalnya `22000` atau `"Rp 22.000"` |
+| `lokasi` | Boleh kosong, misalnya nama warung |
+| `tanggal_pasang` | Wajib kalau pasang |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `09:15` |
+
+| Tinggi & Berat Badan | Isi |
+|---|---|
+| `tanggal` | Wajib. Tanggal ukur |
+| `jam` | Boleh kosong. Jam ditulis 24 jam, misalnya `06:30` |
+| `nama` | Wajib: siapa yang diukur |
+| `berat` | Boleh kosong. Kg, paling banyak 2 desimal, misalnya `62.5` atau `"62,5"` |
+| `tinggi` | Boleh kosong. Cm bilangan bulat, misalnya `170`. Minimal salah satu dari berat atau tinggi harus diisi |
+
 </details>
 
 <details>
@@ -438,6 +491,15 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
     { "id": 2, "d": "2026-11-08", "t": "", "provider": "IndiHome", "nama": "", "rp": 385000,
       "jenis": "internet", "jadi": false, "gb": null, "harga": null }
   ],
+  "galon": [
+    { "id": 1, "barang": "galon", "beli": true, "pasang": true, "dBeli": "2026-12-01", "dPasang": "2026-12-01",
+      "t": "09:15", "rp": 22000, "lokasi": "Warung Bu Siti" },
+    { "id": 2, "barang": "gas", "beli": false, "pasang": true, "dBeli": "", "dPasang": "2026-12-10",
+      "t": "", "rp": null, "lokasi": "" }
+  ],
+  "badan": [
+    { "id": 1, "d": "2026-12-01", "t": "", "nama": "Saya", "bb": 62.5, "tb": 170 }
+  ],
   "servis": [
     { "id": 1, "d": "2026-12-06", "t": "13:30", "v": "Motor A", "odo": 10380.4, "rp": 55000, "ket": "Ganti Oli", "lokasi": "Bengkel Jaya Motor" },
     { "id": 2, "d": "2026-12-07", "t": "", "v": "Motor A", "odo": 10410.2, "rp": 0, "ket": "Cek rem", "lokasi": "" }
@@ -460,18 +522,19 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 }
 ```
 
-`t` = jam, `odo` = odometer, `kwh` = sisa kWh di meter (setelah isi, untuk token), `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, atau sakit, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya potong rambut, pijet, servis, atau berobat, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
+`t` = jam, `odo` = odometer, `kwh` = sisa kWh di meter (setelah isi, untuk token), `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya potong rambut, pijet, servis, berobat, atau harga beli galon/gas, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
 
 </details>
 
 ## Pengembangan
 
-Tampilan dan logikanya ada di satu file HTML tanpa library. Kode Java hanya menampilkan halaman itu, menyimpan file, dan menangani export, import, serta cetak PDF.
+Tampilan dan logikanya ada di satu file HTML tanpa library. Kode Java hanya menampilkan halaman itu, menyimpan file, dan menangani export, kirim cadangan ke WhatsApp, import, serta cetak PDF.
 
 ```
 app/src/main/
 ├── assets/index.html              tampilan dan logika aplikasi
-├── java/.../MainActivity.java     WebView, penyimpanan, export, import, cetak, kamera
+├── java/.../MainActivity.java     WebView, penyimpanan, export, kirim WhatsApp, import, cetak, kamera
+├── java/.../CadanganProvider.java file cadangan sementara untuk WhatsApp
 └── res/                           ikon, warna, dan tema
 .github/workflows/build-apk.yml    build dan rilis otomatis
 contoh/                            data karangan dan contoh file import

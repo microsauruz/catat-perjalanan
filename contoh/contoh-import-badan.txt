@@ -1,0 +1,25 @@
+{
+ "badan": [
+  {
+   "tanggal": "2026-11-01",
+   "jam": "06:30",
+   "nama": "Saya",
+   "berat": "62,5",
+   "tinggi": 170
+  },
+  {
+   "tanggal": "2026-12-01",
+   "jam": "",
+   "nama": "Saya",
+   "berat": 63,
+   "tinggi": 170
+  },
+  {
+   "tanggal": "2026-12-15",
+   "jam": "07:00",
+   "nama": "Ibu",
+   "berat": "58,25",
+   "tinggi": ""
+  }
+ ]
+}

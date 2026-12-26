@@ -1,0 +1,37 @@
+{
+ "galon": [
+  {
+   "barang": "Galon",
+   "beli": "ya",
+   "pasang": "ya",
+   "tanggal_beli": "2026-12-01",
+   "tanggal_pasang": "2026-12-01",
+   "jam": "09:15",
+   "harga": 22000,
+   "lokasi": "Warung Bu Siti"
+  },
+  {
+   "barang": "Gas",
+   "beli": "ya",
+   "pasang": "tidak",
+   "tanggal_beli": "2026-12-08",
+   "jam": "",
+   "harga": "Rp 25.000",
+   "lokasi": "Pangkalan Pak RT"
+  },
+  {
+   "barang": "Gas",
+   "beli": "tidak",
+   "pasang": "ya",
+   "tanggal_pasang": "2026-12-10",
+   "jam": "18:40"
+  },
+  {
+   "barang": "Galon",
+   "beli": "tidak",
+   "pasang": "ya",
+   "tanggal_pasang": "2026-12-18",
+   "jam": ""
+  }
+ ]
+}
