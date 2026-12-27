@@ -233,11 +233,18 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .saran{display:flex;flex-wrap:wrap;gap:0 8px}.saran .chip{font-weight:500}
 .rsatas{margin-bottom:6px}.rsatas .go{min-height:56px;font-size:19px}
 .svfilter .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
-.rmd{--c:#0f7d70}.pjt{--c:#a23d6c}.skt{--c:#b4532a}.plt{--c:#2f6f8f}.gln{--c:#0e7490}.bdn{--c:#5b4b8a}
+.rmd{--c:#0f7d70}.pjt{--c:#a23d6c}.skt{--c:#b4532a}.plt{--c:#2f6f8f}.gln{--c:#0e7490}.bdn{--c:#5b4b8a}.uang{--c:#1c7a4a}
+.ugmode{grid-template-columns:1fr 1fr}.ugkec{width:14px;height:14px;flex:none;color:#8a4b00;margin-left:6px;vertical-align:-2px}
+.uglist{max-height:52vh;overflow:auto}.ugcek{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ugcek:first-child{border-top:0}
+.ugcek input{margin-top:4px;width:20px;height:20px;flex:none}.ugorang{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ugorang button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);font-weight:600}
+.ugorang button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ugorangi{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.ugorangi div{display:flex;justify-content:space-between;gap:8px}
 .tandai{display:flex;gap:8px}.tandai button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-weight:600}
 .tandai button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .plstat table{width:100%;border-collapse:collapse;font-size:14px}.plstat th,.plstat td{padding:6px 0;text-align:right;border-top:1px solid var(--line)}.plstat th:first-child,.plstat td:first-child{text-align:left}.plstat thead th{border-top:0;font-weight:500;color:var(--mute);font-size:13px}.plstat td:first-child{overflow-wrap:anywhere}
 .plinfo b{color:var(--ink)}.hari.plnet{border-left:5px solid var(--c);padding-left:11px}.plnetbaris{border-top:1px solid var(--line);padding-top:10px}
+.lsringkas .plrp,.lsringkas .ugrp{font-size:20px;white-space:nowrap;letter-spacing:-.02em}
 .skbaris{border-top:1px solid var(--line)}.skbaris:first-child{border-top:0}.sksembuh{display:block;width:calc(100% - 32px);margin:0 16px 14px;color:var(--good);border-color:var(--good);font-weight:700}
 .skpin{border-left:5px solid var(--c)}.skbuka{color:var(--c)}b.skbuka{font-size:20px}
 .rmsek{border:0;border-top:1px solid var(--line);margin:4px 0 14px;padding:12px 0 0;min-width:0}.rmsek legend{font-weight:700;font-size:17px;padding:0 8px 0 0}
@@ -281,7 +288,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
   <path d="M0 122C60 92 130 128 200 124S330 74 390 106V200H0z" fill="#fff"/>
  </svg>
  <div class="lambang"><img src="ikon.png" alt="" width="92" height="92"></div>
- <div class="kartu"><p>Catet Aja! Biar tidak terlewat.</p></div>
+ <div class="kartu"><p>Catet Aja! dulu, Biar tidak terlewat.</p></div>
  <p class="ketuk">Ketuk untuk lanjut</p>
 </div>
 <script>
@@ -316,7 +323,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 </nav>
 <dialog id="sheet"></dialog>
 <dialog id="kalDlg"></dialog>
-<dialog id="kamDlg" aria-label="Baca odometer"></dialog>
+<dialog id="kamDlg" aria-label="Baca angka dari foto"></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
 "use strict";
@@ -465,6 +472,8 @@ db.sakit = db.sakit || []; // riwayat sakit
 db.pulsa = db.pulsa || [];
 db.galon = db.galon || []; // beli dan pasang galon atau gas
 db.badan = db.badan || []; // ukur tinggi dan berat badan
+db.uang = db.uang || []; // pengeluaran harian
+db.orangUang = Array.isArray(db.orangUang) ? db.orangUang.filter(x => typeof x === "string" && x.trim()).map(x => x.trim().slice(0,30)).slice(0,2) : [];
 // Versi sebelumnya hanya menyimpan keterangan, tanpa jenis.
 const normalLibur = x => typeof x === "string" ? {jenis:JENIS_LIBUR[0], ket:x} : x;
 for (const k in db.libur) db.libur[k] = normalLibur(db.libur[k]);
@@ -768,14 +777,15 @@ function stats(k) {
 }
 function render() {
   document.querySelectorAll("nav button").forEach(b =>
-    b.dataset.tab === (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa","galon","badan"].includes(view.tab) ? "more" : view.tab) ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+    b.dataset.tab === (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa","galon","badan","uang"].includes(view.tab) ? "more" : view.tab) ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
   const warn = broken ? `<p class="err card">Data lama tidak bisa dibaca, jadi penyimpanan dimatikan supaya data itu tidak tertimpa. Jangan uninstall aplikasinya.</p>` : "";
   $("nav").hidden = !db.login;
   $("#top").innerHTML = header();
-  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "listrik" ? listrikView() : view.tab === "rambut" ? rambutView() : view.tab === "servis" ? servisView() : view.tab === "pam" ? pamView() : view.tab === "ramadhan" ? ramadhanView() : view.tab === "pijet" ? pijetView() : view.tab === "sakit" ? sakitView() : view.tab === "pulsa" ? pulsaView() : view.tab === "galon" ? galonView() : view.tab === "badan" ? badanView() : view.tab === "more" ? moreView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "log" ? logView() : view.tab === "dash" ? dashView() : historyView());
+  $("#app").innerHTML = warn + (!db.login ? loginView() : view.tab === "fuel" ? fuelView() : view.tab === "listrik" ? listrikView() : view.tab === "rambut" ? rambutView() : view.tab === "servis" ? servisView() : view.tab === "pam" ? pamView() : view.tab === "ramadhan" ? ramadhanView() : view.tab === "pijet" ? pijetView() : view.tab === "sakit" ? sakitView() : view.tab === "pulsa" ? pulsaView() : view.tab === "galon" ? galonView() : view.tab === "badan" ? badanView() : view.tab === "uang" ? uangView() : view.tab === "more" ? moreView() : view.tab === "setting" ? settingView() : view.tab === "today" ? todayView() : view.tab === "log" ? logView() : view.tab === "dash" ? dashView() : historyView());
   if (db.login && view.tab === "listrik") pasangListrik();
   if (db.login && view.tab === "pam") pasangPam();
   if (db.login && view.tab === "ramadhan") pasangRm();
+  if (db.login && view.tab === "uang") pasangUang();
 }
 // Peta perjalanan di header, dari rumah sampai rumah lagi. [ikon bawaan, id titik]
 // Titik yang disembunyikan tidak digambar, dan ikon yang diganti pengguna ikut dipakai.
@@ -816,6 +826,7 @@ function header() {
   if (view.tab === "pulsa") return judul("Pulsa & Internet", 1, "more");
   if (view.tab === "galon") return judul("Galon & Gas", 1, "more");
   if (view.tab === "badan") return judul("Tinggi & Berat Badan", 1, "more");
+  if (view.tab === "uang") return judul("Keuangan", 1, "more");
   if (view.tab === "more") return judul("Lainnya", 1);
   if (view.tab === "history") return judul("Riwayat", 1);
   if (view.tab === "dash") {
@@ -1088,7 +1099,7 @@ function parseDmy(t) {
   return shift(k,0) === k ? k : null; // menolak 31-02-2026
 }
 // ---- Export dan import JSON ----
-function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, listrik:db.listrik, meterListrik:db.meterListrik, sesiListrik:db.sesiListrik, rambut:db.rambut, servis:db.servis, pam:db.pam, ramadhan:db.ramadhan, pijet:db.pijet, sakit:db.sakit, pulsa:db.pulsa, galon:db.galon, badan:db.badan, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
+function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, listrik:db.listrik, meterListrik:db.meterListrik, sesiListrik:db.sesiListrik, rambut:db.rambut, servis:db.servis, pam:db.pam, ramadhan:db.ramadhan, pijet:db.pijet, sakit:db.sakit, pulsa:db.pulsa, galon:db.galon, badan:db.badan, uang:db.uang, orangUang:db.orangUang, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
 // Isi file diperiksa dan disusun ulang, supaya file rusak atau salah tidak merusak catatan.
 function bacaBackup(text) {
   const src = JSON.parse(text.replace(/^\ufeff/, ""));
@@ -1202,6 +1213,16 @@ function bacaBackup(text) {
       && (bb == null || num(bb) && bb > 0 && r2(bb) === bb && bb <= 500) && (tb == null || Number.isInteger(tb) && tb >= 1 && tb <= 300)
       && Number.isSafeInteger(x.id) && x.id > 0 && !idBd.has(x.id));
     idBd.add(x.id); return {id:x.id, d:x.d, t:x.t || "", nama:x.nama.trim(), bb, tb}; });
+  // Cadangan lama tanpa Keuangan tetap jalan.
+  cek(src.uang == null || Array.isArray(src.uang));
+  const idUg = new Set(), uang = (src.uang || []).map(x => {
+    cek(x && tgl(x.d) && teks(x.apa, 80) && x.apa.trim() && Number.isSafeInteger(x.rp) && x.rp >= 0 && Number.isSafeInteger(x.id) && x.id > 0 && !idUg.has(x.id));
+    idUg.add(x.id); const y = {id:x.id, d:x.d, apa:x.apa.trim().slice(0,80), rp:x.rp};
+    if (x.orang != null) { cek(typeof x.orang === "string"); y.orang = x.orang.trim().slice(0,30); }
+    if (x.kecuali === true) y.kecuali = true;
+    return y; });
+  let orangUang = [];
+  if (src.orangUang != null) { cek(Array.isArray(src.orangUang) && src.orangUang.length <= 2 && src.orangUang.every(x => typeof x === "string" && x.trim())); orangUang = src.orangUang.map(x => x.trim().slice(0,30)); }
   let ttk;
   for (const s of STEPS) { const x = src.titik && src.titik[s.id]; if (!x) continue; const y = {};
     if (x.nama != null) { cek(typeof x.nama === "string" && x.nama.trim()); y.nama = x.nama.trim().slice(0,40); }
@@ -1221,7 +1242,7 @@ function bacaBackup(text) {
   let meterListrik, sesiListrik;
   if (src.meterListrik != null) { cek(src.meterListrik === "prabayar" || src.meterListrik === "pascabayar"); meterListrik = src.meterListrik; }
   if (src.sesiListrik != null) { cek(Number.isSafeInteger(src.sesiListrik) && src.sesiListrik > 0); sesiListrik = src.sesiListrik; }
-  return {days, fuel, listrik, meterListrik, sesiListrik, rambut, servis, pam, ramadhan, pijet, sakit, pulsa, galon, badan, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
+  return {days, fuel, listrik, meterListrik, sesiListrik, rambut, servis, pam, ramadhan, pijet, sakit, pulsa, galon, badan, uang, orangUang, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
 }
 // ---- Import bensin dan logbook: menambah, tidak mengganti ----
 // Nama kolomnya sengaja mudah ditulis dari Excel. File cadangan lengkap juga bisa dipakai.
@@ -1531,14 +1552,14 @@ window.importDone = text => {
   if (mode && text != null) return importTambah(mode, text);
   if (text == null) return toast("File tidak bisa dibaca.");
   let x; try { x = bacaBackup(text); } catch (e) { return toast("Ini bukan file cadangan yang benar. Data di HP tidak berubah."); }
-  const isi = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, ${x.pulsa.length} isi pulsa, ${x.galon.length} catatan galon & gas, dan ${x.badan.length} ukur badan`;
+  const isi = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, ${x.pulsa.length} isi pulsa, ${x.galon.length} catatan galon & gas, ${x.badan.length} ukur badan, dan ${(x.uang || []).length} pengeluaran`;
   sheet.className = "motor";
   sheet.innerHTML = `<form><h2>Ganti semua data?</h2><p style="margin:0 0 8px">File cadangan: <b>${isi(x)}</b>.</p>
     <p style="margin:0 0 16px">Data di HP sekarang: <b>${broken ? "tidak bisa dibaca" : isi(db)}</b>. Semuanya akan diganti dengan isi file.</p>
     <button class="go">Ganti dengan cadangan</button><div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
   sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); sheet.close();
     const rusak = broken; broken = false;
-    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.listrik = x.listrik; if (x.meterListrik) db.meterListrik = x.meterListrik; else delete db.meterListrik; if (x.sesiListrik) db.sesiListrik = x.sesiListrik; else delete db.sesiListrik; db.rambut = x.rambut; db.servis = x.servis; db.pam = x.pam; db.ramadhan = x.ramadhan; db.pijet = x.pijet; db.sakit = x.sakit; db.pulsa = x.pulsa; db.galon = x.galon; db.badan = x.badan; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
+    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.listrik = x.listrik; if (x.meterListrik) db.meterListrik = x.meterListrik; else delete db.meterListrik; if (x.sesiListrik) db.sesiListrik = x.sesiListrik; else delete db.sesiListrik; db.rambut = x.rambut; db.servis = x.servis; db.pam = x.pam; db.ramadhan = x.ramadhan; db.pijet = x.pijet; db.sakit = x.sakit; db.pulsa = x.pulsa; db.galon = x.galon; db.badan = x.badan; db.uang = x.uang || []; db.orangUang = x.orangUang || []; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
   sheet.showModal();
 };
 function pilihFile(mode = "") {
@@ -1654,6 +1675,7 @@ const JENIS_LAP = {
   jalan: {judul:"Ekspor perjalanan", warna:"motor", label:"Bulan", daftar:() => Object.keys(db.days).map(k => k.slice(0,7)), kini:() => view.month || kalender().slice(0,7), nama:monthName,
     gaya:[["ringkas","Ringkas"],["harian","Harian"]], buat:(b, g) => ["Riwayat perjalanan " + monthName(b) + (g === "harian" ? " harian" : ""), lapJalan(b, g)]},
   bensin: {judul:"Ekspor bensin", warna:"motor", label:"Tahun", daftar:() => db.fuel.map(x => x.d.slice(0,4)), kini:() => kalender().slice(0,4), nama:t => t, buat:t => ["Riwayat bensin " + t, lapBensin(t)]},
+  uang: {judul:"Ekspor keuangan", warna:"motor", label:"Bulan", daftar:() => db.uang.map(x => x.d.slice(0,7)), kini:() => (view.bulanUang || kalender().slice(0,7)), nama:monthName, buat:b => ["Keuangan " + monthName(b), lapUang(b)]},
 };
 const daftarLap = j => [...new Set(JENIS_LAP[j].daftar())].sort().reverse();
 const tombolLap = j => `<button class="btn kecil" data-ekspor="${j}" ${daftarLap(j).length ? "" : "disabled style='opacity:.5'"}>Ekspor PDF</button>`;
@@ -1955,11 +1977,170 @@ function ubah(fn, msg) {
   toast(msg, () => { db = JSON.parse(old); save(); render(); });
   return true;
 }
+// ---- Keuangan: catat pengeluaran harian ----
+const orangUang = () => (db.orangUang || []).filter(Boolean);
+const duaOrang = () => orangUang().length > 1;
+const IKON_KECUALI = `<svg class="ugkec" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8h6" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const urutUang = (a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.id - b.id;
+function geserBulanUang(m, n) { const [y, mo] = m.split("-").map(Number), d = new Date(y, mo - 1 + n, 1); return d.getFullYear() + "-" + p2(d.getMonth() + 1); }
+function akhirBulanUang(bln) {
+  const kini = kalender();
+  if (bln === kini.slice(0,7)) return kini;
+  const [y,m] = bln.split("-").map(Number);
+  return bln + "-" + p2(new Date(y, m, 0).getDate());
+}
+function rekapUang(bln) {
+  const awal = bln + "-01", akhir = akhirBulanUang(bln), hari = +akhir.slice(8);
+  const xs = db.uang.filter(x => x.d >= awal && x.d <= akhir);
+  const total = xs.reduce((s,x) => s + x.rp, 0), kecuali = xs.filter(x => x.kecuali).reduce((s,x) => s + x.rp, 0);
+  const orang = orangUang().map(nama => {
+    const milik = xs.filter(x => x.orang === nama), bruto = milik.reduce((s,x) => s + x.rp, 0), kec = milik.filter(x => x.kecuali).reduce((s,x) => s + x.rp, 0);
+    return {nama, bruto, kecuali:kec, netto:bruto - kec};
+  });
+  return {awal, akhir, hari, xs, total, kecuali, netto:total - kecuali, harian:hari ? Math.round(total / hari) : 0, orang};
+}
+function itemUang(x) {
+  const orang = x.orang ? `<span class="small mute">${esc(x.orang)}</span>` : "";
+  return `<button class="hari isi num" data-ugedit="${x.id}"><span><b>${esc(x.apa)}</b>${x.kecuali ? IKON_KECUALI : ""}${orang}</span><span class="k"><b>${rupiah(x.rp)}</b></span></button>`;
+}
+function daftarHariUang(k) {
+  const xs = db.uang.filter(x => x.d === k).sort(urutUang);
+  if (!xs.length) return `<p class="mute catatan" style="margin-top:16px">Belum ada pengeluaran pada ${hariTgl(k)}.</p>`;
+  const total = xs.reduce((s,x) => s + x.rp, 0);
+  return `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${xs.length} catatan · ${rupiah(total)}</span></div>
+    <div class="card list">${xs.map(itemUang).join("")}</div>`;
+}
+function navHariUang(k) {
+  return `<div class="tgl lsnav"><button data-ugshift="-1" aria-label="Hari sebelumnya">‹</button>
+    <button class="pilih" data-ugpilih aria-label="${longDate(k)}, ganti tanggal">${longDate(k)}</button>
+    <button data-ugshift="1" aria-label="Hari berikutnya" ${k >= kalender() ? "disabled" : ""}>›</button></div>`;
+}
+function navBulanUang(bln) {
+  return `<div class="tgl lsnav"><button data-ugbulan="-1" aria-label="Bulan sebelumnya">‹</button>
+    <button class="pilih" disabled>${monthName(bln)}</button>
+    <button data-ugbulan="1" aria-label="Bulan berikutnya" ${bln >= kalender().slice(0,7) ? "disabled" : ""}>›</button></div>`;
+}
+function formUang(e) {
+  const orang = orangUang(), pilih = e.orang && orang.includes(e.orang) ? e.orang : (orang.length === 1 ? orang[0] : "");
+  const tombol = duaOrang() ? `<div class="f"><span class="lbl">Siapa yang mengeluarkan</span><div class="ugorang" data-nilai="${esc(pilih)}">${orang.map(n => `<button type="button" data-ugorang="${esc(n)}" aria-pressed="${n === pilih}">${esc(n)}</button>`).join("")}</div></div>` : "";
+  const rp = e.rp == null ? "" : e.rp.toLocaleString("id-ID");
+  return `<div class="f"><label for="ugd">Tanggal</label><button type="button" id="ugd" class="tglbtn num"><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
+    <div class="f"><label for="uga">Pengeluaran tentang apa</label><input id="uga" name="apa" maxlength="80" autocomplete="off" placeholder="Contoh: belanja dapur" value="${esc(e.apa || "")}"></div>
+    <div class="f"><label for="ugr">Berapa rupiah</label><input id="ugr" name="uangrp" class="num" inputmode="numeric" autocomplete="off" placeholder="25.000" value="${rp}" data-prev="${rp}"></div>
+    ${tombol}`;
+}
+function uangView() {
+  const mode = view.mode || "catat", k = view.hari || (view.hari = kalender()), bln = view.bulanUang || (view.bulanUang = kalender().slice(0,7));
+  const seg = `<div class="seg uang lsmode ugmode">${[["catat","Catat"],["riwayat","Riwayat"],["dash","Dashboard"],["kecuali","Pengecualian"]].map(([m,l]) => `<button data-ugmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
+  if (mode === "riwayat") return seg + riwayatUang();
+  if (mode === "dash") return seg + dashUang(bln);
+  if (mode === "kecuali") return seg + kecualiUang(bln);
+  return seg + navHariUang(k) + `<form id="uform" class="card now uang" novalidate autocomplete="off" data-d="${k}">
+    <div class="judul"><span class="bulat">${gambar("dompet")}</span><h2>Catat pengeluaran</h2></div>
+    ${formUang({d:k, apa:"", rp:null, orang:""})}<p class="err" role="alert" hidden></p><button class="go">Simpan</button></form>
+    <div id="ugdaftar">${daftarHariUang(k)}</div>`;
+}
+function riwayatUang() {
+  const list = [...db.uang].sort(urutUang).reverse(), hari = {};
+  list.forEach(x => (hari[x.d] ||= []).push(x));
+  let h = `<div class="atas">${tombolLap("uang")}</div>`;
+  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada pengeluaran. Catat dari bagian Catat.</p>`;
+  for (const k of Object.keys(hari).sort().reverse()) {
+    const xs = hari[k], total = xs.reduce((s,x) => s + x.rp, 0);
+    h += `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${rupiah(total)}</span></div><div class="card list">${xs.map(itemUang).join("")}</div>`;
+  }
+  return h;
+}
+function dashUang(bln) {
+  const r = rekapUang(bln), periode = bln === kalender().slice(0,7) ? `1 sampai ${asDate(r.akhir).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}` : monthName(bln);
+  let h = navBulanUang(bln) + `<div class="atas">${tombolLap("uang")}</div>
+    <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Total pengeluaran</span><b class="ugrp">${rupiah(r.total)}</b></div>
+      <div><span class="mute">Konsumsi harian</span><b class="ugrp">${rupiah(r.harian)}</b></div></div>
+      <p class="small mute" style="margin:8px 0 0">${periode}. Total dibagi ${r.hari} hari.</p></section>`;
+  if (duaOrang()) h += `<section class="card">${r.orang.map(o => `<div class="ugorangi"><b>${esc(o.nama)}</b>
+      <div><span class="mute">Pengeluaran bruto</span><b class="num">${rupiah(o.bruto)}</b></div>
+      <div><span class="mute">Pengecualian ${esc(o.nama)}</span><b class="num">${rupiah(o.kecuali)}</b></div>
+      <div><span class="mute">Pengeluaran netto</span><b class="num">${rupiah(o.netto)}</b></div></div>`).join("")}</section>`;
+  else h += `<section class="card"><div class="ugorangi"><div><span class="mute">Pengeluaran Bruto</span><b class="num">${rupiah(r.total)}</b></div>
+      <div><span class="mute">Pengecualian</span><b class="num">${rupiah(r.kecuali)}</b></div>
+      <div><span class="mute">Pengeluaran Netto</span><b class="num">${rupiah(r.netto)}</b></div></div></section>`;
+  if (!r.xs.length) h += `<p class="card mute">Belum ada pengeluaran di bulan ini.</p>`;
+  return h;
+}
+function kecualiUang(bln) {
+  const awal = bln + "-01", akhir = akhirBulanUang(bln);
+  const xs = db.uang.filter(x => x.d >= awal && x.d <= akhir).sort(urutUang).reverse();
+  let h = navBulanUang(bln) + `<p class="mute small" style="margin:0 0 12px">Centang pengeluaran yang tidak dihitung di pengeluaran netto, lalu simpan.</p>`;
+  if (!xs.length) return h + `<p class="card mute">Belum ada catatan di bulan ini.</p>`;
+  return h + `<form id="ugkecuali" class="card uang" novalidate><div class="uglist">${xs.map(x => `<label class="ugcek"><input type="checkbox" name="kec" value="${x.id}"${x.kecuali ? " checked" : ""}>
+      <span><b>${esc(x.apa)}</b>${x.orang ? `<span class="small mute"> · ${esc(x.orang)}</span>` : ""}<span class="small mute num" style="display:block">${hariTgl(x.d)} · ${rupiah(x.rp)}</span></span></label>`).join("")}</div>
+    <button class="go" style="margin-top:12px">Simpan</button></form>`;
+}
+function simpanUang(f, id) {
+  const err = f.querySelector(".err"), fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus({preventScroll:true}); };
+  err.hidden = true;
+  const apa = f.apa.value.trim(), rp = intNum(f.uangrp.value), orangList = orangUang();
+  let tgl = f.dataset.d || kalender();
+  if (!apa) return fail("Isi pengeluaran tentang apa.", f.apa);
+  if (!(rp > 0)) return fail("Isi jumlah rupiah lebih dari 0.", f.uangrp);
+  let orang = "";
+  if (orangList.length === 1) orang = orangList[0];
+  else if (orangList.length > 1) {
+    orang = f.querySelector(".ugorang")?.dataset.nilai || "";
+    if (!orangList.includes(orang)) return fail("Pilih siapa yang mengeluarkan uang.");
+  }
+  const old = id ? db.uang.find(x => x.id === id) : null;
+  const x = {id: id || idBaru(db.uang), d:tgl, apa, rp};
+  if (orang) x.orang = orang;
+  if (old && old.kecuali) x.kecuali = true;
+  return ubah(() => { db.uang = db.uang.filter(y => y.id !== x.id).concat(x); view.hari = tgl; }, "Pengeluaran tersimpan");
+}
+function pasangUang() {
+  const f = $("#uform"); if (f) {
+    let tgl = f.dataset.d;
+    $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; tgl = k; f.dataset.d = k; view.hari = k; $("#ugd span").textContent = hariTgl(k); $("#ugdaftar").innerHTML = daftarHariUang(k); });
+    f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    f.onsubmit = ev => { ev.preventDefault(); simpanUang(f, 0); };
+  }
+  const k = $("#ugkecuali"); if (k) k.onsubmit = ev => {
+    ev.preventDefault();
+    const pilih = new Set([...k.querySelectorAll("input[name=kec]:checked")].map(x => +x.value));
+    const bln = view.bulanUang || kalender().slice(0,7), awal = bln + "-01", akhir = akhirBulanUang(bln);
+    ubah(() => { db.uang.forEach(x => { if (x.d < awal || x.d > akhir) return; if (pilih.has(x.id)) x.kecuali = true; else delete x.kecuali; }); }, "Pengecualian tersimpan");
+  };
+}
+function openUang(id) {
+  const old = db.uang.find(x => x.id === id); if (!old) return;
+  sheet.className = "uang";
+  sheet.innerHTML = `<form autocomplete="off" novalidate data-d="${old.d}"><h2>Ubah pengeluaran</h2>${formUang(old)}
+    <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link danger" data-ughapus>Hapus</button></div></form>`;
+  const f = sheet.querySelector("form");
+  let tgl = old.d;
+  $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; tgl = k; f.dataset.d = k; $("#ugd span").textContent = hariTgl(k); });
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  f.onsubmit = ev => { ev.preventDefault(); if (simpanUang(f, id)) sheet.close(); };
+  f.querySelector("[data-ughapus]").onclick = () => { if (ubah(() => { db.uang = db.uang.filter(y => y.id !== id); }, "Pengeluaran dihapus")) sheet.close(); };
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+function lapUang(bln) {
+  const r = rekapUang(bln), nm = monthName(bln);
+  const periode = `1 ${asDate(r.awal).toLocaleDateString("id-ID",{month:"long",year:"numeric"})} sampai ${asDate(r.akhir).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`;
+  const angka = [[rupiah(r.total), "total pengeluaran"], [rupiah(r.harian), "konsumsi harian"], [r.xs.length + " catatan", "jumlah catatan"]];
+  let isi = kepalaLap("Keuangan", nm, periode, angka);
+  if (duaOrang()) isi += `<h2 class="kd">Per orang</h2>` + r.orang.map(o => `<div class="br"><b>${esc(o.nama)}</b> · bruto ${rupiah(o.bruto)} · pengecualian ${esc(o.nama)} ${rupiah(o.kecuali)} · netto ${rupiah(o.netto)}</div>`).join("");
+  const hari = {};
+  [...r.xs].sort(urutUang).forEach(x => (hari[x.d] ||= []).push(x));
+  isi += Object.keys(hari).map(k => `<h2 class="kd">${hariTgl(k)}</h2>` + hari[k].map(x => `<div class="br">${esc(x.apa)}${x.kecuali ? " ●" : ""}${x.orang ? " · " + esc(x.orang) : ""} · ${rupiah(x.rp)}</div>`).join("")).join("")
+    || `<p>Tidak ada pengeluaran di bulan ini.</p>`;
+  return halamanLap(`Keuangan ${nm}`, isi, `.kd{padding:14pt 0 5pt}.br{border-bottom:.75pt solid #d9cfd1;padding:4pt 0}`);
+}
+
 // Kotak-kotak di tab Lainnya: [ikon, nama, warna, tab yang dibuka]. Tanpa tab = belum jadi.
 const LAIN = [["listrik","Listrik","#b86e00","listrik"], ["air","PAM","#1b6fb8","pam"], ["bensin","Bensin","#c23b47","fuel"],
   ["ukur","Tinggi & Berat Badan","#5b4b8a","badan"], ["sinyal","Pulsa & Internet","#2f6f8f","pulsa"], ["galon","Galon & Gas","#0e7490","galon"],
   ["gunting","Rambut","#7a4bb0","rambut"], ["servis","Servis","#4d5b6b","servis"], ["termometer","Sakit","#b4532a","sakit"],
-  ["pijat","Pijet","#a23d6c","pijet"], ["bulan","Ramadhan","#0f7d70","ramadhan"], ["dompet","Keuangan","#1c7a4a"]];
+  ["pijat","Pijet","#a23d6c","pijet"], ["bulan","Ramadhan","#0f7d70","ramadhan"], ["dompet","Keuangan","#1c7a4a","uang"]];
 function moreView() {
   return `<div class="lain">` + LAIN.map(([i,n,w,t]) => `<button ${t ? `data-tab="${t}"` : "disabled"}><span class="kotak" style="background:${w}">${gambar(i)}</span><b>${n}</b>${t ? "" : `<small>Coming soon</small>`}</button>`).join("") + `</div>`;
 }
@@ -2120,7 +2301,7 @@ function listrikView() {
   const seg = `<div class="seg motor lsmode">${[["catat","Catat"],["stat","Statistik"]].map(([m,l]) => `<button data-lsmode="${m}" aria-pressed="${m === mode}">${l}</button>`).join("")}</div>`;
   const meter = `<p class="small mute" style="margin:0 0 12px">Meter ${namaMeter(jenis)} · sesi ${sesiKini()}. <button type="button" class="link" data-lsganti>Ganti jenis meter</button></p>`;
   if (mode === "stat") return seg + meter + statLs(k, H);
-  return seg + meter + `<form id="lform" class="card now motor" novalidate autocomplete="off" data-d="${k}"><div class="judul"><span class="bulat">${gambar("listrik")}</span><h2>Catat meter listrik</h2></div>
+  return seg + meter + `<form id="lform" class="card now motor" novalidate autocomplete="off" data-d="${k}" data-meter="${jenis}"><div class="judul"><span class="bulat">${gambar("listrik")}</span><h2>Catat meter listrik</h2></div>
     ${isiListrik("ls", {d:k, t:nowT(), meter:jenis})}<button class="go">Simpan</button></form><div id="lsdaftar">${daftarHariLs(k, H)}</div>`;
 }
 function statLs(k, H) {
@@ -2156,16 +2337,17 @@ function statLs(k, H) {
   return h;
 }
 const IKON_TGL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg>`;
-const kotakKwh = (id, name, label, v) => { const t = v == null ? "" : fmt2(v);
+const tombolKameraLs = id => `<button type="button" class="koma kam" data-kamera="${id}" data-kamera-jenis="listrik" aria-label="Baca meteran listrik dengan kamera">${gambar("kamera")}</button>`;
+const kotakKwh = (id, name, label, v, kamera) => { const t = v == null ? "" : fmt2(v);
   return `<div class="f"><label for="${id}">${label}</label><div class="odobox"><input class="odo" id="${id}" name="${name}" inputmode="decimal" autocomplete="off" value="${t}" data-prev="${t}">
-    <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button></div></div>`; };
+    <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button>${kamera ? tombolKameraLs(id) : ""}</div></div>`; };
 function isiListrik(pre, e) {
   const tk = isToken(e), pasca = jenisLs(e) === "pascabayar";
   return `${pasca ? "" : `<div class="f"><span class="lbl">Jenis catatan</span>${pilihan("jenis", [["baca","Baca meter"],["token","Isi token"]], tk ? "token" : "baca", 1)}</div>`}
    <div class="f"><label for="${pre}d">Hari dan tanggal</label><button type="button" id="${pre}d" class="tglbtn num" data-lstgl><span>${hariTgl(e.d)}</span>${IKON_TGL}</button></div>
    ${timeField(pre + "t", 0, e.t, {sekarang:1})}
-   <div data-jenis="baca"${tk ? " hidden" : ""}>${kotakKwh(pre + "k", "kwh", pasca ? "Angka meter (kWh)" : "Sisa kWh di meter", tk ? null : e.kwh)}</div>
-   <div data-jenis="token"${pasca || !tk ? " hidden" : ""}>${kotakKwh(pre + "a", "awal", "Sisa sebelum isi (kWh)", tk ? e.awal : null)}${kotakKwh(pre + "i", "tambah", "Token yang diisi (kWh)", tk ? e.tambah : null)}${kotakKwh(pre + "z", "akhir", "Sisa setelah isi (kWh)", tk ? e.kwh : null)}</div>
+   <div data-jenis="baca"${tk ? " hidden" : ""}>${kotakKwh(pre + "k", "kwh", pasca ? "Angka meter (kWh)" : "Sisa kWh di meter", tk ? null : e.kwh, 1)}</div>
+   <div data-jenis="token"${pasca || !tk ? " hidden" : ""}>${kotakKwh(pre + "a", "awal", "Sisa sebelum isi (kWh)", tk ? e.awal : null, 1)}${kotakKwh(pre + "i", "tambah", "Token yang diisi (kWh)", tk ? e.tambah : null)}${kotakKwh(pre + "z", "akhir", "Sisa setelah isi (kWh)", tk ? e.kwh : null, 1)}</div>
    <p class="small mute hint" data-lsinfo></p><p class="err" role="alert" hidden></p>`;
 }
 // Sisa setelah isi = sebelum + token, sampai pengguna mengetik sendiri angka setelah isi.
@@ -2274,7 +2456,7 @@ function pasangListrik() {
 function openListrik(id) {
   const x = db.listrik.find(y => y.id === id); if (!x) return;
   sheet.className = "motor";
-  sheet.innerHTML = `<form autocomplete="off" novalidate data-d="${x.d}"><h2>${isToken(x) ? "Ubah isi token" : "Ubah catatan listrik"}</h2>${isiListrik("le", x)}<button class="go">Simpan</button>
+  sheet.innerHTML = `<form autocomplete="off" novalidate data-d="${x.d}" data-meter="${jenisLs(x)}"><h2>${isToken(x) ? "Ubah isi token" : "Ubah catatan listrik"}</h2>${isiListrik("le", x)}<button class="go">Simpan</button>
     <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link danger" data-lshapus>Hapus</button></div></form>`;
   const f = sheet.querySelector("form");
   if (isToken(x) && selisihToken(x)) f.akhir.dataset.manual = "";
@@ -2988,9 +3170,9 @@ function statPulsa() {
   return `<div class="tgl lsnav plt"><button data-pltahun="${tahun[i-1]}" aria-label="Tahun sebelumnya" ${i <= 0 ? "disabled" : ""}>‹</button>
     <span class="pilih num" aria-live="polite">${th}</span>
     <button data-pltahun="${tahun[i+1]}" aria-label="Tahun berikutnya" ${i >= tahun.length - 1 ? "disabled" : ""}>›</button></div>
-   <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Pulsa dan paket</span><b>${rupiah(r.rp)}</b></div><div><span class="mute">Isi pulsa</span><b>${r.n}<small> kali</small></b></div></div>
-    <div class="dua" style="margin-top:10px"><div><span class="mute">Total kuota</span><b>${fmtGb(r.gb)}<small> GB</small></b></div><div><span class="mute">Rata-rata per GB</span><b>${r.perGb != null ? rupiah(r.perGb) : "–"}</b></div></div>
-    ${net.length ? `<div class="dua plnetbaris" style="margin-top:10px"><div><span class="mute">Internet rumah</span><b>${rupiah(netRp)}</b></div><div><span class="mute">Tagihan</span><b>${net.length}<small> kali</small></b></div></div>` : ""}
+   <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Pulsa dan paket</span><b class="plrp">${rupiah(r.rp)}</b></div><div><span class="mute">Isi pulsa</span><b>${r.n}<small> kali</small></b></div></div>
+    <div class="dua" style="margin-top:10px"><div><span class="mute">Total kuota</span><b>${fmtGb(r.gb)}<small> GB</small></b></div><div><span class="mute">Rata-rata per GB</span><b class="plrp">${r.perGb != null ? rupiah(r.perGb) : "–"}</b></div></div>
+    ${net.length ? `<div class="dua plnetbaris" style="margin-top:10px"><div><span class="mute">Internet rumah</span><b class="plrp">${rupiah(netRp)}</b></div><div><span class="mute">Tagihan</span><b>${net.length}<small> kali</small></b></div></div>` : ""}
     <p class="small mute" style="margin:8px 0 0">Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.${r.harga !== r.rp ? ` Total harga paket data ${th}: ${rupiah(r.harga)}.` : ""}${net.length ? ` Tagihan internet tidak ikut hitungan GB dan per GB. Total semua ${th}: ${rupiah(r.rp + netRp)}.` : ""}</p></section>
    ${xs.length ? tabelPulsa("Per provider", "provider", xs) + tabelPulsa("Per pemilik kartu", "nama", xs) : ""}`;
 }
@@ -3252,8 +3434,8 @@ function openBadan(id) {
 }
 
 // ---- Hapus semua data dan data demo ----
-const isiData = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, ${x.pulsa.length} isi pulsa, ${(x.galon || []).length} catatan galon & gas, ${(x.badan || []).length} ukur badan, dan ${Object.keys(x.libur).length + Object.keys(x.luar).length} tanda libur/WFH/Dinas`;
-const adaCatatan = () => !!(Object.keys(db.days).length || db.log.length || db.fuel.length || db.listrik.length || db.rambut.length || db.servis.length || db.pam.length || db.ramadhan.length || db.pijet.length || db.sakit.length || db.pulsa.length || (db.galon || []).length || (db.badan || []).length || Object.keys(db.libur).length || Object.keys(db.luar).length);
+const isiData = x => `${Object.keys(x.days).length} hari perjalanan, ${x.log.length} catatan kerja, ${x.fuel.length} isi bensin, ${x.listrik.length} catatan listrik, ${x.rambut.length} potong rambut, ${x.servis.length} servis, ${x.pam.length} catatan meter air, ${x.ramadhan.length} hari Ramadhan, ${x.pijet.length} pijet, ${x.sakit.length} catatan sakit, ${x.pulsa.length} isi pulsa, ${(x.galon || []).length} catatan galon & gas, ${(x.badan || []).length} ukur badan, ${(x.uang || []).length} pengeluaran, dan ${Object.keys(x.libur).length + Object.keys(x.luar).length} tanda libur/WFH/Dinas`;
+const adaCatatan = () => !!(Object.keys(db.days).length || db.log.length || db.fuel.length || db.listrik.length || db.rambut.length || db.servis.length || db.pam.length || db.ramadhan.length || db.pijet.length || db.sakit.length || db.pulsa.length || (db.galon || []).length || (db.badan || []).length || (db.uang || []).length || Object.keys(db.libur).length || Object.keys(db.luar).length);
 // Lembar konfirmasi. kata = yang harus diketik dulu, "" kalau tidak ada catatan yang bisa hilang.
 function openYakin({judul, isi, kata, tombol, warna, lanjut}) {
   sheet.className = "motor";
@@ -3280,7 +3462,8 @@ const MENU_HAPUS = [
   ["sakit", "Sakit", () => db.sakit.length, x => `${x.sakit.length} catatan sakit`, () => { db.sakit = []; }],
   ["pulsa", "Pulsa dan internet", () => db.pulsa.length, x => `${x.pulsa.length} isi pulsa`, () => { db.pulsa = []; }],
   ["galon", "Galon dan gas", () => (db.galon || []).length, x => `${(x.galon || []).length} catatan galon & gas`, () => { db.galon = []; }],
-  ["badan", "Tinggi dan berat", () => (db.badan || []).length, x => `${(x.badan || []).length} ukur badan`, () => { db.badan = []; }]
+  ["badan", "Tinggi dan berat", () => (db.badan || []).length, x => `${(x.badan || []).length} ukur badan`, () => { db.badan = []; }],
+  ["uang", "Keuangan", () => (db.uang || []).length, x => `${(x.uang || []).length} pengeluaran`, () => { db.uang = []; }]
 ];
 function openHapusMenu(id) {
   const m = MENU_HAPUS.find(x => x[0] === id); if (!m) return;
@@ -3290,10 +3473,10 @@ function openHapusMenu(id) {
     lanjut:() => ubah(m[4], `Data ${m[1]} dihapus`)});
 }
 function openHapusSemua() {
-  if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.jam && !db.lengkap) return toast("Belum ada data yang bisa dihapus.");
+  if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.jam && !db.lengkap && !(db.orangUang || []).length) return toast("Belum ada data yang bisa dihapus.");
   openYakin({judul:"Hapus semua data?", kata:"HAPUS", tombol:"Hapus semua data", warna:"bahaya",
     isi:`<p style="margin:0 0 8px">Yang dihapus: <b>${isiData(db)}</b>.</p><p style="margin:0 0 16px">Pengaturan titik, bis, kendaraan, jam kerja, dan nama lengkap ikut kembali ke awal. Username dan password tetap.</p>`,
-    lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], galon:[], badan:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
+    lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], galon:[], badan:[], uang:[], orangUang:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
 }
 function openDemo() {
   const th = today().slice(0,4), rentang = `${asDate(awalDemo()).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})} sampai ${asDate(shift(today(),-1)).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}`, ada = adaCatatan();
@@ -3326,7 +3509,7 @@ function dataDemo(th) {
   const acak = () => { benih = benih + 0x6D2B79F5 | 0; let t = Math.imul(benih ^ benih >>> 15, 1 | benih); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const antara = (a,b) => a + Math.floor(acak()*(b - a + 1)), pilih = l => l[antara(0, l.length-1)], peluang = p => acak() < p, jam = n => p2(Math.floor(n/60) % 24) + ":" + p2(n % 60);
   const akhir = today(), mulai = awalDemo(), kemarin = shift(akhir, -1), kini = kalender() === akhir ? mins(nowT()) : 1439;
-  const x = {days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], galon:[], badan:[], libur:{}, luar:{}, log:[]};
+  const x = {days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], galon:[], badan:[], uang:[], orangUang:["Ayah","Bunda"], libur:{}, luar:{}, log:[]};
   const tandai = (tujuan, bt, jenis, ket) => { const k = th + "-" + bt; if (k <= akhir) tujuan[k] = {jenis, ket}; };
   [["01-01","Tahun Baru"],["05-01","Hari Buruh"],["06-01","Hari Pancasila"],["08-17","Hari Kemerdekaan"],["12-25","Natal"]].forEach(l => tandai(x.libur, l[0], "Libur Nasional", l[1]));
   // Logbook: tiap bulan satu proyek, dari rencana, pengerjaan, sampai uji dan rilis. {p} = nama proyek.
@@ -3497,6 +3680,14 @@ function dataDemo(th) {
       x.badan.push({id:x.badan.length + 1, d:k, t:"07:15", nama, bb, tb});
     }
   });
+  // Keuangan: beberapa pengeluaran rumah, hari ini dikosongkan. Satu catatan ditandai pengecualian.
+  const BELANJA = [["Belanja dapur", 85000, "Bunda"], ["Bensin motor", 30000, "Ayah"], ["Makan siang", 25000, "Ayah"], ["Token listrik", 100000, "Bunda"], ["Pulsa", 50000, "Ayah"], ["Sayur pasar", 40000, "Bunda"]];
+  for (let k = mulai, i = 0; k <= kemarin; k = shift(k, 1), i++) {
+    if (i % 3) continue;
+    const [apa, rp, orang] = BELANJA[i % BELANJA.length];
+    x.uang.push({id:x.uang.length + 1, d:k, apa, rp:rp + antara(0, 4) * 1000, orang});
+  }
+  if (x.uang.length) x.uang[Math.min(2, x.uang.length - 1)].kecuali = true;
   // Ramadhan tidak diminta. Kalau tanggalnya sudah lewat, isi singkat supaya tabnya tidak kosong.
   const awalRm = {2025:"03-01", 2026:"02-19", 2027:"02-08", 2028:"01-28"}[th];
   for (let i = 0; awalRm && i < 30; i++) {
@@ -3537,7 +3728,7 @@ function loginView() {
 let tampilImpor = false, tampilHapusMenu = false;
 function settingView() {
   const angka = (v,n,l) => `<div><label for="${n}-${v}">${l}</label><input id="${n}-${v}" name="${v}-${n}" class="num" inputmode="decimal" autocomplete="off" value="${fmt(spek(v)[n])}"></div>`;
-  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan, logbook, bensin, listrik, rambut, servis, PAM, Ramadhan, pijet, sakit, pulsa, galon & gas, dan tinggi & berat dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
+  return `<section class="card"><h2>Cadangan data</h2><p class="mute small" style="margin:0 0 12px">Semua catatan perjalanan, logbook, bensin, listrik, rambut, servis, PAM, Ramadhan, pijet, sakit, pulsa, galon & gas, tinggi & berat, dan keuangan dalam satu file JSON (.txt). Password tidak ikut disimpan.</p>
     <div class="row"><button class="btn" data-eksporpilih>Export data</button><button class="btn" data-restore>Import data</button></div></section>
    <section class="card"><h2>Tambah dari file</h2><p class="mute small" style="margin:0 0 12px">Untuk memindahkan catatan lama, misalnya dari Excel. Bagian ini disembunyikan supaya Setting lebih ringkas.</p>
     <button type="button" class="btn" style="width:100%" data-tambahfile aria-expanded="${tampilImpor}">${tampilImpor ? "Sembunyikan tambah dari file" : "Tampilkan tambah dari file"}</button>
@@ -3559,6 +3750,11 @@ function settingView() {
     <div class="f"><label for="pn">Nama untuk laporan</label><input id="pn" name="lengkap" maxlength="60" autocapitalize="words" value="${esc(db.lengkap || "")}">
       <p class="small mute hint">Tampil di laporan PDF. Terpisah dari username untuk masuk.</p></div>
     <button class="btn utama" style="width:100%">Simpan nama</button></form>
+   <form id="orangUang" class="card uang" novalidate autocomplete="off"><h2>Siapa yang mengeluarkan uang</h2>
+    <p class="mute small" style="margin:0 0 12px">Paling banyak 2 nama. Tombol orang di Keuangan muncul hanya jika kedua nama diisi. Kosongkan keduanya kalau tidak perlu.</p>
+    <div class="f"><label for="ou1">Orang 1</label><input id="ou1" name="orang1" maxlength="30" autocapitalize="words" placeholder="Ayah" value="${esc((db.orangUang || [])[0] || "")}"></div>
+    <div class="f"><label for="ou2">Orang 2</label><input id="ou2" name="orang2" maxlength="30" autocapitalize="words" placeholder="Bunda" value="${esc((db.orangUang || [])[1] || "")}"></div>
+    <p class="err" role="alert" hidden></p><button class="btn utama" style="width:100%">Simpan nama keuangan</button></form>
    <form id="akun" class="card motor" novalidate><h2>Username dan password</h2>
     <div class="f"><label for="su">Username</label><input id="su" name="nama" autocomplete="username" autocapitalize="words" value="${esc(akun().nama)}"></div>
     ${sandi("s1","lama","Password sekarang","current-password")}
@@ -3572,6 +3768,15 @@ function settingView() {
     <button class="btn danger" style="width:100%" data-hapussemua>Hapus semua data</button></section>
     <div class="row"><button class="btn" data-tentang>Tentang aplikasi</button><button class="btn" data-logout>Keluar</button></div>`;
 }
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "orangUang") return;
+  ev.preventDefault(); const f = ev.target, err = f.querySelector(".err"), a = f.orang1.value.trim(), b = f.orang2.value.trim(), y = scrollY;
+  const nama = [a, b].filter(Boolean);
+  if (nama.length === 2 && a.toLowerCase() === b.toLowerCase()) { err.textContent = "Kedua nama harus berbeda."; err.hidden = false; return; }
+  if (b && !a) { err.textContent = "Isi orang 1 dulu, atau kosongkan keduanya."; err.hidden = false; return; }
+  err.hidden = true;
+  ubah(() => { db.orangUang = nama; }, nama.length ? "Nama keuangan tersimpan" : "Nama keuangan dikosongkan"); scrollTo(0, y);
+});
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "profil") return;
   ev.preventDefault(); const v = ev.target.lengkap.value.trim(), y = scrollY;
@@ -3760,16 +3965,153 @@ function bacaOdometer(rgba, akhir) {
   return {odo:+b[0]/10, jauh:jauh && a != null, yakin:!jauh && b[1] >= .8 && b[1] - (dipakai[1] ? dipakai[1][1] : 0) >= .01, skor:b[1]};
 }
 
+// ---- Membaca meteran listrik dari foto ----
+// Prabayar mengutamakan layar digital tujuh segmen. Pascabayar mengutamakan angka analog.
+// Kalau bacaan gagal, hasilnya null dan pengguna mengetik sendiri. Semua dihitung di HP.
+const METER_SEGMEN = {0:"1111110",1:"0110000",2:"1101101",3:"1111001",4:"0110011",5:"1011011",6:"1011111",7:"1110000",8:"1111111",9:"1111011"};
+function abuMeter(rgba) {
+  const g = new Float32Array(LCD_W * LCD_H);
+  for (let i = 0; i < g.length; i++) g[i] = .299*rgba[i*4] + .587*rgba[i*4+1] + .114*rgba[i*4+2];
+  return g;
+}
+function ambangMeter(g) {
+  const urut = Float32Array.from(g).sort(), p = q => urut[Math.floor((urut.length-1)*q)];
+  return (p(.2) + p(.8)) / 2;
+}
+function kotakGelap(bin) {
+  let x0 = LCD_W, y0 = LCD_H, x1 = 0, y1 = 0, n = 0;
+  for (let y = 0; y < LCD_H; y++) for (let x = 0; x < LCD_W; x++) if (bin[y*LCD_W+x]) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return n > 40 && x1-x0 > 30 && y1-y0 > 16 ? {x0,y0,x1,y1} : null;
+}
+function kolomDigit(bin, k, rapikan) {
+  const lebar = k.x1-k.x0+1, tinggi = k.y1-k.y0+1, proy = new Float32Array(lebar);
+  for (let x = 0; x < lebar; x++) { let s = 0; for (let y = k.y0; y <= k.y1; y++) s += bin[y*LCD_W + k.x0+x]; proy[x] = s/tinggi; }
+  // Ambang rendah supaya digit 1 yang sempit tetap ketemu. Noda kecil dibuang belakangan.
+  const batas = Math.max(.015, Math.max(...proy)*.08), kasar = [];
+  let mulai = -1;
+  for (let x = 0; x <= lebar; x++) {
+    const isi = x < lebar && proy[x] >= batas;
+    if (isi && mulai < 0) mulai = x;
+    if (!isi && mulai >= 0) { kasar.push({x0:k.x0+mulai, x1:k.x0+x-1}); mulai = -1; }
+  }
+  const lebarMin = Math.max(3, tinggi*.06), kolom = [];
+  for (const c of kasar) {
+    const w = c.x1-c.x0+1; if (w < lebarMin) continue;
+    // Kalau dua digit menempel, pecah menurut tinggi kotaknya.
+    const n = Math.max(1, Math.round(w / Math.max(tinggi*.55, 8)));
+    if (n === 1 || w < tinggi*.7) kolom.push({x0:c.x0, x1:c.x1, y0:k.y0, y1:k.y1});
+    else for (let i = 0; i < n; i++) kolom.push({x0:Math.round(c.x0 + w*i/n), x1:Math.round(c.x0 + w*(i+1)/n)-1, y0:k.y0, y1:k.y1});
+  }
+  if (!rapikan) return kolom;
+  // Digit 1 sering hanya batang kanan. Lebarkan ke kiri supaya kotaknya mirip digit lain.
+  const urut = kolom.map(c => c.x1-c.x0+1).sort((a,b) => a-b), acuan = urut[Math.floor(urut.length/2)] || 20;
+  return kolom.map(c => (c.x1-c.x0+1) < acuan*.7 ? {...c, x0:Math.max(0, c.x1-acuan+1)} : c);
+}
+function cuplik(bin, x, y) {
+  const i = Math.max(0, Math.min(LCD_W-1, Math.round(x))), j = Math.max(0, Math.min(LCD_H-1, Math.round(y)));
+  let s = 0, n = 0;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = i+dx, yy = j+dy; if (xx>=0 && yy>=0 && xx<LCD_W && yy<LCD_H) { s += bin[yy*LCD_W+xx]; n++; } }
+  return s/n;
+}
+function bacaSegmen(bin, c) {
+  const w = c.x1-c.x0+1, h = c.y1-c.y0+1, t = [
+    cuplik(bin, c.x0+w*.5, c.y0+h*.08), cuplik(bin, c.x0+w*.82, c.y0+h*.28), cuplik(bin, c.x0+w*.82, c.y0+h*.72),
+    cuplik(bin, c.x0+w*.5, c.y0+h*.92), cuplik(bin, c.x0+w*.18, c.y0+h*.72), cuplik(bin, c.x0+w*.18, c.y0+h*.28), cuplik(bin, c.x0+w*.5, c.y0+h*.5)];
+  const hi = Math.max(...t, .08); let best = "?", skor = -9;
+  for (const [d, pola] of Object.entries(METER_SEGMEN)) {
+    let z = 0; for (let i = 0; i < 7; i++) { const nyala = t[i]/hi; z += pola[i] === "1" ? nyala : 1-nyala; }
+    z /= 7; if (z > skor) { skor = z; best = d; }
+  }
+  return {d:best, skor};
+}
+let contohAnalog = null;
+function polaAnalog() {
+  if (contohAnalog) return contohAnalog;
+  const W = 32, H = 48, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d", {willReadFrequently:true});
+  contohAnalog = [];
+  for (const font of ["bold 40px sans-serif"]) for (let d = 0; d <= 9; d++) {
+    g.fillStyle = "#fff"; g.fillRect(0,0,W,H); g.fillStyle = "#000"; g.font = font; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(d), W/2, H/2+1);
+    const p = g.getImageData(0,0,W,H).data, kasar = new Uint8Array(W*H);
+    for (let i = 0; i < kasar.length; i++) kasar[i] = p[i*4] < 140 ? 1 : 0;
+    let x0 = W, y0 = H, x1 = 0, y1 = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (kasar[y*W+x]) { if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y; }
+    const v = new Float32Array(W*H), tw = Math.max(1, x1-x0+1), th = Math.max(1, y1-y0+1);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) v[y*W+x] = kasar[Math.min(H-1, y0 + Math.floor(y*th/H))*W + Math.min(W-1, x0 + Math.floor(x*tw/W))];
+    contohAnalog.push({d:String(d), v});
+  }
+  return contohAnalog;
+}
+function kotakTinta(bin, c) {
+  let x0 = c.x1, y0 = c.y1, x1 = c.x0, y1 = c.y0, n = 0;
+  for (let y = c.y0; y <= c.y1; y++) for (let x = c.x0; x <= c.x1; x++) if (bin[y*LCD_W+x]) { n++; if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y; }
+  return n ? {x0,y0,x1,y1} : c;
+}
+function bacaAnalog(bin, c) {
+  const pola = polaAnalog(), k = kotakTinta(bin, c), w = k.x1-k.x0+1, h = k.y1-k.y0+1, W = 32, H = 48, v = new Float32Array(W*H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) v[y*W+x] = bin[Math.min(LCD_H-1, k.y0 + Math.floor(y*h/H))*LCD_W + Math.min(LCD_W-1, k.x0 + Math.floor(x*w/W))];
+  let best = "0", skor = -1;
+  for (const p of pola) { let s = 0; for (let i = 0; i < v.length; i++) s += v[i] === p.v[i] ? 1 : 0; s /= v.length; if (s > skor) { skor = s; best = p.d; } }
+  return {d:best, skor};
+}
+function titikDesimal(bin, kolom) {
+  for (let i = 0; i < kolom.length-1; i++) {
+    const a = kolom[i], b = kolom[i+1], x0 = a.x1+1, x1 = b.x0-1; if (x1-x0 < 1) continue;
+    let n = 0, yMin = LCD_H, yMax = 0;
+    for (let y = a.y0; y <= a.y1; y++) for (let x = x0; x <= x1; x++) if (bin[y*LCD_W+x]) { n++; if (y < yMin) yMin = y; if (y > yMax) yMax = y; }
+    if (n >= 2 && n <= 160 && yMin > a.y0 + (a.y1-a.y0)*.5) return i+1;
+  }
+  return -1;
+}
+function rakitMeter(digit, desimal) {
+  if (!digit.length || digit.some(d => d === "?")) return null;
+  const teks = desimal > 0 && desimal < digit.length ? digit.slice(0, desimal).join("") + "." + digit.slice(desimal).join("") : digit.join("");
+  const n = parseFloat(teks); return isFinite(n) ? n : null;
+}
+function bacaSatuMeter(rgba, cara) {
+  const g = abuMeter(rgba), tengah = ambangMeter(g);
+  for (const gelap of [true, false]) {
+    const bin = new Uint8Array(g.length);
+    for (let i = 0; i < g.length; i++) bin[i] = gelap ? g[i] < tengah : g[i] > tengah;
+    const kotak = kotakGelap(bin); if (!kotak) continue;
+    let kolom = kolomDigit(bin, kotak, cara === "digital");
+    const lebarKolom = kolom.map(c => c.x1-c.x0+1).sort((a,b) => a-b), acuanKolom = lebarKolom[Math.floor(lebarKolom.length/2)] || 20;
+    kolom = kolom.filter(c => (c.x1-c.x0+1) >= acuanKolom*.45);
+    if (kolom.length < 3 || kolom.length > 8) continue;
+    const baca = cara === "digital" ? bacaSegmen : bacaAnalog;
+    const hasil = kolom.map(c => baca(bin, c)), skor = hasil.reduce((a,h) => a + h.skor, 0) / hasil.length;
+    if (skor < (cara === "digital" ? .62 : .62)) continue;
+    let desimal = titikDesimal(bin, kolom);
+    if (desimal < 0 && kolom.length >= 5) desimal = kolom.length - 1;
+    const nilai = rakitMeter(hasil.map(h => h.d), desimal);
+    if (nilai != null) return {nilai, skor, cara, yakin: skor >= (cara === "digital" ? .78 : .74)};
+  }
+  return null;
+}
+// rgba = gambar 600x300. jenis = prabayar atau pascabayar. akhir = catatan terakhir, atau null.
+function bacaMeterListrik(rgba, jenis, akhir) {
+  const urut = jenis === "pascabayar" ? ["analog", "digital"] : ["digital", "analog"];
+  let h = null;
+  for (const cara of urut) { const c = bacaSatuMeter(rgba, cara); if (c && (!h || c.skor > h.skor + (cara === urut[0] ? 0 : .08))) h = c; if (h && h.cara === urut[0] && h.yakin) break; }
+  // Cara cadangan hanya dipakai kalau bacaannya yakin. Kalau tidak, pengguna mengetik sendiri.
+  if (!h || h.cara !== urut[0] && !h.yakin) return null;
+  const jauh = akhir != null && (jenis === "pascabayar" ? h.nilai < akhir : h.nilai > akhir);
+  return {...h, jauh};
+}
+
 // ---- Layar kamera ----
 // Foto hanya dibaca di memori: tidak disimpan dan tidak dikirim ke mana pun.
 const kamDlg = $("#kamDlg");
-let kam = null; // {id, akhir, stream, el, foto}
+let kam = null; // {id, akhir, stream, el, foto, jenis, meter}
 const odoAngka = t => { const n = parseFloat(t.replace(/\./g,"").replace(",",".")); return isFinite(n) ? n : null; };
+const teksBidik = () => !kam || kam.jenis !== "listrik" ? "Paskan layar odometer ke dalam kotak" : kam.meter === "pascabayar" ? "Paskan angka meteran analog ke dalam kotak" : "Paskan layar digital meteran ke dalam kotak";
+const teksFoto = () => !kam || kam.jenis !== "listrik" ? "Geser dan cubit sampai layar odometer pas di kotak" : kam.meter === "pascabayar" ? "Geser dan cubit sampai angka meteran analog pas di kotak" : "Geser dan cubit sampai layar digital meteran pas di kotak";
 function matikanKamera() { if (kam && kam.stream) { kam.stream.getTracks().forEach(t => t.stop()); kam.stream = null; } }
-function bukaKamera(id) {
-  const x = document.getElementById(id), p = /^Terakhir (.+)/.exec(x.placeholder);
+function bukaKamera(id, jenisKamera) {
+  const x = document.getElementById(id), p = /^Terakhir (.+)/.exec(x.placeholder), form = x.closest("form");
   x.blur();
-  kam = {id, akhir:p ? odoAngka(p[1]) : null};
+  kam = {id, akhir:p ? odoAngka(p[1]) : null, jenis:jenisKamera === "listrik" ? "listrik" : "odo", meter:form && form.dataset.meter || meterKini() || "prabayar"};
+  kamDlg.setAttribute("aria-label", kam.jenis === "listrik" ? "Baca meteran listrik" : "Baca odometer");
   kamDlg.showModal(); mulaiKamera();
 }
 kamDlg.addEventListener("close", () => { matikanKamera(); kam = null; kamDlg.innerHTML = ""; });
@@ -3803,7 +4145,7 @@ async function mulaiKamera() {
     if (kam !== ini || ini.el !== v || document.hidden) { st.getTracks().forEach(t => t.stop()); return; }
     ini.stream = st; v.srcObject = st;
     v.onloadedmetadata = v.onresize = () => { if (!v.videoWidth || !v.isConnected) return; pasang(v, v.videoWidth, v.videoHeight); kamDlg.querySelector(".rana").disabled = false; };
-    pesanKamera("Paskan layar odometer ke dalam kotak");
+    pesanKamera(teksBidik());
   } catch (e) {
     if (kam !== ini || ini.el !== v) return;
     pesanKamera(e && e.name === "NotAllowedError" ? "Kamera belum diizinkan. Buka info aplikasi di HP untuk mengizinkannya, atau tekan Pilih foto." : "Kamera tidak bisa dipakai. Coba tekan Pilih foto.");
@@ -3811,7 +4153,7 @@ async function mulaiKamera() {
 }
 function pakaiFoto(file) {
   const ini = kam, url = URL.createObjectURL(file); kam.foto = true; matikanKamera();
-  layarBidik(`<img alt="" draggable="false">`, "Geser dan cubit sampai layar odometer pas di kotak");
+  layarBidik(`<img alt="" draggable="false">`, teksFoto());
   const g = kam.el = kamDlg.querySelector("img"), k = kamDlg.querySelector(".bidik"), jari = new Map();
   let z = 1, x = 0, y = 0;
   const gambarUlang = () => pasang(g, g.naturalWidth, g.naturalHeight, z, x, y);
@@ -3838,16 +4180,18 @@ function jepret() {
   // Jeda sebentar supaya tulisan "Membaca" sempat tampil.
   setTimeout(() => {
     if (kam !== ini) return;
-    let h = null; try { h = bacaOdometer(g.getImageData(0, 0, LCD_W, LCD_H).data, ini.akhir); } catch (e) { console.error(e); }
+    let h = null; try { h = ini.jenis === "listrik" ? bacaMeterListrik(g.getImageData(0, 0, LCD_W, LCD_H).data, ini.meter, ini.akhir) : bacaOdometer(g.getImageData(0, 0, LCD_W, LCD_H).data, ini.akhir); } catch (e) { console.error(e); }
     if (kam !== ini) return;
-    const beda = h && ini.akhir != null ? r1(h.odo - ini.akhir) : null;
+    const listrik = ini.jenis === "listrik", angka = h ? (listrik ? h.nilai : h.odo) : null, tampilAngka = listrik ? fmt2(angka) : fmt(angka);
+    const beda = h && ini.akhir != null ? (listrik ? r2(angka - ini.akhir) : r1(angka - ini.akhir)) : null;
+    const satuan = listrik ? "kWh" : "km", jauhTeks = listrik ? fmt2(ini.akhir) : fmt(ini.akhir);
     kotak.querySelector("p").remove();
-    kotak.insertAdjacentHTML("beforeend", (h ? `<strong class="num">${fmt(h.odo)}</strong>
-      <p class="${h.yakin ? "" : "awas"}" role="status">${h.jauh ? `Jauh dari catatan terakhir (${fmt(ini.akhir)}). Cek lagi angkanya.` : h.yakin ? "Cocokkan dulu dengan fotonya." : "Kurang jelas. Cek lagi tiap angkanya."}${beda != null && !h.jauh ? `<br><span class="num">${beda < 0 ? "−" : "+"}${fmt(Math.abs(beda))} km dari catatan terakhir</span>` : ""}</p>`
-      : `<p class="awas" role="status">Angkanya belum terbaca. Dekatkan sampai layar odometer memenuhi kotak, dan hindari pantulan cahaya.</p>`) +
+    kotak.insertAdjacentHTML("beforeend", (h ? `<strong class="num">${tampilAngka}</strong>
+      <p class="${h.yakin ? "" : "awas"}" role="status">${h.jauh ? `Arahnya tidak biasa dibanding catatan terakhir (${jauhTeks}). Cek lagi angkanya.` : h.yakin ? "Cocokkan dulu dengan fotonya." : "Kurang jelas. Cek lagi tiap angkanya."}${beda != null && !h.jauh ? `<br><span class="num">${beda < 0 ? "−" : "+"}${listrik ? fmt2(Math.abs(beda)) : fmt(Math.abs(beda))} ${satuan} dari catatan terakhir</span>` : ""}</p>`
+      : `<p class="awas" role="status">${listrik ? (ini.meter === "pascabayar" ? "Angkanya belum terbaca. Dekatkan sampai angka meteran analog memenuhi kotak, dan hindari pantulan cahaya." : "Angkanya belum terbaca. Dekatkan sampai layar digital meteran memenuhi kotak, dan hindari pantulan cahaya.") : "Angkanya belum terbaca. Dekatkan sampai layar odometer memenuhi kotak, dan hindari pantulan cahaya."}</p>`) +
       `<div class="row"><button type="button" class="btn" data-ulang>Ulangi</button>${h ? `<button type="button" class="btn utama" data-pakai>Pakai</button>` : `<button type="button" class="btn" data-close>Ketik saja</button>`}</div>`);
     kotak.querySelector("[data-ulang]").onclick = mulaiKamera;
-    if (h) kotak.querySelector("[data-pakai]").onclick = () => { const x = document.getElementById(ini.id); if (x) x.value = x.dataset.prev = fmt(h.odo); kamDlg.close(); };
+    if (h) kotak.querySelector("[data-pakai]").onclick = () => { const x = document.getElementById(ini.id); if (x) { x.value = x.dataset.prev = tampilAngka; x.dispatchEvent(new Event("input", {bubbles:true})); } kamDlg.close(); };
   }, 60);
 }
 
@@ -3863,7 +4207,7 @@ window.handleBack = () => {
   if (!db.login) return false;
   if (view.fromHistory) { const month = shownDay.slice(0,7); shownDay = today(); auto = true; view = {tab:"history", month}; render(); return true; }
   if (["today","log"].includes(view.tab) && shownDay !== today()) { openDay(today()); return true; }
-  if (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa","galon","badan"].includes(view.tab)) { view = {tab:"more"}; render(); scrollTo(0,0); return true; }
+  if (["fuel","listrik","rambut","servis","pam","ramadhan","pijet","sakit","pulsa","galon","badan","uang"].includes(view.tab)) { view = {tab:"more"}; render(); scrollTo(0,0); return true; }
   if (view.tab !== "today") { view = {tab:"today"}; openDay(today()); return true; }
   return false;
 };
@@ -3880,7 +4224,7 @@ document.addEventListener("change", ev => { if ("bawal" in ev.target.dataset) { 
   if ("bulan" in ev.target.dataset) { view.month = ev.target.value; render(); scrollTo(0,0); } });
 document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.target.matches(".spek .num")) formatOdo(ev.target, ev.inputType);
   else if (["kwh","awal","tambah","akhir","m3"].includes(ev.target.name)) formatOdo(ev.target, ev.inputType, 2);
-  else if (ev.target.name === "biaya" || ev.target.name === "hargapaket" || ev.target.name === "hargagalon") formatOdo(ev.target, ev.inputType, 0);
+  else if (ev.target.name === "biaya" || ev.target.name === "hargapaket" || ev.target.name === "hargagalon" || ev.target.name === "uangrp") formatOdo(ev.target, ev.inputType, 0);
   else if (ev.target.name === "gb" || ev.target.name === "berat") formatOdo(ev.target, ev.inputType, 2);
   else if (ev.target.name === "tinggi") { const el = ev.target; el.value = el.dataset.prev = el.value.split(/[.,]/)[0].replace(/\D/g, "").slice(0, 3); }
   else if (ev.target.name === "harga" || ev.target.name === "rp") { formatOdo(ev.target, ev.inputType, 0); showLiter(ev.target.form); }
@@ -3945,6 +4289,11 @@ document.addEventListener("click", ev => {
   else if (d.gledit) openGalon(+d.gledit);
   else if ("bdadd" in d) openBadan(0);
   else if (d.bdedit) openBadan(+d.bdedit);
+  else if (d.ugmode) { view.mode = d.ugmode; render(); scrollTo(0,0); }
+  else if (d.ugshift) { const k = shift(view.hari, +d.ugshift); if (k <= kalender()) { view.hari = k; render(); } }
+  else if ("ugpilih" in d) pickDate(view.hari, k => db.uang.some(x => x.d === k), k => { view.hari = k; render(); });
+  else if (d.ugedit) openUang(+d.ugedit);
+  else if (d.ugbulan) { const [y,m] = (view.bulanUang || kalender().slice(0,7)).split("-").map(Number), x = new Date(y, m-1 + +d.ugbulan, 1), b = x.getFullYear() + "-" + p2(x.getMonth()+1); if (b <= kalender().slice(0,7)) { view.bulanUang = b; render(); scrollTo(0,0); } }
   else if (d.pltahun) { view.tahun = +d.pltahun; render(); }
   else if (d.pjedit) openPijet(+d.pjedit);
   else if (d.rmhari) { view.mode = "catat"; view.hari = d.rmhari; render(); scrollTo(0,0); }
@@ -3959,7 +4308,7 @@ document.addEventListener("click", ev => {
     view.month = x.getFullYear() + "-" + p2(x.getMonth()+1); render(); scrollTo(0,0); }
   else if (d.shift) { const k = shift(shownDay, +d.shift); if (k <= kalender()) openDay(k); }
   else if ("today" in d) openDay(today());
-  else if (d.kamera) bukaKamera(d.kamera);
+  else if (d.kamera) bukaKamera(d.kamera, b.dataset.kameraJenis);
   else if ("koma" in d) { const o = b.closest(".odobox").querySelector("input"); if (o.value && !o.value.includes(",")) o.value = o.dataset.prev = o.value + ","; o.focus(); o.setSelectionRange(o.value.length, o.value.length); }
   else if (d.odo) { const f = b.closest("form"); f.odo.value = f.odo.dataset.prev = d.odo; }
   else if (d.v) { const g = b.parentNode; g.dataset.seat = g.dataset.seat === d.v ? "" : d.v;

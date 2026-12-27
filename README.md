@@ -32,7 +32,7 @@
 
 Berangkat jam berapa? Telat berapa menit? Bulan ini lembur berapa jam? Motor harus isi bensin kapan?
 
-Catet Aja! menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan tagline “Catet Aja! Biar tidak terlewat.”, lalu tertutup sendiri setelah 3 detik atau setelah diketuk. Gradasi merah putih tetap. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
+Catet Aja! menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan tagline “Catet Aja! dulu, Biar tidak terlewat.”, lalu tertutup sendiri setelah 3 detik atau setelah diketuk. Gradasi merah putih tetap. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
 
 ```mermaid
 flowchart LR
@@ -51,6 +51,7 @@ flowchart LR
 |---|---|
 | **Perjalanan** | Mencatat 11 titik dari berangkat sampai pulang. Dari rumah dan dari parkiran bisa kendaraan sendiri (dengan odometer) atau ojek. Naik kendaraan bisa bus, kereta, atau MRT/LRT |
 | **Kamera odometer** | Membaca angka odometer digital dari kamera, tanpa internet |
+| **Kamera meteran listrik** | Membaca angka meteran listrik dari kamera. Prabayar mengutamakan layar digital, pascabayar mengutamakan meteran analog |
 | **Jam kerja** | Menghitung telat, lama kerja, dan over. Menandai libur, cuti, WFH, dan dinas |
 | **Logbook** | Mencatat pekerjaan harian dengan jam, detail, link meeting, dan status |
 | **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan |
@@ -64,8 +65,9 @@ flowchart LR
 | **Pulsa & Internet** | Mencatat isi pulsa, paket data, dan tagihan internet rumah, dengan harga per GB dan statistik tahunan |
 | **Galon & Gas** | Mencatat beli dan pasang galon atau gas, termasuk jarak hari antar pasang barang yang sama |
 | **Tinggi & Berat Badan** | Mencatat ukur berat dan tinggi, lalu membandingkan dengan ukur sebelumnya untuk orang yang sama |
+| **Keuangan** | Mencatat pengeluaran harian, melihat riwayat harian, dashboard bulanan dengan konsumsi harian, bruto, pengecualian, dan netto, serta ekspor PDF |
 | **Dashboard** | Membandingkan waktu untuk kantor dan keluarga |
-| **Laporan PDF** | Membuat laporan A4 untuk logbook, perjalanan, dan bensin |
+| **Laporan PDF** | Membuat laporan A4 untuk logbook, perjalanan, bensin, dan keuangan |
 | **Data** | Cadangan lewat file atau WhatsApp, import dari Excel lewat JSON, data demo, dan hapus semua data |
 
 <details>
@@ -89,6 +91,13 @@ flowchart LR
 - Bisa juga memilih foto dari galeri, atau tetap mengetik sendiri.
 - Hanya untuk odometer digital 6 digit dengan satu angka di belakang koma. Odometer putar dan model layar lain belum didukung.
 
+**Kamera meteran listrik**
+- Di input listrik, tekan ikon kamera di samping kolom meteran, paskan angkanya ke kotak, lalu cocokkan sebelum menekan **Pakai**.
+- Hasil bacaan masuk ke kolom dan tetap bisa dikoreksi manual.
+- **Prabayar** mengutamakan layar digital. **Pascabayar** mengutamakan meteran analog. Kalau cara utama kurang jelas, cara yang lain dicoba.
+- Kalau bacaan gagal, tekan **Ketik saja** dan isi angkanya sendiri.
+- Bisa juga memilih foto dari galeri. Foto dibaca di HP, lalu dibuang. Tidak disimpan dan tidak dikirim.
+
 **Jam kerja**
 - Jam masuk, jam kerja per hari, dan lama istirahat bisa diatur di Setting. Bawaannya masuk 08:30, kerja 8 jam, istirahat 1 jam.
 - Istirahat dipotong dari lama kerja. Masuk 08:30 dan pulang 17:30 berarti kerja 8 jam, tanpa **Over**.
@@ -110,8 +119,8 @@ flowchart LR
 
 **Listrik**
 - Satu aplikasi untuk satu meter. Saat pertama membuka halaman Listrik, pilih **Prabayar** atau **Pascabayar**. Pilihan ini ada di halaman Listrik, bukan di Setting, dan bisa diubah kemudian dari halaman yang sama.
-- **Prabayar**: angka meter (sisa kWh) turun saat dipakai dan naik saat isi token. Bagian **Catat**: hari dan tanggal, jam, dan sisa kWh. **Isi token** mencatat sisa sebelum isi, kWh token, dan sisa setelah isi.
-- **Pascabayar**: angka meter naik terus. Pemakaian = selisih bacaan. Isi token disembunyikan, dan logika token prabayar tidak dipakai.
+- **Prabayar**: angka meter (sisa kWh) turun saat dipakai dan naik saat isi token. Bagian **Catat**: hari dan tanggal, jam, dan sisa kWh. **Isi token** mencatat sisa sebelum isi, kWh token, dan sisa setelah isi. Kolom sisa meter bisa diisi dari foto.
+- **Pascabayar**: angka meter naik terus. Pemakaian = selisih bacaan. Isi token disembunyikan, dan logika token prabayar tidak dipakai. Kolom angka meter bisa diisi dari foto.
 - Kalau jenis meter diganti di tengah jalan, itu dianggap ganti meter. Hitungan sesi baru tidak disambungkan ke sesi lama. Riwayat lama tetap tampil, dengan penanda jenis meter dan nomor sesi.
 - Catatan listrik lama tanpa jenis meter dibaca sebagai prabayar. Impor cadangan lama tetap jalan.
 - Bagian **Statistik**: pemakaian sejak catatan sebelumnya di sesi yang sama, total per hari, dan riwayat harian per bulan.
@@ -175,6 +184,7 @@ flowchart LR
 - Harga per GB = harga paket (atau jumlah bayar untuk paket langsung) ÷ GB, dibulatkan ke rupiah terdekat. Angkanya tampil langsung di form dan di daftar.
 - Untuk **Tagihan internet**, pilih provider IconNet, Balifiber, IndiHome, atau Lainnya dengan nama bebas, lalu isi jumlah bayar. Tidak ada pemilik kartu dan tidak ada GB, karena satu rumah cukup satu internet. Di daftar, barisnya tampil berbeda, misalnya **Tagihan internet · IndiHome**. Catatan lama yang providernya PLN tetap tampil apa adanya.
 - Bagian **Statistik** untuk satu tahun (bisa diganti dengan tombol ‹ ›): total bayar pulsa dan paket, jumlah isi, total GB, rata-rata per GB, serta tabel per provider dan per pemilik kartu. Tagihan internet tampil sebagai baris **Internet rumah** tersendiri dan tidak ikut hitungan GB, per GB, maupun tabel.
+- Di HP, total Rupiah pada statistik itu ditampilkan lebih kecil supaya muat satu baris. Angka dan cara hitungnya tidak berubah.
 - Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.
 - Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
 
@@ -196,26 +206,39 @@ flowchart LR
 - Aplikasi tidak menghitung IMT dan tidak memberi saran medis.
 - Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
 
+**Keuangan**
+- Mencatat hari ini sudah keluar uang untuk apa. Isiannya tanggal, pengeluaran tentang apa, dan jumlah rupiah.
+- Nama orang yang mengeluarkan uang diatur hanya di Setting, paling banyak 2 orang. Contohnya Ayah dan Bunda, dan namanya bisa diubah.
+- Tombol orang muncul hanya jika sudah diatur lebih dari 1 orang. Kalau belum diatur, atau hanya 1 orang, tombol itu tidak muncul.
+- Bagian **Catat** untuk input harian. Bagian **Riwayat** menampilkan catatan per hari, terbaru di atas.
+- Bagian **Dashboard** untuk bulan yang dipilih. Bulan berjalan dihitung dari tanggal 1 sampai hari ini: total pengeluaran, lalu konsumsi harian yaitu total itu dibagi jumlah harinya. Di HP, total Rupiah dan konsumsi harian ditampilkan lebih kecil supaya muat satu baris.
+- Kalau Setting tidak berisi 2 nama, dashboard tetap menampilkan **Pengeluaran Bruto**, **Pengecualian**, dan **Pengeluaran Netto**, tanpa nama orang.
+- Kalau 2 orang diatur, dashboard menampilkan per orang: pengeluaran bruto, pengecualian orang itu sendiri, dan pengeluaran netto setelah dikurangi pengecualiannya. Pengecualian Bunda memakai catatan Bunda, bukan catatan Ayah.
+- Bagian **Pengecualian** terpisah dari input awal. Pilih bulan, gulir daftar, centang beberapa catatan, lalu simpan. Catatan yang ditandai hanya mendapat ikon kecil di daftar, tanpa teks keterangan.
+- **Ekspor PDF** membuat laporan keuangan per bulan.
+- Cadangan JSON ikut menyimpan catatan keuangan dan nama orang. File cadangan lama tanpa bagian itu tetap bisa diimpor.
+
 **Lainnya**
-- Tab kelima berisi kotak fitur tambahan, dari yang sering dipakai. Urutannya kiri ke kanan lalu baris berikutnya: Listrik, PAM, Bensin, Tinggi & Berat Badan, Pulsa & Internet, Galon & Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, Keuangan.
-- Menyusul: Keuangan.
+- Tab kelima berisi kotak fitur tambahan, dari yang sering dipakai. Urutannya kiri ke kanan lalu baris berikutnya: Listrik, PAM, Bensin, Tinggi & Berat Badan, Pulsa & Internet, Galon & Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, Keuangan. Keuangan sudah bisa dibuka, tidak lagi Coming soon.
 
 **Laporan PDF**
 - Logbook per bulan: jam kerja, over, dan kegiatan setiap hari.
 - Perjalanan per bulan: versi ringkas satu halaman, atau versi harian dengan semua titik.
 - Bensin per tahun: grafik biaya per bulan, biaya per km, dan rincian per kendaraan.
+- Keuangan per bulan: total, konsumsi harian, rincian per orang jika 2 nama diatur, dan daftar pengeluaran. Catatan pengecualian ditandai di daftar laporan.
 
 **Data**
-- Export dan import semua data dalam satu file JSON (`.txt`).
+- Export dan import semua data dalam satu file JSON (`.txt`), termasuk catatan keuangan dan nama orang di menu Keuangan. Cadangan lama tanpa bagian Keuangan tetap bisa diimpor.
 - Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, Pulsa & Internet, Galon & Gas, dan Tinggi & Berat Badan menambah data, tidak menghapus yang sudah ada. Tombol pulsa di Setting tetap bertuliskan **Import pulsa**. Tombol badan bertuliskan **Import tinggi & berat**.
-- Data demo untuk mencoba semua tab dan laporan. Logbook tetap dari 1 Januari sampai hari ini. Perjalanan, bensin, listrik, PAM, rambut, servis, sakit, pijet, pulsa, galon, gas, serta tinggi dan berat mulai awal bulan tiga bulan lalu sampai kemarin. Hari ini dikosongkan supaya bisa dicoba. Beberapa hari perjalanan memakai ojek pagi, ojek pulang, kereta, atau MRT/LRT, dengan pola jam yang sama. Nama di data demo adalah Aku, Istri, Anak 1, dan Anak 2.
-- Hapus data per menu di Setting: perjalanan, logbook, bensin, listrik, PAM, rambut, servis, Ramadhan, pijet, sakit, pulsa dan internet, galon dan gas, serta tinggi dan berat. Bagian ini disembunyikan secara bawaan. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. Setiap hapus minta ketik HAPUS, dan menu lain tidak ikut terhapus.
+- Data demo untuk mencoba semua tab dan laporan. Logbook tetap dari 1 Januari sampai hari ini. Perjalanan, bensin, listrik, PAM, rambut, servis, sakit, pijet, pulsa, galon, gas, tinggi dan berat, serta keuangan mulai awal bulan tiga bulan lalu sampai kemarin. Hari ini dikosongkan supaya bisa dicoba. Beberapa hari perjalanan memakai ojek pagi, ojek pulang, kereta, atau MRT/LRT, dengan pola jam yang sama. Nama di data demo adalah Aku, Istri, Anak 1, dan Anak 2. Nama keuangan di data demo adalah Ayah dan Bunda.
+- Hapus data per menu di Setting: perjalanan, logbook, bensin, listrik, PAM, rambut, servis, Ramadhan, pijet, sakit, pulsa dan internet, galon dan gas, tinggi dan berat, serta keuangan. Bagian ini disembunyikan secara bawaan. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. Setiap hapus minta ketik HAPUS, dan menu lain tidak ikut terhapus.
 - Hapus semua data, dengan konfirmasi dan tombol Urungkan.
 
 **Setting**
 - **Export data** menawarkan dua pilihan: **Export to File** menyimpan file cadangan seperti sebelumnya, dan **Kirim ke WhatsApp** membagikan file cadangan yang sama. Kirim ke WhatsApp memakai aplikasi WhatsApp yang terpasang di HP. Kalau WhatsApp tidak bisa dibuka, aplikasi menampilkan pesan dan tidak gagal diam-diam.
 - **Tambah dari file** disembunyikan secara bawaan. Tekan **Tampilkan tambah dari file** untuk membuka tombol import dan contoh file, lalu **Sembunyikan tambah dari file** untuk menutupnya lagi.
 - **Hapus data per menu** disembunyikan secara bawaan, sama seperti Tambah dari file. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. **Hapus semua data** tetap terlihat.
+- **Siapa yang mengeluarkan uang** mengatur paling banyak 2 nama untuk menu Keuangan. Tombol orang di input Keuangan muncul hanya jika kedua nama diisi.
 - Kartu lain di Setting tetap ada: Import data, data demo, jam kerja, titik, bis, kendaraan, nama lengkap, akun, hapus semua data, tentang aplikasi, dan keluar.
 
 </details>
@@ -241,7 +264,7 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan tagline Catet Aja! Biar tidak terlewat."><br><b>Pembuka</b><br>Tertutup sendiri setelah 3 detik atau setelah diketuk</td>
+    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan tagline Catet Aja! dulu, Biar tidak terlewat."><br><b>Pembuka</b><br>Tertutup sendiri setelah 3 detik atau setelah diketuk</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik.png" alt="Catatan listrik meter prabayar"><br><b>Listrik</b><br>Sisa kWh dan isi token</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik-statistik.png" alt="Statistik listrik dengan rata-rata harian"><br><b>Statistik listrik</b><br>Hari tercatat dan rata-rata harian</td>
   </tr>
@@ -276,7 +299,7 @@ flowchart LR
     <td align="center" width="33%"><img src="docs/screenshots/bensin.png" alt="Riwayat bensin dengan km per liter dan prediksi"><br><b>Bensin</b><br>Km per liter dan prediksi isi berikutnya</td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Listrik, PAM, Bensin, Tinggi &amp; Berat Badan, Pulsa &amp; Internet, Galon &amp; Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, dan Keuangan"><br><b>Lainnya</b><br>Fitur tambahan, Keuangan masih menyusul</td>
+    <td align="center"><img src="docs/screenshots/lainnya.png" alt="Tab Lainnya dengan kotak Listrik, PAM, Bensin, Tinggi &amp; Berat Badan, Pulsa &amp; Internet, Galon &amp; Gas, Rambut, Servis, Sakit, Pijet, Ramadhan, dan Keuangan"><br><b>Lainnya</b><br>Fitur tambahan, termasuk Keuangan</td>
     <td></td>
     <td></td>
   </tr>
@@ -335,8 +358,8 @@ Kalau sudah selesai mencoba, tekan **Setting > Hapus semua data** dan mulai menc
 ## Data dan privasi
 
 - Semua catatan disimpan di penyimpanan privat aplikasi di HP. Tidak ada server.
-- Satu-satunya izin yang diminta adalah kamera, dan hanya saat tombol kamera odometer ditekan. Kalau ditolak, odometer tetap bisa diketik.
-- Foto odometer dibaca di HP, lalu dibuang. Tidak disimpan dan tidak dikirim. Aplikasi tidak punya izin internet.
+- Satu-satunya izin yang diminta adalah kamera, dan hanya saat tombol kamera odometer atau meteran listrik ditekan. Kalau ditolak, angkanya tetap bisa diketik.
+- Foto odometer dan meteran listrik dibaca di HP, lalu dibuang. Tidak disimpan dan tidak dikirim. Aplikasi tidak punya izin internet.
 - Login hanya pengaman ringan: password disimpan tanpa enkripsi, dan tidak ikut di file cadangan.
 - File cadangan dan laporan perjalanan memuat rutinitasmu. Pikirkan dulu sebelum membagikannya.
 - **Setting > Import data** mengganti semua data di HP, jadi lakukan **Export data** dulu. **Export data** bisa disimpan sebagai file atau dikirim lewat aplikasi WhatsApp di HP.
@@ -512,6 +535,10 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
   "badan": [
     { "id": 1, "d": "2026-12-01", "t": "", "nama": "Saya", "bb": 62.5, "tb": 170 }
   ],
+  "uang": [
+    { "id": 1, "d": "2026-12-20", "apa": "Belanja dapur", "rp": 85000, "orang": "Bunda" }
+  ],
+  "orangUang": ["Ayah", "Bunda"],
   "servis": [
     { "id": 1, "d": "2026-12-06", "t": "13:30", "v": "Motor A", "odo": 10380.4, "rp": 55000, "ket": "Ganti Oli", "lokasi": "Bengkel Jaya Motor" },
     { "id": 2, "d": "2026-12-07", "t": "", "v": "Motor A", "odo": 10410.2, "rp": 0, "ket": "Cek rem", "lokasi": "" }
@@ -534,7 +561,7 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 }
 ```
 
-`t` = jam, `odo` = odometer, `naik` = `ojek` kalau berangkat dari rumah atau dari parkiran naik ojek (kosong atau `motor` berarti kendaraan sendiri), `ojek` = `Gojek`, `Grab`, `Maxim`, `Opang`, atau `Lainnya`, `kendaraan` = `kereta` atau `mrt` saat naik kendaraan (kosong berarti bus; `mrt` tampil sebagai MRT/LRT), `bus` = kode dan nomor kendaraan, boleh kosong, `route` = rute, `kwh` = angka meter listrik dalam kWh (sisa prabayar, atau bacaan pascabayar; setelah isi token untuk prabayar), `meter` = `prabayar` atau `pascabayar` (kosong berarti prabayar), `sesi` = nomor sesi hitungan listrik, `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya ojek, potong rambut, pijet, servis, berobat, atau harga beli galon/gas, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`. Field lama tidak diganti nama.
+`t` = jam, `odo` = odometer, `naik` = `ojek` kalau berangkat dari rumah atau dari parkiran naik ojek (kosong atau `motor` berarti kendaraan sendiri), `ojek` = `Gojek`, `Grab`, `Maxim`, `Opang`, atau `Lainnya`, `kendaraan` = `kereta` atau `mrt` saat naik kendaraan (kosong berarti bus; `mrt` tampil sebagai MRT/LRT), `bus` = kode dan nomor kendaraan, boleh kosong, `route` = rute, `kwh` = angka meter listrik dalam kWh (sisa prabayar, atau bacaan pascabayar; setelah isi token untuk prabayar), `meter` = `prabayar` atau `pascabayar` (kosong berarti prabayar), `sesi` = nomor sesi hitungan listrik, `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya ojek, potong rambut, pijet, servis, berobat, harga beli galon/gas, atau jumlah pengeluaran, `apa` = pengeluaran tentang apa, `orang` = siapa yang mengeluarkan uang, `kecuali` = `true` kalau pengeluaran itu pengecualian, `orangUang` = paling banyak 2 nama untuk tombol orang di Keuangan, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`. Field lama tidak diganti nama.
 
 </details>
 
@@ -542,10 +569,12 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 
 Tampilan dan logikanya ada di satu file HTML tanpa library. Kode Java hanya menampilkan halaman itu, menyimpan file, dan menangani export, kirim cadangan ke WhatsApp, import, serta cetak PDF.
 
+Nama tampilan aplikasi **Catet Aja!**. File APK bernama `CatetAja-<versi>.apk`. `applicationId` tetap `id.catatperjalanan.umum`, jadi pembaruan dipasang di atas aplikasi yang sudah ada.
+
 ```
 app/src/main/
 ├── assets/index.html              tampilan dan logika aplikasi
-├── java/.../MainActivity.java     WebView, penyimpanan, export, kirim WhatsApp, import, cetak, kamera
+├── java/.../MainActivity.java     WebView, penyimpanan, export, kirim WhatsApp, import, cetak, kamera odometer dan meteran listrik
 ├── java/.../CadanganProvider.java file cadangan sementara untuk WhatsApp
 └── res/                           ikon, warna, dan tema
 .github/workflows/build-apk.yml    build dan rilis otomatis

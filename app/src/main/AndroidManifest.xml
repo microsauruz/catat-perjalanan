@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Satu-satunya izin: kamera, untuk membaca odometer. Tanpa izin internet, jadi semua data tetap di HP. -->
+    <!-- Satu-satunya izin: kamera, untuk membaca odometer dan meteran listrik. Tanpa izin internet, jadi semua data tetap di HP. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- WhatsApp perlu terlihat supaya cadangan bisa dikirim. Tidak ada izin internet. -->
     <queries>

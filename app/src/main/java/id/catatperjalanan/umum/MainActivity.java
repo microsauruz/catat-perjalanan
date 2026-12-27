@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
         else minta.deny();
     }
 
-    /** Memberi halaman akses kamera dan pilihan foto, hanya untuk membaca odometer. */
+    /** Memberi halaman akses kamera dan pilihan foto, untuk membaca odometer dan meteran listrik. */
     private class Kamera extends WebChromeClient {
         @Override
         public void onPermissionRequest(PermissionRequest minta) {
