@@ -277,12 +277,12 @@ public class MainActivity extends Activity {
                 try {
                     String aman = name == null ? "" : name.replaceAll("[^A-Za-z0-9._-]", "_");
                     if (aman.isEmpty() || text == null) {
-                        kabarShare(false, "WhatsApp tidak bisa dibuka. File cadangan tidak bisa disiapkan.");
+                        kabarShare(false, "WhatsApp tidak bisa dibuka. File tidak bisa disiapkan.");
                         return;
                     }
                     File dir = new File(getCacheDir(), "cadangan");
                     if (!dir.exists() && !dir.mkdirs()) {
-                        kabarShare(false, "WhatsApp tidak bisa dibuka. File cadangan tidak bisa disiapkan.");
+                        kabarShare(false, "WhatsApp tidak bisa dibuka. File tidak bisa disiapkan.");
                         return;
                     }
                     File file = new File(dir, aman);
@@ -308,9 +308,9 @@ public class MainActivity extends Activity {
                             // Coba paket WhatsApp berikutnya.
                         }
                     }
-                    kabarShare(false, "WhatsApp tidak bisa dibuka. Pastikan WhatsApp terpasang, atau pakai Export to File.");
+                    kabarShare(false, "WhatsApp tidak bisa dibuka. Pastikan WhatsApp terpasang, atau simpan file dulu.");
                 } catch (IOException | RuntimeException e) {
-                    kabarShare(false, "WhatsApp tidak bisa dibuka. Pakai Export to File.");
+                    kabarShare(false, "WhatsApp tidak bisa dibuka. Simpan file dulu.");
                 }
             });
         }

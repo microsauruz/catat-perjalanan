@@ -240,6 +240,9 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .ugorang button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);font-weight:600}
 .ugorang button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .ugorangi{display:grid;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.ugorangi div{display:flex;justify-content:space-between;gap:8px}
+.ugatas{margin:0 0 16px}.lsringkas .ugdua{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ugkotak{margin-top:10px}.ugkotakh{padding:12px 16px 8px}.ugkotakh b{font-size:16px}.ugkosong{margin:0;padding:0 16px 14px}
+.ugringkas{margin:-2px 0 8px}.ugringkas span{display:block}
 .tandai{display:flex;gap:8px}.tandai button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-weight:600}
 .tandai button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .plstat table{width:100%;border-collapse:collapse;font-size:14px}.plstat th,.plstat td{padding:6px 0;text-align:right;border-top:1px solid var(--line)}.plstat th:first-child,.plstat td:first-child{text-align:left}.plstat thead th{border-top:0;font-weight:500;color:var(--mute);font-size:13px}.plstat td:first-child{overflow-wrap:anywhere}
@@ -1549,6 +1552,7 @@ function importTambah(jenis, text) {
 let modeImport = "";
 window.importDone = text => {
   const mode = modeImport; modeImport = "";
+  if (mode === "uang") { if (text == null) return toast("File tidak bisa dibaca."); return importUang(text); }
   if (mode && text != null) return importTambah(mode, text);
   if (text == null) return toast("File tidak bisa dibaca.");
   let x; try { x = bacaBackup(text); } catch (e) { return toast("Ini bukan file cadangan yang benar. Data di HP tidak berubah."); }
@@ -1997,18 +2001,31 @@ function rekapUang(bln) {
     const milik = xs.filter(x => x.orang === nama), bruto = milik.reduce((s,x) => s + x.rp, 0), kec = milik.filter(x => x.kecuali).reduce((s,x) => s + x.rp, 0);
     return {nama, bruto, kecuali:kec, netto:bruto - kec};
   });
-  return {awal, akhir, hari, xs, total, kecuali, netto:total - kecuali, harian:hari ? Math.round(total / hari) : 0, orang};
+  const netto = total - kecuali;
+  return {awal, akhir, hari, xs, total, kecuali, netto, harian:hari ? Math.round(total / hari) : 0, harianNetto:hari ? Math.round(netto / hari) : 0, orang};
 }
-function itemUang(x) {
-  const orang = x.orang ? `<span class="small mute">${esc(x.orang)}</span>` : "";
+function itemUang(x, tanpaOrang) {
+  const orang = !tanpaOrang && x.orang ? `<span class="small mute">${esc(x.orang)}</span>` : "";
   return `<button class="hari isi num" data-ugedit="${x.id}"><span><b>${esc(x.apa)}</b>${x.kecuali ? IKON_KECUALI : ""}${orang}</span><span class="k"><b>${rupiah(x.rp)}</b></span></button>`;
+}
+function daftarKotakUang(xs) {
+  if (!duaOrang()) return `<div class="card list">${xs.map(x => itemUang(x)).join("")}</div>`;
+  const nama = orangUang(), sisa = xs.filter(x => !nama.includes(x.orang));
+  const kotak = (judul, milik, kosong) => `<section class="card list ugkotak" data-ugkotak="${esc(judul)}"><div class="ugkotakh"><b>${esc(judul)} :</b></div>
+      ${milik.length ? milik.map(x => itemUang(x, true)).join("") : `<p class="mute small ugkosong">${kosong}</p>`}</section>`;
+  return nama.map(n => kotak(n, xs.filter(x => x.orang === n), `Belum ada catatan ${n} hari ini.`)).join("")
+    + (sisa.length ? kotak("Lainnya", sisa, "") : "");
+}
+function ringkasOrangUang(xs) {
+  if (!duaOrang()) return "";
+  return `<div class="ugringkas small mute num">${orangUang().map(n => `<span data-ugtotal="${esc(n)}">${esc(n)} : ${rupiah(xs.filter(x => x.orang === n).reduce((s,x) => s + x.rp, 0))}</span>`).join("")}</div>`;
 }
 function daftarHariUang(k) {
   const xs = db.uang.filter(x => x.d === k).sort(urutUang);
   if (!xs.length) return `<p class="mute catatan" style="margin-top:16px">Belum ada pengeluaran pada ${hariTgl(k)}.</p>`;
   const total = xs.reduce((s,x) => s + x.rp, 0);
   return `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${xs.length} catatan · ${rupiah(total)}</span></div>
-    <div class="card list">${xs.map(itemUang).join("")}</div>`;
+    ${ringkasOrangUang(xs)}${daftarKotakUang(xs)}`;
 }
 function navHariUang(k) {
   return `<div class="tgl lsnav"><button data-ugshift="-1" aria-label="Hari sebelumnya">‹</button>
@@ -2047,15 +2064,17 @@ function riwayatUang() {
   if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada pengeluaran. Catat dari bagian Catat.</p>`;
   for (const k of Object.keys(hari).sort().reverse()) {
     const xs = hari[k], total = xs.reduce((s,x) => s + x.rp, 0);
-    h += `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${rupiah(total)}</span></div><div class="card list">${xs.map(itemUang).join("")}</div>`;
+    h += `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${xs.length} catatan · ${rupiah(total)}</span></div>${ringkasOrangUang(xs)}${daftarKotakUang(xs)}`;
   }
   return h;
 }
 function dashUang(bln) {
   const r = rekapUang(bln), periode = bln === kalender().slice(0,7) ? `1 sampai ${asDate(r.akhir).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}` : monthName(bln);
-  let h = navBulanUang(bln) + `<div class="atas">${tombolLap("uang")}</div>
-    <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Total pengeluaran</span><b class="ugrp">${rupiah(r.total)}</b></div>
-      <div><span class="mute">Konsumsi harian</span><b class="ugrp">${rupiah(r.harian)}</b></div></div>
+  let h = navBulanUang(bln) + `<div class="atas ugatas"><button class="btn kecil" data-ugekspor>Ekspor</button><button class="btn kecil" data-ugimpor>Import</button></div>
+    <section class="card porsi num lsringkas"><div class="dua"><div><span class="mute">Total pengeluaran netto</span><b class="ugrp">${rupiah(r.netto)}</b></div>
+      <div><span class="mute">Konsumsi harian netto</span><b class="ugrp">${rupiah(r.harianNetto)}</b></div></div>
+      <div class="dua ugdua"><div><span class="mute">Total pengeluaran bruto</span><b class="ugrp">${rupiah(r.total)}</b></div>
+      <div><span class="mute">Konsumsi harian bruto</span><b class="ugrp">${rupiah(r.harian)}</b></div></div>
       <p class="small mute" style="margin:8px 0 0">${periode}. Total dibagi ${r.hari} hari.</p></section>`;
   if (duaOrang()) h += `<section class="card">${r.orang.map(o => `<div class="ugorangi"><b>${esc(o.nama)}</b>
       <div><span class="mute">Pengeluaran bruto</span><b class="num">${rupiah(o.bruto)}</b></div>
@@ -2090,16 +2109,21 @@ function simpanUang(f, id) {
     if (!orangList.includes(orang)) return fail("Pilih siapa yang mengeluarkan uang.");
   }
   const old = id ? db.uang.find(x => x.id === id) : null;
+  const sama = db.uang.some(y => y.id !== id && y.d === tgl && y.apa === apa && y.rp === rp);
+  const cek = [tgl, apa, rp].join("|");
+  if (sama && f.dataset.ok !== cek) { f.dataset.ok = cek; return fail("Catatan ini sama: tanggal, keterangan, dan rupiah sudah ada. Kalau masih yakin, tekan Simpan sekali lagi."); }
   const x = {id: id || idBaru(db.uang), d:tgl, apa, rp};
   if (orang) x.orang = orang;
   if (old && old.kecuali) x.kecuali = true;
   return ubah(() => { db.uang = db.uang.filter(y => y.id !== x.id).concat(x); view.hari = tgl; }, "Pengeluaran tersimpan");
 }
+function batalDobelUang(f) { delete f.dataset.ok; }
 function pasangUang() {
   const f = $("#uform"); if (f) {
     let tgl = f.dataset.d;
-    $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; tgl = k; f.dataset.d = k; view.hari = k; $("#ugd span").textContent = hariTgl(k); $("#ugdaftar").innerHTML = daftarHariUang(k); });
-    f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; batalDobelUang(f); tgl = k; f.dataset.d = k; view.hari = k; $("#ugd span").textContent = hariTgl(k); $("#ugdaftar").innerHTML = daftarHariUang(k); });
+    f.addEventListener("input", () => batalDobelUang(f));
+    f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; batalDobelUang(f); const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
     f.onsubmit = ev => { ev.preventDefault(); simpanUang(f, 0); };
   }
   const k = $("#ugkecuali"); if (k) k.onsubmit = ev => {
@@ -2117,8 +2141,9 @@ function openUang(id) {
     <div class="two"><button type="button" class="link" data-close>Batal</button><button type="button" class="link danger" data-ughapus>Hapus</button></div></form>`;
   const f = sheet.querySelector("form");
   let tgl = old.d;
-  $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; tgl = k; f.dataset.d = k; $("#ugd span").textContent = hariTgl(k); });
-  f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  $("#ugd").onclick = () => pickDate(tgl, k => db.uang.some(x => x.d === k), k => { if (k > kalender()) return; batalDobelUang(f); tgl = k; f.dataset.d = k; $("#ugd span").textContent = hariTgl(k); });
+  f.addEventListener("input", () => batalDobelUang(f));
+  f.addEventListener("click", ev => { const b = ev.target.closest("[data-ugorang]"); if (!b) return; batalDobelUang(f); const g = b.parentNode; g.dataset.nilai = b.dataset.ugorang; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   f.onsubmit = ev => { ev.preventDefault(); if (simpanUang(f, id)) sheet.close(); };
   f.querySelector("[data-ughapus]").onclick = () => { if (ubah(() => { db.uang = db.uang.filter(y => y.id !== id); }, "Pengeluaran dihapus")) sheet.close(); };
   sheet.showModal(); sheet.scrollTop = 0;
@@ -2134,6 +2159,91 @@ function lapUang(bln) {
   isi += Object.keys(hari).map(k => `<h2 class="kd">${hariTgl(k)}</h2>` + hari[k].map(x => `<div class="br">${esc(x.apa)}${x.kecuali ? " ●" : ""}${x.orang ? " · " + esc(x.orang) : ""} · ${rupiah(x.rp)}</div>`).join("")).join("")
     || `<p>Tidak ada pengeluaran di bulan ini.</p>`;
   return halamanLap(`Keuangan ${nm}`, isi, `.kd{padding:14pt 0 5pt}.br{border-bottom:.75pt solid #d9cfd1;padding:4pt 0}`);
+}
+const kodeUang = x => [x.d, String(x.apa || "").trim().toLowerCase(), x.rp, String(x.orang || "").trim().toLowerCase()].join("|");
+const namaFileUang = () => `catet-aja-keuangan-${kalender()}.txt`;
+function teksUang() {
+  return JSON.stringify({aplikasi:"catat-aja-keuangan", versi:1, dibuat:new Date().toISOString(), orangUang:orangUang(), uang:db.uang.map(x => {
+    const y = {id:x.id, d:x.d, apa:x.apa, rp:x.rp}; if (x.orang) y.orang = x.orang; if (x.kecuali) y.kecuali = true; return y; })}, null, 1);
+}
+function openEksporUang() {
+  sheet.className = "uang";
+  sheet.innerHTML = `<form><h2>Ekspor</h2>
+    <p class="mute" style="margin:0 0 14px">Pilih laporan PDF, atau file TXT untuk memindahkan catatan keuangan ke perangkat lain.</p>
+    <button type="button" class="btn" style="width:100%;margin-bottom:8px" data-ugpdf ${db.uang.length ? "" : "disabled style='opacity:.5'"}>Ekspor PDF</button>
+    <button type="button" class="btn" style="width:100%" data-ugtxt>Ekspor TXT</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+function openTxtUang() {
+  sheet.className = "uang";
+  sheet.innerHTML = `<form><h2>Ekspor TXT</h2>
+    <p class="mute" style="margin:0 0 14px">File ini untuk memindahkan catatan keuangan ke perangkat lain. Contohnya catatan Bunda diimpor ke perangkat Ayah, atau sebaliknya.</p>
+    <button type="button" class="btn" style="width:100%;margin-bottom:8px" data-ugtxtfile>Simpan ke perangkat</button>
+    <button type="button" class="btn" style="width:100%" data-ugtxtwa>Kirim ke WhatsApp</button>
+    <div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+function namaDiFileUang(src) {
+  const names = [];
+  const tambah = n => { const t = String(n || "").trim(); if (t && !names.some(x => x.toLowerCase() === t.toLowerCase())) names.push(t); };
+  (src.orangUang || []).forEach(tambah);
+  (src.uang || []).forEach(x => tambah(x && x.orang));
+  return names;
+}
+function bacaUangPindah(text) {
+  const src = JSON.parse(String(text).replace(/^\ufeff/, ""));
+  if (!src || src.aplikasi !== "catat-aja-keuangan" || !Array.isArray(src.uang)) throw 0;
+  const tgl = k => typeof k === "string" && !!parseDmy(dmy(k));
+  const teks = (v, n) => typeof v === "string" && v.trim().length <= n;
+  let orangUang = [];
+  if (src.orangUang != null) {
+    if (!Array.isArray(src.orangUang) || src.orangUang.length > 2 || !src.orangUang.every(x => typeof x === "string" && x.trim())) throw 0;
+    orangUang = src.orangUang.map(x => x.trim().slice(0,30));
+  }
+  const idUg = new Set(), uang = src.uang.map(x => {
+    if (!(x && tgl(x.d) && teks(x.apa, 80) && x.apa.trim() && Number.isSafeInteger(x.rp) && x.rp >= 0 && Number.isSafeInteger(x.id) && x.id > 0 && !idUg.has(x.id))) throw 0;
+    idUg.add(x.id); const y = {id:x.id, d:x.d, apa:x.apa.trim().slice(0,80), rp:x.rp};
+    if (x.orang != null) { if (typeof x.orang !== "string") throw 0; y.orang = x.orang.trim().slice(0,30); }
+    if (x.kecuali === true) y.kecuali = true;
+    return y; });
+  return {orangUang, uang};
+}
+function tolakNamaUang(asing) {
+  sheet.className = "uang";
+  sheet.innerHTML = `<form><h2>Impor ditolak</h2>
+    <p style="margin:0 0 8px">Nama di file harus juga ada di Setting perangkat ini. Profil nama harus sama, misalnya kedua perangkat punya Ayah dan Bunda.</p>
+    <p style="margin:0 0 16px">Nama yang tidak dikenal: <b>${asing.map(esc).join(", ")}</b>.</p>
+    <div class="two"><button type="button" class="link" data-close>Tutup</button></div></form>`;
+  sheet.showModal(); sheet.scrollTop = 0;
+}
+function importUang(text) {
+  let src; try { src = bacaUangPindah(text); } catch (e) { return toast("Ini bukan file keuangan yang benar. Data di HP tidak berubah."); }
+  const setting = orangUang(), asing = namaDiFileUang(src).filter(n => !setting.some(s => s.toLowerCase() === n.toLowerCase()));
+  if (asing.length) return tolakNamaUang(asing);
+  const punya = new Map(db.uang.map(x => [kodeUang(x), x])), baru = []; let dobel = 0, kecualiIkut = 0;
+  src.uang.forEach(x => {
+    const k = kodeUang(x), ada = punya.get(k);
+    if (ada) { dobel++; if (x.kecuali && !ada.kecuali) kecualiIkut++; return; }
+    punya.set(k, x); baru.push(x);
+  });
+  const tgl = baru.map(x => x.d).sort();
+  sheet.className = "uang";
+  sheet.innerHTML = `<form><h2>Import keuangan</h2>
+    <p style="margin:0 0 8px"><b>${baru.length} catatan baru</b>${baru.length ? ` akan ditambahkan${tgl.length ? `, dari ${dmy(tgl[0])} sampai ${dmy(tgl[tgl.length-1])}` : ""}. Catatan yang sudah ada tidak digandakan.` : "."}</p>
+    ${dobel ? `<p class="mute" style="margin:0 0 8px">${dobel} catatan dilewati karena sudah ada.</p>` : ""}
+    ${kecualiIkut ? `<p class="mute" style="margin:0 0 8px">${kecualiIkut} pengecualian ikut ditandai pada catatan yang sudah ada.</p>` : ""}
+    <p class="mute" style="margin:0 0 8px">Pengecualian pada catatan baru ikut terbawa. Catatan bertanggal mundur tetap ditambahkan.</p>
+    ${baru.length || kecualiIkut ? `<button class="go" style="margin-top:8px">${baru.length ? `Tambahkan ${baru.length} catatan` : "Tandai pengecualian"}</button>` : ""}
+    <div class="two"><button type="button" class="link" data-close>${baru.length || kecualiIkut ? "Batal" : "Tutup"}</button></div></form>`;
+  sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); if (!baru.length && !kecualiIkut) return; sheet.close();
+    const id = idBaru(db.uang);
+    view = {tab:"uang", mode:"dash", bulanUang:view.bulanUang || kalender().slice(0,7)};
+    ubah(() => {
+      baru.forEach((x,i) => { const y = {id:id+i, d:x.d, apa:x.apa, rp:x.rp}; if (x.orang) y.orang = x.orang; if (x.kecuali) y.kecuali = true; db.uang.push(y); });
+      if (kecualiIkut) src.uang.forEach(x => { if (!x.kecuali) return; const ada = db.uang.find(y => kodeUang(y) === kodeUang(x)); if (ada) ada.kecuali = true; });
+    }, baru.length ? `${baru.length} catatan keuangan ditambahkan` : "Pengecualian keuangan ditandai"); scrollTo(0,0); };
+  sheet.showModal(); sheet.scrollTop = 0;
 }
 
 // Kotak-kotak di tab Lainnya: [ikon, nama, warna, tab yang dibuka]. Tanpa tab = belum jadi.
@@ -2215,12 +2325,23 @@ function openEksporPilih() {
     <div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
   sheet.showModal(); sheet.scrollTop = 0;
 }
+let jenisShare = "";
 function kirimWhatsApp() {
+  jenisShare = "cadangan";
   const name = `catet-aja-${kalender()}.txt`, text = backupText();
   if (native && typeof native.shareWhatsApp === "function") native.shareWhatsApp(name, text);
   else toast("WhatsApp tidak bisa dibuka. Kirim ke WhatsApp hanya dari aplikasi Android. Pakai Export to File.");
 }
-window.shareDone = (ok, pesan) => toast(ok ? "WhatsApp dibuka untuk mengirim cadangan" : (pesan || "WhatsApp tidak bisa dibuka. Pakai Export to File."));
+function kirimWhatsAppUang() {
+  jenisShare = "uang";
+  const name = namaFileUang(), text = teksUang();
+  if (native && typeof native.shareWhatsApp === "function") native.shareWhatsApp(name, text);
+  else toast("WhatsApp tidak bisa dibuka. Kirim ke WhatsApp hanya dari aplikasi Android. Pakai Simpan ke perangkat.");
+}
+window.shareDone = (ok, pesan) => {
+  const uang = jenisShare === "uang"; jenisShare = "";
+  toast(ok ? (uang ? "WhatsApp dibuka untuk mengirim catatan keuangan" : "WhatsApp dibuka untuk mengirim cadangan") : (pesan || (uang ? "WhatsApp tidak bisa dibuka. Pakai Simpan ke perangkat." : "WhatsApp tidak bisa dibuka. Pakai Export to File.")));
+};
 
 // ---- Listrik ----
 // Prabayar: sisa kWh turun saat dipakai dan naik saat isi token.
@@ -4293,6 +4414,12 @@ document.addEventListener("click", ev => {
   else if (d.ugshift) { const k = shift(view.hari, +d.ugshift); if (k <= kalender()) { view.hari = k; render(); } }
   else if ("ugpilih" in d) pickDate(view.hari, k => db.uang.some(x => x.d === k), k => { view.hari = k; render(); });
   else if (d.ugedit) openUang(+d.ugedit);
+  else if ("ugekspor" in d) openEksporUang();
+  else if ("ugimpor" in d) pilihFile("uang");
+  else if ("ugpdf" in d) { sheet.close(); openEkspor("uang"); }
+  else if ("ugtxt" in d) openTxtUang();
+  else if ("ugtxtfile" in d) { sheet.close(); ekspor(namaFileUang(), teksUang()); }
+  else if ("ugtxtwa" in d) { sheet.close(); kirimWhatsAppUang(); }
   else if (d.ugbulan) { const [y,m] = (view.bulanUang || kalender().slice(0,7)).split("-").map(Number), x = new Date(y, m-1 + +d.ugbulan, 1), b = x.getFullYear() + "-" + p2(x.getMonth()+1); if (b <= kalender().slice(0,7)) { view.bulanUang = b; render(); scrollTo(0,0); } }
   else if (d.pltahun) { view.tahun = +d.pltahun; render(); }
   else if (d.pjedit) openPijet(+d.pjedit);
