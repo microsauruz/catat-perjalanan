@@ -225,7 +225,7 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .kamHasil canvas{width:100%;border-radius:12px}.kamHasil strong{font-size:44px;line-height:1.1}.kamHasil p{margin:0}.kamHasil .awas{color:#ffd166}
 .kamHasil .btn{color:var(--ink)}.kamHasil .btn.utama{color:var(--on)}
 .lsmode{margin-bottom:12px}
-.lsnav{margin:0 0 12px;background:var(--card);border-radius:18px}.lsnav .pilih{font-size:17px;font-weight:700}
+.lsnav{margin:0 0 12px;background:var(--card);border-radius:18px}.lsnav .pilih{display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
 .hari[aria-current]{background:var(--field)}
 .ls .k b{font-size:18px}.ls .bad{font-weight:600}.hari.token{border-left:5px solid #b86e00;padding-left:11px}
 .tkn{display:inline-block;font-style:normal;font-size:12px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;background:#ffe3a3;color:#4a3600;margin-right:6px}
@@ -243,6 +243,8 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .ugatas{margin:0 0 16px}.lsringkas .ugdua{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .ugkotak{margin-top:10px}.ugkotakh{padding:12px 16px 8px}.ugkotakh b{font-size:16px}.ugkosong{margin:0;padding:0 16px 14px}
 .ugringkas{margin:-2px 0 8px}.ugringkas span{display:block}
+.ugriwayat{margin:0 0 12px}
+.hargabbm{align-items:end}.hargabbm label{min-height:2.6em}
 .tandai{display:flex;gap:8px}.tandai button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-weight:600}
 .tandai button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .plstat table{width:100%;border-collapse:collapse;font-size:14px}.plstat th,.plstat td{padding:6px 0;text-align:right;border-top:1px solid var(--line)}.plstat th:first-child,.plstat td:first-child{text-align:left}.plstat thead th{border-top:0;font-weight:500;color:var(--mute);font-size:13px}.plstat td:first-child{overflow-wrap:anywhere}
@@ -374,6 +376,7 @@ const biayaOjek = d => {
 const SPEK = {"Motor A":{kml:45, tangki:5, ikon:"motor"}, "Motor B":{kml:50, tangki:4, ikon:"motor"}, "Mobil":{kml:12, tangki:40, ikon:"mobil"}};
 const KENDARAAN = Object.keys(SPEK);
 const JENIS_BBM = ["Pertalite", "Pertamax"];
+const HARGA_BBM = {Pertalite:10000, Pertamax:15950};
 // ===============================================
 const MOTOR = `<circle cx="7.5" cy="22.5" r="3.7"/><circle cx="24.5" cy="22.5" r="3.7"/><path d="M11.2 22.5h6l2.6-7M20 9h-3.2M20 9l4.5 13.5M4 18.500c.6-2.300 2.200-3.500 4.500-3.500h4.500l2.300 4.500"/><path d="M5.500 12h7.500"/>`;
 const flip = x => `<g transform="matrix(-1 0 0 1 32 0)">${x}</g>`;
@@ -477,10 +480,16 @@ db.galon = db.galon || []; // beli dan pasang galon atau gas
 db.badan = db.badan || []; // ukur tinggi dan berat badan
 db.uang = db.uang || []; // pengeluaran harian
 db.orangUang = Array.isArray(db.orangUang) ? db.orangUang.filter(x => typeof x === "string" && x.trim()).map(x => x.trim().slice(0,30)).slice(0,2) : [];
+if (db.hargaBbm && typeof db.hargaBbm === "object") {
+  const h = {};
+  for (const j of JENIS_BBM) { const n = db.hargaBbm[j]; if (Number.isSafeInteger(n) && n > 0) h[j] = n; }
+  if (Object.keys(h).length) db.hargaBbm = h; else delete db.hargaBbm;
+} else delete db.hargaBbm;
 // Versi sebelumnya hanya menyimpan keterangan, tanpa jenis.
 const normalLibur = x => typeof x === "string" ? {jenis:JENIS_LIBUR[0], ket:x} : x;
 for (const k in db.libur) db.libur[k] = normalLibur(db.libur[k]);
 const spek = v => (db.spek && db.spek[v]) || SPEK[v];
+const hargaBbm = j => { const n = db.hargaBbm && db.hargaBbm[j]; return Number.isSafeInteger(n) && n > 0 ? n : (HARGA_BBM[j] || 0); };
 const namaKend = v => (spek(v) || {}).nama || v;
 const ikonKend = v => { const i = (spek(v) || {}).ikon || (SPEK[v] || {}).ikon; return i === "mobil" ? "mobil" : "motor"; };
 const bis = () => db.bis || BIS;
@@ -1102,7 +1111,7 @@ function parseDmy(t) {
   return shift(k,0) === k ? k : null; // menolak 31-02-2026
 }
 // ---- Export dan import JSON ----
-function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, listrik:db.listrik, meterListrik:db.meterListrik, sesiListrik:db.sesiListrik, rambut:db.rambut, servis:db.servis, pam:db.pam, ramadhan:db.ramadhan, pijet:db.pijet, sakit:db.sakit, pulsa:db.pulsa, galon:db.galon, badan:db.badan, uang:db.uang, orangUang:db.orangUang, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
+function backupText() { return JSON.stringify({aplikasi:"catat-perjalanan-umum", versi:1, dibuat:new Date().toISOString(), days:db.days, fuel:db.fuel, listrik:db.listrik, meterListrik:db.meterListrik, sesiListrik:db.sesiListrik, rambut:db.rambut, servis:db.servis, pam:db.pam, ramadhan:db.ramadhan, pijet:db.pijet, sakit:db.sakit, pulsa:db.pulsa, galon:db.galon, badan:db.badan, uang:db.uang, orangUang:db.orangUang, hargaBbm:db.hargaBbm, libur:db.libur, luar:db.luar, log:db.log, titik:db.titik, spek:db.spek, bis:db.bis, lengkap:db.lengkap, jam:db.jam}, null, 1); }
 // Isi file diperiksa dan disusun ulang, supaya file rusak atau salah tidak merusak catatan.
 function bacaBackup(text) {
   const src = JSON.parse(text.replace(/^\ufeff/, ""));
@@ -1226,6 +1235,10 @@ function bacaBackup(text) {
     return y; });
   let orangUang = [];
   if (src.orangUang != null) { cek(Array.isArray(src.orangUang) && src.orangUang.length <= 2 && src.orangUang.every(x => typeof x === "string" && x.trim())); orangUang = src.orangUang.map(x => x.trim().slice(0,30)); }
+  let hargaBbm;
+  if (src.hargaBbm != null) { cek(src.hargaBbm && typeof src.hargaBbm === "object" && !Array.isArray(src.hargaBbm)); hargaBbm = {};
+    for (const j of JENIS_BBM) { const n = src.hargaBbm[j]; if (n == null) continue; cek(Number.isSafeInteger(n) && n > 0); hargaBbm[j] = n; }
+    if (!Object.keys(hargaBbm).length) hargaBbm = undefined; }
   let ttk;
   for (const s of STEPS) { const x = src.titik && src.titik[s.id]; if (!x) continue; const y = {};
     if (x.nama != null) { cek(typeof x.nama === "string" && x.nama.trim()); y.nama = x.nama.trim().slice(0,40); }
@@ -1245,7 +1258,7 @@ function bacaBackup(text) {
   let meterListrik, sesiListrik;
   if (src.meterListrik != null) { cek(src.meterListrik === "prabayar" || src.meterListrik === "pascabayar"); meterListrik = src.meterListrik; }
   if (src.sesiListrik != null) { cek(Number.isSafeInteger(src.sesiListrik) && src.sesiListrik > 0); sesiListrik = src.sesiListrik; }
-  return {days, fuel, listrik, meterListrik, sesiListrik, rambut, servis, pam, ramadhan, pijet, sakit, pulsa, galon, badan, uang, orangUang, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
+  return {days, fuel, listrik, meterListrik, sesiListrik, rambut, servis, pam, ramadhan, pijet, sakit, pulsa, galon, badan, uang, orangUang, hargaBbm, libur, luar, log, titik:ttk, spek:sp, bis:bs, jam:jk, lengkap:typeof src.lengkap === "string" ? src.lengkap.trim().slice(0,60) : ""};
 }
 // ---- Import bensin dan logbook: menambah, tidak mengganti ----
 // Nama kolomnya sengaja mudah ditulis dari Excel. File cadangan lengkap juga bisa dipakai.
@@ -1563,7 +1576,7 @@ window.importDone = text => {
     <button class="go">Ganti dengan cadangan</button><div class="two"><button type="button" class="link" data-close>Batal</button></div></form>`;
   sheet.querySelector("form").onsubmit = ev => { ev.preventDefault(); sheet.close();
     const rusak = broken; broken = false;
-    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.listrik = x.listrik; if (x.meterListrik) db.meterListrik = x.meterListrik; else delete db.meterListrik; if (x.sesiListrik) db.sesiListrik = x.sesiListrik; else delete db.sesiListrik; db.rambut = x.rambut; db.servis = x.servis; db.pam = x.pam; db.ramadhan = x.ramadhan; db.pijet = x.pijet; db.sakit = x.sakit; db.pulsa = x.pulsa; db.galon = x.galon; db.badan = x.badan; db.uang = x.uang || []; db.orangUang = x.orangUang || []; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
+    if (!ubah(() => { db.days = x.days; db.fuel = x.fuel; db.listrik = x.listrik; if (x.meterListrik) db.meterListrik = x.meterListrik; else delete db.meterListrik; if (x.sesiListrik) db.sesiListrik = x.sesiListrik; else delete db.sesiListrik; db.rambut = x.rambut; db.servis = x.servis; db.pam = x.pam; db.ramadhan = x.ramadhan; db.pijet = x.pijet; db.sakit = x.sakit; db.pulsa = x.pulsa; db.galon = x.galon; db.badan = x.badan; db.uang = x.uang || []; db.orangUang = x.orangUang || []; if (x.hargaBbm) db.hargaBbm = x.hargaBbm; else delete db.hargaBbm; db.libur = x.libur; db.luar = x.luar; db.log = x.log; if (x.titik) db.titik = x.titik; else delete db.titik; if (x.spek) db.spek = x.spek; else delete db.spek; if (x.bis) db.bis = x.bis; else delete db.bis; if (x.jam) db.jam = x.jam; else delete db.jam; if (x.lengkap) db.lengkap = x.lengkap; }, "Data cadangan dipulihkan")) broken = rusak; };
   sheet.showModal();
 };
 function pilihFile(mode = "") {
@@ -2037,6 +2050,18 @@ function navBulanUang(bln) {
     <button class="pilih" disabled>${monthName(bln)}</button>
     <button data-ugbulan="1" aria-label="Bulan berikutnya" ${bln >= kalender().slice(0,7) ? "disabled" : ""}>›</button></div>`;
 }
+function gantiBulanUang(n) {
+  const b = geserBulanUang(view.bulanUang || kalender().slice(0,7), n);
+  if (b <= kalender().slice(0,7)) { view.bulanUang = b; render(); scrollTo(0,0); }
+}
+function daftarRiwayatUang(list) {
+  const hari = {};
+  list.forEach(x => (hari[x.d] ||= []).push(x));
+  return Object.keys(hari).sort().reverse().map(k => {
+    const xs = hari[k], total = xs.reduce((s,x) => s + x.rp, 0);
+    return `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${xs.length} catatan · ${rupiah(total)}</span></div>${ringkasOrangUang(xs)}${daftarKotakUang(xs)}`;
+  }).join("");
+}
 function formUang(e) {
   const orang = orangUang(), pilih = e.orang && orang.includes(e.orang) ? e.orang : (orang.length === 1 ? orang[0] : "");
   const tombol = duaOrang() ? `<div class="f"><span class="lbl">Siapa yang mengeluarkan</span><div class="ugorang" data-nilai="${esc(pilih)}">${orang.map(n => `<button type="button" data-ugorang="${esc(n)}" aria-pressed="${n === pilih}">${esc(n)}</button>`).join("")}</div></div>` : "";
@@ -2058,15 +2083,16 @@ function uangView() {
     <div id="ugdaftar">${daftarHariUang(k)}</div>`;
 }
 function riwayatUang() {
-  const list = [...db.uang].sort(urutUang).reverse(), hari = {};
-  list.forEach(x => (hari[x.d] ||= []).push(x));
-  let h = `<div class="atas">${tombolLap("uang")}</div>`;
-  if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada pengeluaran. Catat dari bagian Catat.</p>`;
-  for (const k of Object.keys(hari).sort().reverse()) {
-    const xs = hari[k], total = xs.reduce((s,x) => s + x.rp, 0);
-    h += `<div class="bulan"><h2>${hariTgl(k)}</h2><span class="small mute num">${xs.length} catatan · ${rupiah(total)}</span></div>${ringkasOrangUang(xs)}${daftarKotakUang(xs)}`;
-  }
-  return h;
+  const cara = view.riwayatUang === "semua" ? "semua" : "bulan", bln = view.bulanUang || (view.bulanUang = kalender().slice(0,7));
+  const pilih = `<div class="seg uang ugriwayat">${[["bulan","Per bulan"],["semua","Semua"]].map(([m,l]) => `<button data-ugriwayat="${m}" aria-pressed="${m === cara}">${l}</button>`).join("")}</div>`;
+  const list = cara === "bulan"
+    ? db.uang.filter(x => x.d.slice(0,7) === bln).sort(urutUang).reverse()
+    : [...db.uang].sort(urutUang).reverse();
+  let h = pilih + (cara === "bulan" ? navBulanUang(bln) : "") + `<div class="atas ugatas"><button class="btn kecil" data-ugekspor>Ekspor</button><button class="btn kecil" data-ugimpor>Import</button></div>`;
+  const isi = !db.uang.length ? `<p class="card mute" style="margin-top:12px">Belum ada pengeluaran. Catat dari bagian Catat.</p>`
+    : !list.length ? `<p class="card mute" style="margin-top:12px">Belum ada pengeluaran di bulan ini.</p>`
+    : daftarRiwayatUang(list);
+  return h + `<div id="ugriwayat"${cara === "bulan" ? ` data-uggeser` : ""}>${isi}</div>`;
 }
 function dashUang(bln) {
   const r = rekapUang(bln), periode = bln === kalender().slice(0,7) ? `1 sampai ${asDate(r.akhir).toLocaleDateString("id-ID",{day:"numeric",month:"long"})}` : monthName(bln);
@@ -2132,6 +2158,16 @@ function pasangUang() {
     const bln = view.bulanUang || kalender().slice(0,7), awal = bln + "-01", akhir = akhirBulanUang(bln);
     ubah(() => { db.uang.forEach(x => { if (x.d < awal || x.d > akhir) return; if (pilih.has(x.id)) x.kecuali = true; else delete x.kecuali; }); }, "Pengecualian tersimpan");
   };
+  const geser = $("#ugriwayat[data-uggeser]");
+  if (geser) {
+    let x0 = 0, y0 = 0;
+    geser.addEventListener("touchstart", ev => { const t = ev.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; }, {passive:true});
+    geser.addEventListener("touchend", ev => {
+      const t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      gantiBulanUang(dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
 }
 function openUang(id) {
   const old = db.uang.find(x => x.id === id); if (!old) return;
@@ -2276,7 +2312,9 @@ function fuelView() {
 function hitungLiter(f) { const h = intNum(f.harga.value), rp = intNum(f.rp.value); return h && rp ? Math.round(rp/h*100)/100 : 0; }
 function showLiter(f) { const n = hitungLiter(f); f.querySelector("[data-liter]").textContent = n ? liter(n) + " liter" : "–"; }
 function openFuel(id) {
-  const old = db.fuel.find(x => x.id === id), last = [...db.fuel].sort((a,b) => b.id - a.id)[0] || {}, e = old || {v:last.v, bbm:last.bbm, d:kalender()};
+  const old = db.fuel.find(x => x.id === id), last = [...db.fuel].sort((a,b) => b.id - a.id)[0] || {};
+  const bbmAwal = (old && old.bbm) || last.bbm || JENIS_BBM[0];
+  const e = old || {v:last.v, bbm:bbmAwal, d:kalender(), harga:hargaBbm(bbmAwal)};
   const sel = (n,l,o,v,ask) => `<div class="f"><label for="f${n}">${l}</label><select id="f${n}" name="${n}">${ask ? `<option value="">Pilih</option>` : ""}${o.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${esc(n === "v" ? namaKend(x) : x)}</option>`).join("")}</select></div>`;
   const uang = (n,l,v,ph) => { const t = v ? v.toLocaleString("id-ID") : ""; return `<div class="f"><label for="f${n}">${l}</label><input id="f${n}" name="${n}" class="num" inputmode="numeric" autocomplete="off" placeholder="${ph}" value="${t}" data-prev="${t}"></div>`; };
   const o = e.odo == null ? "" : fmt(e.odo);
@@ -2285,16 +2323,25 @@ function openFuel(id) {
    <div class="pasang">${sel("v","Kendaraan",KENDARAAN,e.v)}<div class="f"><label for="fd">Tanggal</label><button type="button" id="fd" class="tglbtn num"><span>${dmy(e.d)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg></button></div></div>
    <div class="f"><label for="fodo">Odometer (km)</label><div class="odobox"><input id="fodo" name="odo" class="num" inputmode="decimal" autocomplete="off" value="${o}" data-prev="${o}">
     <button type="button" class="koma" data-koma aria-label="Tambah koma desimal">,</button>${tombolKamera("fodo")}</div></div>
-   <div class="pasang">${sel("bbm","Jenis BBM",JENIS_BBM,e.bbm)}${uang("harga","Harga per liter (Rp)",e.harga,"10.000")}</div>
+   <div class="pasang">${sel("bbm","Jenis BBM",JENIS_BBM,e.bbm)}${uang("harga","Harga per liter (Rp)",e.harga, hargaBbm(e.bbm).toLocaleString("id-ID"))}</div>
+   <p class="small mute hint" data-hargabbm>Harga awal mengikuti Setting. Bisa diubah di sini untuk catatan ini.</p>
    <div class="pasang">${uang("rp","Jumlah bayar (Rp)",e.rp,"50.000")}<div class="f"><span class="lbl">Jumlah liter</span><output class="liter num" data-liter for="fharga frp">–</output></div></div>
    ${sel("full","Status",["Full Tank","Partial Tank"], old ? (old.full ? "Full Tank" : "Partial Tank") : "", !old)}
    <p class="err" role="alert" hidden></p><button class="go">Simpan</button>
    <div class="two"><button type="button" class="link" data-close>Batal</button>${old ? `<button type="button" class="link danger" data-fdel>Hapus</button>` : ""}</div></form>`;
   const f = sheet.querySelector("form"), err = f.querySelector(".err");
-  let tgl = e.d;
+  let tgl = e.d, bbmLama = e.bbm;
   const sebelum = () => db.fuel.filter(x => x.v === f.v.value && x.id !== id && x.d <= tgl).sort(urut).pop();
   const hint = () => { const p = sebelum(); f.odo.placeholder = p ? "Terakhir " + fmt(p.odo) : "Contoh: 12.345,6"; };
   f.v.onchange = hint; hint(); showLiter(f);
+  f.bbm.onchange = () => {
+    const kini = intNum(f.harga.value), bawaanLama = hargaBbm(bbmLama);
+    if (!old && (!kini || kini === bawaanLama)) {
+      const h = hargaBbm(f.bbm.value), t = h ? h.toLocaleString("id-ID") : "";
+      f.harga.value = f.harga.dataset.prev = t; f.harga.placeholder = t || "10.000"; showLiter(f);
+    }
+    bbmLama = f.bbm.value;
+  };
   $("#fd").onclick = () => pickDate(tgl, k => db.fuel.some(x => x.d === k), k => { tgl = k; $("#fd span").textContent = dmy(k); hint(); });
   const fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
   f.onsubmit = ev => { ev.preventDefault(); err.hidden = true;
@@ -3594,7 +3641,7 @@ function openHapusMenu(id) {
     lanjut:() => ubah(m[4], `Data ${m[1]} dihapus`)});
 }
 function openHapusSemua() {
-  if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.jam && !db.lengkap && !(db.orangUang || []).length) return toast("Belum ada data yang bisa dihapus.");
+  if (!adaCatatan() && !db.titik && !db.spek && !db.bis && !db.jam && !db.lengkap && !(db.orangUang || []).length && !db.hargaBbm) return toast("Belum ada data yang bisa dihapus.");
   openYakin({judul:"Hapus semua data?", kata:"HAPUS", tombol:"Hapus semua data", warna:"bahaya",
     isi:`<p style="margin:0 0 8px">Yang dihapus: <b>${isiData(db)}</b>.</p><p style="margin:0 0 16px">Pengaturan titik, bis, kendaraan, jam kerja, dan nama lengkap ikut kembali ke awal. Username dan password tetap.</p>`,
     lanjut:() => ubah(() => { db = {version:db.version || 1, login:db.login, user:db.user, days:{}, fuel:[], listrik:[], rambut:[], servis:[], pam:[], ramadhan:[], pijet:[], sakit:[], pulsa:[], galon:[], badan:[], uang:[], orangUang:[], libur:{}, luar:{}, log:[]}; }, "Semua data dihapus")});
@@ -3876,6 +3923,10 @@ function settingView() {
     <div class="f"><label for="ou1">Orang 1</label><input id="ou1" name="orang1" maxlength="30" autocapitalize="words" placeholder="Ayah" value="${esc((db.orangUang || [])[0] || "")}"></div>
     <div class="f"><label for="ou2">Orang 2</label><input id="ou2" name="orang2" maxlength="30" autocapitalize="words" placeholder="Bunda" value="${esc((db.orangUang || [])[1] || "")}"></div>
     <p class="err" role="alert" hidden></p><button class="btn utama" style="width:100%">Simpan nama keuangan</button></form>
+   <form id="hargaBbm" class="card motor" novalidate autocomplete="off"><h2>Harga BBM</h2>
+    <p class="mute small" style="margin:0 0 12px">Harga per liter ini terisi otomatis di input Bensin sesuai jenis yang dipilih. Jumlah liter tetap dihitung dari harga dan jumlah bayar. Harga di form isi bensin masih bisa diubah untuk catatan itu.</p>
+    <div class="pasang hargabbm">${JENIS_BBM.map(j => `<div class="f"><label for="hb-${j}">${j} (Rp/liter)</label><input id="hb-${j}" name="hargabbm" class="num" inputmode="numeric" autocomplete="off" value="${hargaBbm(j).toLocaleString("id-ID")}" data-prev="${hargaBbm(j).toLocaleString("id-ID")}" data-jenis="${j}"></div>`).join("")}</div>
+    <p class="err" role="alert" hidden></p><button class="btn utama" style="width:100%">Simpan harga BBM</button></form>
    <form id="akun" class="card motor" novalidate><h2>Username dan password</h2>
     <div class="f"><label for="su">Username</label><input id="su" name="nama" autocomplete="username" autocapitalize="words" value="${esc(akun().nama)}"></div>
     ${sandi("s1","lama","Password sekarang","current-password")}
@@ -3897,6 +3948,17 @@ document.addEventListener("submit", ev => {
   if (b && !a) { err.textContent = "Isi orang 1 dulu, atau kosongkan keduanya."; err.hidden = false; return; }
   err.hidden = true;
   ubah(() => { db.orangUang = nama; }, nama.length ? "Nama keuangan tersimpan" : "Nama keuangan dikosongkan"); scrollTo(0, y);
+});
+document.addEventListener("submit", ev => {
+  if (ev.target.id !== "hargaBbm") return;
+  ev.preventDefault(); const f = ev.target, err = f.querySelector(".err"), y = scrollY, x = {};
+  for (const j of JENIS_BBM) {
+    const n = intNum(f.querySelector(`[data-jenis="${j}"]`).value);
+    if (!(n > 0)) { err.textContent = `Isi harga ${j} lebih dari 0.`; err.hidden = false; return; }
+    x[j] = n;
+  }
+  err.hidden = true;
+  ubah(() => { db.hargaBbm = x; }, "Harga BBM tersimpan"); scrollTo(0, y);
 });
 document.addEventListener("submit", ev => {
   if (ev.target.id !== "profil") return;
@@ -4345,7 +4407,7 @@ document.addEventListener("change", ev => { if ("bawal" in ev.target.dataset) { 
   if ("bulan" in ev.target.dataset) { view.month = ev.target.value; render(); scrollTo(0,0); } });
 document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.target.matches(".spek .num")) formatOdo(ev.target, ev.inputType);
   else if (["kwh","awal","tambah","akhir","m3"].includes(ev.target.name)) formatOdo(ev.target, ev.inputType, 2);
-  else if (ev.target.name === "biaya" || ev.target.name === "hargapaket" || ev.target.name === "hargagalon" || ev.target.name === "uangrp") formatOdo(ev.target, ev.inputType, 0);
+  else if (ev.target.name === "biaya" || ev.target.name === "hargapaket" || ev.target.name === "hargagalon" || ev.target.name === "uangrp" || ev.target.name === "hargabbm") formatOdo(ev.target, ev.inputType, 0);
   else if (ev.target.name === "gb" || ev.target.name === "berat") formatOdo(ev.target, ev.inputType, 2);
   else if (ev.target.name === "tinggi") { const el = ev.target; el.value = el.dataset.prev = el.value.split(/[.,]/)[0].replace(/\D/g, "").slice(0, 3); }
   else if (ev.target.name === "harga" || ev.target.name === "rp") { formatOdo(ev.target, ev.inputType, 0); showLiter(ev.target.form); }
@@ -4420,7 +4482,8 @@ document.addEventListener("click", ev => {
   else if ("ugtxt" in d) openTxtUang();
   else if ("ugtxtfile" in d) { sheet.close(); ekspor(namaFileUang(), teksUang()); }
   else if ("ugtxtwa" in d) { sheet.close(); kirimWhatsAppUang(); }
-  else if (d.ugbulan) { const [y,m] = (view.bulanUang || kalender().slice(0,7)).split("-").map(Number), x = new Date(y, m-1 + +d.ugbulan, 1), b = x.getFullYear() + "-" + p2(x.getMonth()+1); if (b <= kalender().slice(0,7)) { view.bulanUang = b; render(); scrollTo(0,0); } }
+  else if (d.ugriwayat) { view.riwayatUang = d.ugriwayat; render(); scrollTo(0,0); }
+  else if (d.ugbulan) gantiBulanUang(+d.ugbulan);
   else if (d.pltahun) { view.tahun = +d.pltahun; render(); }
   else if (d.pjedit) openPijet(+d.pjedit);
   else if (d.rmhari) { view.mode = "catat"; view.hari = d.rmhari; render(); scrollTo(0,0); }

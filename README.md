@@ -54,7 +54,7 @@ flowchart LR
 | **Kamera meteran listrik** | Membaca angka meteran listrik dari kamera. Prabayar mengutamakan layar digital, pascabayar mengutamakan meteran analog |
 | **Jam kerja** | Menghitung telat, lama kerja, dan over. Menandai libur, cuti, WFH, dan dinas |
 | **Logbook** | Mencatat pekerjaan harian dengan jam, detail, link meeting, dan status |
-| **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan |
+| **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan. Harga Pertalite dan Pertamax bisa diatur di Setting |
 | **Listrik** | Satu meter prabayar atau pascabayar. Prabayar mencatat sisa kWh dan isi token. Pascabayar mencatat angka meter yang naik. Pemakaian per catatan, per hari, dan rata-rata harian per bulan |
 | **PAM** | Mencatat angka meter air, lalu menghitung pemakaian dalam liter per catatan, per hari, dan per bulan |
 | **Rambut** | Mencatat potong rambut: kapan, di mana, siapa, dan biayanya. Jam boleh dikosongkan |
@@ -65,7 +65,7 @@ flowchart LR
 | **Pulsa & Internet** | Mencatat isi pulsa, paket data, dan tagihan internet rumah, dengan harga per GB dan statistik tahunan |
 | **Galon & Gas** | Mencatat beli dan pasang galon atau gas, termasuk jarak hari antar pasang barang yang sama |
 | **Tinggi & Berat Badan** | Mencatat ukur berat dan tinggi, lalu membandingkan dengan ukur sebelumnya untuk orang yang sama |
-| **Keuangan** | Mencatat pengeluaran harian, melihat riwayat harian, dashboard bulanan netto dan bruto, pengecualian, ekspor PDF atau TXT, dan impor catatan dari perangkat lain |
+| **Keuangan** | Mencatat pengeluaran harian, melihat riwayat per bulan atau semua hari, dashboard bulanan netto dan bruto, pengecualian, ekspor PDF atau TXT, dan impor catatan dari perangkat lain |
 | **Dashboard** | Membandingkan waktu untuk kantor dan keluarga |
 | **Laporan PDF** | Membuat laporan A4 untuk logbook, perjalanan, bensin, dan keuangan |
 | **Data** | Cadangan lewat file atau WhatsApp, import dari Excel lewat JSON, data demo, dan hapus semua data |
@@ -116,6 +116,7 @@ flowchart LR
 - Nama, ikon, km per liter, dan kapasitas tangki setiap kendaraan bisa diubah.
 - Km per liter dihitung dari Full Tank ke Full Tank. Isi Partial di antaranya ikut dijumlahkan.
 - Jumlah liter dihitung otomatis dari harga dan bayar.
+- Saat menambah isi bensin, harga per liter terisi dari Setting sesuai jenis BBM: Pertalite Rp 10.000 dan Pertamax Rp 15.950, kecuali sudah diubah. Harga di form masih bisa diganti untuk catatan itu. Mengubah jenis BBM di form baru mengganti harga jika harga masih sama dengan harga Setting jenis sebelumnya. Catatan lama tetap memakai harga yang tersimpan.
 
 **Listrik**
 - Satu aplikasi untuk satu meter. Saat pertama membuka halaman Listrik, pilih **Prabayar** atau **Pascabayar**. Pilihan ini ada di halaman Listrik, bukan di Setting, dan bisa diubah kemudian dari halaman yang sama.
@@ -183,7 +184,7 @@ flowchart LR
 - Untuk Pulsa, jawab **Pulsa ini dijadikan paket data?**. Kalau ya, isi kuota dalam GB (boleh desimal, misalnya 1,5) dan harga paket. Untuk Paket data, isi kuota; harganya diambil dari jumlah bayar.
 - Harga per GB = harga paket (atau jumlah bayar untuk paket langsung) ÷ GB, dibulatkan ke rupiah terdekat. Angkanya tampil langsung di form dan di daftar.
 - Untuk **Tagihan internet**, pilih provider IconNet, Balifiber, IndiHome, atau Lainnya dengan nama bebas, lalu isi jumlah bayar. Tidak ada pemilik kartu dan tidak ada GB, karena satu rumah cukup satu internet. Di daftar, barisnya tampil berbeda, misalnya **Tagihan internet · IndiHome**. Catatan lama yang providernya PLN tetap tampil apa adanya.
-- Bagian **Statistik** untuk satu tahun (bisa diganti dengan tombol ‹ ›): total bayar pulsa dan paket, jumlah isi, total GB, rata-rata per GB, serta tabel per provider dan per pemilik kartu. Tagihan internet tampil sebagai baris **Internet rumah** tersendiri dan tidak ikut hitungan GB, per GB, maupun tabel.
+- Bagian **Statistik** untuk satu tahun (bisa diganti dengan tombol ‹ ›): total bayar pulsa dan paket, jumlah isi, total GB, rata-rata per GB, serta tabel per provider dan per pemilik kartu. Tulisan tahun berada di tengah vertikal di antara tombol geser kiri dan kanan. Tagihan internet tampil sebagai baris **Internet rumah** tersendiri dan tidak ikut hitungan GB, per GB, maupun tabel.
 - Di HP, total Rupiah pada statistik itu ditampilkan lebih kecil supaya muat satu baris. Angka dan cara hitungnya tidak berubah.
 - Rata-rata per GB = total harga paket data ÷ total GB. Pulsa yang tidak dijadikan paket tidak ikut dihitung.
 - Ketuk catatan untuk mengubah atau menghapusnya. Hapus bisa diurungkan.
@@ -210,7 +211,7 @@ flowchart LR
 - Mencatat hari ini sudah keluar uang untuk apa. Isiannya tanggal, pengeluaran tentang apa, dan jumlah rupiah.
 - Nama orang yang mengeluarkan uang diatur hanya di Setting, paling banyak 2 orang. Contohnya Ayah dan Bunda, dan namanya bisa diubah.
 - Tombol orang muncul hanya jika sudah diatur lebih dari 1 orang. Kalau belum diatur, atau hanya 1 orang, tombol itu tidak muncul.
-- Bagian **Catat** untuk input harian. Bagian **Riwayat** menampilkan catatan per hari, terbaru di atas.
+- Bagian **Catat** untuk input harian. Bagian **Riwayat** bisa ditampilkan **Per bulan** atau **Semua**. Per bulan menampilkan satu bulan, terbaru di atas, dan bisa diganti dengan tombol ‹ › atau digeser ke kiri atau kanan. Semua menampilkan seluruh catatan per hari, terbaru di atas. Di Riwayat, tombol **Ekspor** dan **Import** sama seperti di Dashboard.
 - Kalau Setting berisi 2 nama, daftar di Catat dan Riwayat dikelompokkan menjadi subkotak per nama, misalnya Ayah dan Bunda. Di bawah ringkasan hari, misalnya `3 catatan · Rp 75.000`, ada baris total per orang: `Ayah : Rp 35.000` dan `Bunda : Rp 40.000`. Nama mengikuti Setting. Header di dalam kotak hanya `Ayah :` dan `Bunda :`, tanpa angka di sisi kanan. Ikon pengecualian tetap ada di catatan yang ditandai.
 - Kalau Setting tidak berisi 2 nama, tidak ada subkotak nama dan tidak ada baris total per orang. Daftar tetap satu kotak seperti pemakaian satu orang.
 - Saat Simpan, jika sudah ada catatan dengan tanggal sama, keterangan sama, dan rupiah sama, catatan tidak langsung disimpan. Aplikasi menampilkan peringatan bahwa catatan itu sama. Jika masih yakin, tekan Simpan sekali lagi. Perubahan tanggal, keterangan, rupiah, atau nama sebelum simpan kedua membatalkan konfirmasi. Nama orang tidak termasuk syarat dobel.
@@ -218,10 +219,10 @@ flowchart LR
 - Kalau Setting tidak berisi 2 nama, dashboard tetap menampilkan **Pengeluaran Bruto**, **Pengecualian**, dan **Pengeluaran Netto**, tanpa nama orang.
 - Kalau 2 orang diatur, dashboard menampilkan per orang: pengeluaran bruto, pengecualian orang itu sendiri, dan pengeluaran netto setelah dikurangi pengecualiannya. Pengecualian Bunda memakai catatan Bunda, bukan catatan Ayah.
 - Bagian **Pengecualian** terpisah dari input awal. Pilih bulan, gulir daftar, centang beberapa catatan, lalu simpan. Catatan yang ditandai hanya mendapat ikon kecil di daftar, tanpa teks keterangan.
-- Di Dashboard, tombol **Ekspor** dan **Import** punya jarak dari kotak di bawahnya. **Ekspor** membuka pilihan **Ekspor PDF** atau **Ekspor TXT**.
+- Di Dashboard dan Riwayat, tombol **Ekspor** dan **Import** punya jarak dari kotak di bawahnya. **Ekspor** membuka pilihan **Ekspor PDF** atau **Ekspor TXT**.
 - **Ekspor PDF** membuat laporan keuangan per bulan.
 - **Ekspor TXT** dipakai untuk memindahkan catatan keuangan ke perangkat lain. Contohnya Bunda mengisi di perangkatnya, lalu file itu diimpor ke perangkat Ayah. Catatan Ayah juga bisa diimpor ke Bunda. Saat ekspor TXT, pilih **Simpan ke perangkat** atau **Kirim ke WhatsApp**. Kirim ke WhatsApp memakai pola yang sama dengan cadangan data. Kirim WhatsApp belum diuji di HP sungguhan.
-- **Import** di Dashboard hanya untuk file TXT keuangan. Nama orang di file harus juga ada di Setting perangkat tujuan. Kalau ada nama yang tidak dikenal, impor ditolak dan dijelaskan bahwa profil nama harus sama, misalnya kedua perangkat punya Ayah dan Bunda. Kalau cocok, hanya catatan yang belum ada yang ditambahkan, termasuk yang tanggalnya mundur. Catatan yang sudah ada tidak digandakan. Pengecualian ikut terbawa.
+- **Import** di Dashboard dan Riwayat hanya untuk file TXT keuangan. Nama orang di file harus juga ada di Setting perangkat tujuan. Kalau ada nama yang tidak dikenal, impor ditolak dan dijelaskan bahwa profil nama harus sama, misalnya kedua perangkat punya Ayah dan Bunda. Kalau cocok, hanya catatan yang belum ada yang ditambahkan, termasuk yang tanggalnya mundur. Catatan yang sudah ada tidak digandakan. Pengecualian ikut terbawa.
 - Cadangan JSON ikut menyimpan catatan keuangan dan nama orang. File cadangan lama tanpa bagian itu tetap bisa diimpor. Impor cadangan JSON tetap mengganti semua data, terpisah dari Import keuangan.
 
 **Lainnya**
@@ -235,7 +236,7 @@ flowchart LR
 
 **Data**
 - Export dan import semua data dalam satu file JSON (`.txt`), termasuk catatan keuangan dan nama orang di menu Keuangan. Cadangan lama tanpa bagian Keuangan tetap bisa diimpor.
-- Pindah catatan keuangan antar perangkat memakai **Ekspor TXT** dan **Import** di Dashboard Keuangan, bukan cadangan JSON. Nama di Setting kedua perangkat harus sama.
+- Pindah catatan keuangan antar perangkat memakai **Ekspor TXT** dan **Import** di Dashboard atau Riwayat Keuangan, bukan cadangan JSON. Nama di Setting kedua perangkat harus sama.
 - Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, Pulsa & Internet, Galon & Gas, dan Tinggi & Berat Badan menambah data, tidak menghapus yang sudah ada. Tombol pulsa di Setting tetap bertuliskan **Import pulsa**. Tombol badan bertuliskan **Import tinggi & berat**.
 - Data demo untuk mencoba semua tab dan laporan. Logbook tetap dari 1 Januari sampai hari ini. Perjalanan, bensin, listrik, PAM, rambut, servis, sakit, pijet, pulsa, galon, gas, tinggi dan berat, serta keuangan mulai awal bulan tiga bulan lalu sampai kemarin. Hari ini dikosongkan supaya bisa dicoba. Beberapa hari perjalanan memakai ojek pagi, ojek pulang, kereta, atau MRT/LRT, dengan pola jam yang sama. Nama di data demo adalah Aku, Istri, Anak 1, dan Anak 2. Nama keuangan di data demo adalah Ayah dan Bunda.
 - Hapus data per menu di Setting: perjalanan, logbook, bensin, listrik, PAM, rambut, servis, Ramadhan, pijet, sakit, pulsa dan internet, galon dan gas, tinggi dan berat, serta keuangan. Bagian ini disembunyikan secara bawaan. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. Setiap hapus minta ketik HAPUS, dan menu lain tidak ikut terhapus.
@@ -246,6 +247,7 @@ flowchart LR
 - **Tambah dari file** disembunyikan secara bawaan. Tekan **Tampilkan tambah dari file** untuk membuka tombol import dan contoh file, lalu **Sembunyikan tambah dari file** untuk menutupnya lagi.
 - **Hapus data per menu** disembunyikan secara bawaan, sama seperti Tambah dari file. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. **Hapus semua data** tetap terlihat.
 - **Siapa yang mengeluarkan uang** mengatur paling banyak 2 nama untuk menu Keuangan. Tombol orang di input Keuangan muncul hanya jika kedua nama diisi.
+- **Harga BBM** mengatur harga per liter Pertalite dan Pertamax. Bawaannya Rp 10.000 dan Rp 15.950. Angka itu dipakai sebagai isian awal di input Bensin.
 - Kartu lain di Setting tetap ada: Import data, data demo, jam kerja, titik, bis, kendaraan, nama lengkap, akun, hapus semua data, tentang aplikasi, dan keluar.
 
 </details>
@@ -546,6 +548,7 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
     { "id": 1, "d": "2026-12-20", "apa": "Belanja dapur", "rp": 85000, "orang": "Bunda" }
   ],
   "orangUang": ["Ayah", "Bunda"],
+  "hargaBbm": { "Pertalite": 10000, "Pertamax": 15950 },
   "servis": [
     { "id": 1, "d": "2026-12-06", "t": "13:30", "v": "Motor A", "odo": 10380.4, "rp": 55000, "ket": "Ganti Oli", "lokasi": "Bengkel Jaya Motor" },
     { "id": 2, "d": "2026-12-07", "t": "", "v": "Motor A", "odo": 10410.2, "rp": 0, "ket": "Cek rem", "lokasi": "" }
@@ -570,7 +573,7 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 
 File TXT Keuangan memakai `"aplikasi":"catat-aja-keuangan"`, daftar `orangUang`, dan daftar `uang`. File itu hanya menambah catatan keuangan yang belum ada. Cadangan JSON lengkap tetap memakai `"aplikasi":"catat-perjalanan-umum"`.
 
-`t` = jam, `odo` = odometer, `naik` = `ojek` kalau berangkat dari rumah atau dari parkiran naik ojek (kosong atau `motor` berarti kendaraan sendiri), `ojek` = `Gojek`, `Grab`, `Maxim`, `Opang`, atau `Lainnya`, `kendaraan` = `kereta` atau `mrt` saat naik kendaraan (kosong berarti bus; `mrt` tampil sebagai MRT/LRT), `bus` = kode dan nomor kendaraan, boleh kosong, `route` = rute, `kwh` = angka meter listrik dalam kWh (sisa prabayar, atau bacaan pascabayar; setelah isi token untuk prabayar), `meter` = `prabayar` atau `pascabayar` (kosong berarti prabayar), `sesi` = nomor sesi hitungan listrik, `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya ojek, potong rambut, pijet, servis, berobat, harga beli galon/gas, atau jumlah pengeluaran, `apa` = pengeluaran tentang apa, `orang` = siapa yang mengeluarkan uang, `kecuali` = `true` kalau pengeluaran itu pengecualian, `orangUang` = paling banyak 2 nama untuk tombol orang di Keuangan, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`. Field lama tidak diganti nama.
+`t` = jam, `odo` = odometer, `naik` = `ojek` kalau berangkat dari rumah atau dari parkiran naik ojek (kosong atau `motor` berarti kendaraan sendiri), `ojek` = `Gojek`, `Grab`, `Maxim`, `Opang`, atau `Lainnya`, `kendaraan` = `kereta` atau `mrt` saat naik kendaraan (kosong berarti bus; `mrt` tampil sebagai MRT/LRT), `bus` = kode dan nomor kendaraan, boleh kosong, `route` = rute, `kwh` = angka meter listrik dalam kWh (sisa prabayar, atau bacaan pascabayar; setelah isi token untuk prabayar), `meter` = `prabayar` atau `pascabayar` (kosong berarti prabayar), `sesi` = nomor sesi hitungan listrik, `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya ojek, potong rambut, pijet, servis, berobat, harga beli galon/gas, atau jumlah pengeluaran, `apa` = pengeluaran tentang apa, `orang` = siapa yang mengeluarkan uang, `kecuali` = `true` kalau pengeluaran itu pengecualian, `orangUang` = paling banyak 2 nama untuk tombol orang di Keuangan, `hargaBbm` = harga per liter Pertalite dan Pertamax dari Setting, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`. Field lama tidak diganti nama. Cadangan lama tanpa `hargaBbm` memakai harga bawaan.
 
 </details>
 
