@@ -46,12 +46,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSI="1.0.${GITHUB_RUN_NUMBER}"
-          APK="JejakLangkah-${VERSI}.apk"
+          APK="CatetAja-${VERSI}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
           if gh release view "v${VERSI}" >/dev/null 2>&1; then
             gh release upload "v${VERSI}" "$APK" --clobber
           else
             gh release create "v${VERSI}" "$APK" --target "$GITHUB_SHA" \
-              --title "Jejak Langkah ${VERSI}" \
+              --title "Catet Aja! ${VERSI}" \
               --notes "Buka halaman ini di HP, unduh file .apk di bawah, lalu pasang."
           fi

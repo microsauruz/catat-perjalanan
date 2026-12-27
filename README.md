@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/screenshots/banner.png" alt="Jejak Langkah: tiga layar aplikasi, yaitu Riwayat, Catat, dan Dashboard">
+  <img src="docs/screenshots/banner.png" alt="Catet Aja!: tiga layar aplikasi, yaitu Riwayat, Catat, dan Dashboard">
 </p>
 
-<h1 align="center">Jejak Langkah</h1>
+<h1 align="center">Catet Aja!</h1>
 
 <p align="center">
   Aplikasi Android untuk mencatat perjalanan rumah ke kantor sampai pulang lagi,<br>
@@ -32,29 +32,29 @@
 
 Berangkat jam berapa? Telat berapa menit? Bulan ini lembur berapa jam? Motor harus isi bensin kapan?
 
-Jejak Langkah menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan hadits HR. Tirmidzi, lalu tertutup sendiri setelah 3 detik atau setelah diketuk. Tampilan, hadits, dan gradasi merah putih tetap. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
+Catet Aja! menjawabnya dengan satu tombol besar yang ditekan di setiap titik perjalanan. Jamnya terisi sendiri, dan sisanya dihitung otomatis. Saat aplikasi dibuka, layar pembuka menampilkan tagline “Catet Aja! Biar tidak terlewat.”, lalu tertutup sendiri setelah 3 detik atau setelah diketuk. Gradasi merah putih tetap. Semua data tersimpan di HP, tanpa server, tanpa iklan, dan tanpa izin internet.
 
 ```mermaid
 flowchart LR
-  A([Rumah]) -->|motor| B([Tempat singgah])
+  A([Rumah]) -->|kendaraan sendiri atau ojek| B([Tempat singgah])
   B -->|motor| C([Parkiran])
-  C -->|bis| D([Halte kantor])
+  C -->|bus, kereta, atau MRT/LRT| D([Halte kantor])
   D --> E([Check in])
   E -->|kerja| F([Check out])
-  F -->|bis| G([Halte asal])
-  G -->|motor| H([Rumah])
+  F -->|bus, kereta, atau MRT/LRT| G([Halte asal])
+  G -->|kendaraan sendiri atau ojek| H([Rumah])
 ```
 
 ## Fitur
 
 | | Yang bisa dilakukan |
 |---|---|
-| **Perjalanan** | Mencatat 11 titik dari berangkat sampai pulang, dengan jam, odometer, rute, nomor bis, dan dapat duduk atau tidak |
+| **Perjalanan** | Mencatat 11 titik dari berangkat sampai pulang. Dari rumah dan dari parkiran bisa kendaraan sendiri (dengan odometer) atau ojek. Naik kendaraan bisa bus, kereta, atau MRT/LRT |
 | **Kamera odometer** | Membaca angka odometer digital dari kamera, tanpa internet |
 | **Jam kerja** | Menghitung telat, lama kerja, dan over. Menandai libur, cuti, WFH, dan dinas |
 | **Logbook** | Mencatat pekerjaan harian dengan jam, detail, link meeting, dan status |
 | **Bensin** | Menghitung km per liter dan memperkirakan kapan harus isi lagi, untuk tiga kendaraan |
-| **Listrik** | Mencatat sisa kWh meter prabayar dan isi token, pemakaian per catatan dan per hari, serta rata-rata harian per bulan |
+| **Listrik** | Satu meter prabayar atau pascabayar. Prabayar mencatat sisa kWh dan isi token. Pascabayar mencatat angka meter yang naik. Pemakaian per catatan, per hari, dan rata-rata harian per bulan |
 | **PAM** | Mencatat angka meter air, lalu menghitung pemakaian dalam liter per catatan, per hari, dan per bulan |
 | **Rambut** | Mencatat potong rambut: kapan, di mana, siapa, dan biayanya. Jam boleh dikosongkan |
 | **Pijet** | Mencatat pijet: kapan, siapa, di mana atau oleh siapa, biaya, dan keterangan. Jam boleh dikosongkan |
@@ -74,9 +74,14 @@ flowchart LR
 **Perjalanan**
 - Setiap titik bisa diganti nama dan ikonnya, atau disembunyikan.
 - Peta kecil di header menunjukkan titik yang sudah dilewati hari itu.
-- Daftar rute dan kode bis diisi sendiri di Setting.
+- Berangkat dari rumah dan dari parkiran: **Kendaraan sendiri** mencatat odometer. **Ojek** mencatat pilihannya (Gojek, Grab, Maxim, Opang, atau Lainnya) dan biaya rupiah. Pilihan itu tampil di alur catat, riwayat, dan ringkasan hari atau bulan.
+- Kalau berangkat pagi pakai ojek, sampai di parkiran cukup catat jam. Jam boleh diubah, termasuk dimundurkan. Kalau kendaraan sendiri, odometer tetap diisi.
+- Kalau pulang dari parkiran pakai ojek, sampai rumah cukup catat jam. Jam boleh diubah. Kalau kendaraan sendiri, odometer tetap diisi.
+- Saat naik kendaraan, pilih bus, kereta, atau MRT/LRT. Label kodenya **Kode**. Nomor kendaraan boleh dikosongkan, dan tracker tidak menampilkan peringatan kalau nomor belum diisi.
+- Daftar rute dan kode diisi sendiri di Setting.
 - Bisa mengisi tanggal lampau, melewati langkah, mengubah isi, dan mengurungkan.
 - Odometer memakai format Indonesia, misalnya `12.345,6`.
+- Cadangan lama tetap bisa diimpor. Catatan tanpa mode ojek dibaca sebagai kendaraan sendiri. Catatan tanpa jenis kendaraan dibaca sebagai bus. Nomor yang kosong tidak menggagalkan impor.
 
 **Kamera odometer**
 - Tekan ikon kamera di samping kolom odometer, paskan layarnya ke kotak, lalu cocokkan angkanya sebelum menekan **Pakai**.
@@ -104,12 +109,13 @@ flowchart LR
 - Jumlah liter dihitung otomatis dari harga dan bayar.
 
 **Listrik**
-- Untuk meter prabayar: angkanya (sisa kWh) turun saat dipakai dan naik saat isi token.
-- Bagian **Catat**: hari dan tanggal, jam (terisi jam sekarang, bisa diubah), dan sisa kWh di meter. Boleh berkali-kali sehari.
-- **Isi token** mencatat sisa sebelum isi, kWh token, dan sisa setelah isi. Sisa setelah isi dihitung otomatis, tetap bisa diubah, dan diberi tanda kalau jumlahnya tidak cocok.
-- Bagian **Statistik**: pemakaian sejak catatan sebelumnya (termasuk catatan terakhir hari sebelumnya), total per hari, dan riwayat harian per bulan.
-- Setiap bulan di riwayat menampilkan jumlah hari yang punya catatan dan **Rata-rata harian**: pemakaian dari catatan pertama sampai terakhir di bulan itu (token dan sisa yang naik tidak ikut) dibagi jumlah hari di antara kedua tanggalnya. Kalau semua catatan bulan itu ada di satu tanggal, rata-rata tampil "–".
-- Token yang diisi tidak dihitung sebagai pemakaian. Sisa yang naik tanpa isi token diberi tanda dan tidak ikut dijumlahkan.
+- Satu aplikasi untuk satu meter. Saat pertama membuka halaman Listrik, pilih **Prabayar** atau **Pascabayar**. Pilihan ini ada di halaman Listrik, bukan di Setting, dan bisa diubah kemudian dari halaman yang sama.
+- **Prabayar**: angka meter (sisa kWh) turun saat dipakai dan naik saat isi token. Bagian **Catat**: hari dan tanggal, jam, dan sisa kWh. **Isi token** mencatat sisa sebelum isi, kWh token, dan sisa setelah isi.
+- **Pascabayar**: angka meter naik terus. Pemakaian = selisih bacaan. Isi token disembunyikan, dan logika token prabayar tidak dipakai.
+- Kalau jenis meter diganti di tengah jalan, itu dianggap ganti meter. Hitungan sesi baru tidak disambungkan ke sesi lama. Riwayat lama tetap tampil, dengan penanda jenis meter dan nomor sesi.
+- Catatan listrik lama tanpa jenis meter dibaca sebagai prabayar. Impor cadangan lama tetap jalan.
+- Bagian **Statistik**: pemakaian sejak catatan sebelumnya di sesi yang sama, total per hari, dan riwayat harian per bulan.
+- Setiap bulan di riwayat menampilkan jumlah hari yang punya catatan dan **Rata-rata harian**. Token, sisa yang naik tanpa token, dan angka pascabayar yang turun tidak ikut dijumlahkan.
 - Semua angka dihitung ulang dari urutan tanggal dan jam, jadi tetap benar setelah catatan diubah, dihapus, atau diisi tidak urut.
 
 **PAM**
@@ -202,12 +208,14 @@ flowchart LR
 **Data**
 - Export dan import semua data dalam satu file JSON (`.txt`).
 - Import bensin, logbook, listrik, PAM, rambut, pijet, servis, Ramadhan, sakit, Pulsa & Internet, Galon & Gas, dan Tinggi & Berat Badan menambah data, tidak menghapus yang sudah ada. Tombol pulsa di Setting tetap bertuliskan **Import pulsa**. Tombol badan bertuliskan **Import tinggi & berat**.
-- Data demo dari 1 Januari sampai hari ini, untuk mencoba semua tab dan laporan.
+- Data demo untuk mencoba semua tab dan laporan. Logbook tetap dari 1 Januari sampai hari ini. Perjalanan, bensin, listrik, PAM, rambut, servis, sakit, pijet, pulsa, galon, gas, serta tinggi dan berat mulai awal bulan tiga bulan lalu sampai kemarin. Hari ini dikosongkan supaya bisa dicoba. Beberapa hari perjalanan memakai ojek pagi, ojek pulang, kereta, atau MRT/LRT, dengan pola jam yang sama. Nama di data demo adalah Aku, Istri, Anak 1, dan Anak 2.
+- Hapus data per menu di Setting: perjalanan, logbook, bensin, listrik, PAM, rambut, servis, Ramadhan, pijet, sakit, pulsa dan internet, galon dan gas, serta tinggi dan berat. Bagian ini disembunyikan secara bawaan. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. Setiap hapus minta ketik HAPUS, dan menu lain tidak ikut terhapus.
 - Hapus semua data, dengan konfirmasi dan tombol Urungkan.
 
 **Setting**
 - **Export data** menawarkan dua pilihan: **Export to File** menyimpan file cadangan seperti sebelumnya, dan **Kirim ke WhatsApp** membagikan file cadangan yang sama. Kirim ke WhatsApp memakai aplikasi WhatsApp yang terpasang di HP. Kalau WhatsApp tidak bisa dibuka, aplikasi menampilkan pesan dan tidak gagal diam-diam.
 - **Tambah dari file** disembunyikan secara bawaan. Tekan **Tampilkan tambah dari file** untuk membuka tombol import dan contoh file, lalu **Sembunyikan tambah dari file** untuk menutupnya lagi.
+- **Hapus data per menu** disembunyikan secara bawaan, sama seperti Tambah dari file. Tekan **Tampilkan hapus data per menu** untuk membuka tombolnya, lalu **Sembunyikan hapus data per menu** untuk menutupnya lagi. **Hapus semua data** tetap terlihat.
 - Kartu lain di Setting tetap ada: Import data, data demo, jam kerja, titik, bis, kendaraan, nama lengkap, akun, hapus semua data, tentang aplikasi, dan keluar.
 
 </details>
@@ -233,7 +241,7 @@ flowchart LR
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan hadits HR. Tirmidzi"><br><b>Pembuka</b><br>Tertutup sendiri setelah 3 detik atau setelah diketuk</td>
+    <td align="center" width="33%"><img src="docs/screenshots/splash.png" alt="Layar pembuka dengan tagline Catet Aja! Biar tidak terlewat."><br><b>Pembuka</b><br>Tertutup sendiri setelah 3 detik atau setelah diketuk</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik.png" alt="Catatan listrik meter prabayar"><br><b>Listrik</b><br>Sisa kWh dan isi token</td>
     <td align="center" width="33%"><img src="docs/screenshots/listrik-statistik.png" alt="Statistik listrik dengan rata-rata harian"><br><b>Statistik listrik</b><br>Hari tercatat dan rata-rata harian</td>
   </tr>
@@ -315,7 +323,7 @@ flowchart LR
 Perlu Android 8.0 atau lebih baru.
 
 1. Buka [Releases](https://github.com/microsauruz/catat-perjalanan/releases/latest) di browser HP.
-2. Unduh file `.apk` di bagian **Assets**.
+2. Unduh file `CatetAja-<versi>.apk` di bagian **Assets**.
 3. Buka file itu, lalu izinkan pemasangan dari sumber ini.
 4. Buat akun, lalu coba **Setting > Muat data demo** untuk melihat isinya.
 
@@ -360,8 +368,8 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 | Listrik | Isi |
 |---|---|
 | `tanggal`, `jam` | Wajib. Jam ditulis 24 jam, misalnya `06:10` |
-| `sisa` | Sisa kWh di meter, misalnya `42.35` atau `"42,35"`. Untuk isi token: sisa setelah isi |
-| `token` | Hanya untuk isi token: kWh yang diisi |
+| `sisa` | Angka meter dalam kWh, misalnya `42.35` atau `"42,35"`. Prabayar: sisa kWh. Pascabayar: angka meter yang naik. Untuk isi token: sisa setelah isi |
+| `token` | Hanya untuk meter prabayar: kWh yang diisi |
 | `sebelum` | Boleh kosong: sisa sebelum isi token. Kalau kosong, dihitung dari `sisa` dikurangi `token` |
 
 | PAM | Isi |
@@ -460,6 +468,10 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
       "singgah": { "skip": true },
       "bisPagi": { "t": "06:50", "bus": "AAA.4821", "route": "1A", "seat": 1 },
       "masuk": { "t": "08:21" }
+    },
+    "2026-12-15": {
+      "rumah": { "t": "06:18", "naik": "ojek", "ojek": "Gojek", "rp": 22000 },
+      "bisPagi": { "t": "06:55", "kendaraan": "kereta", "route": "1A", "seat": 1 }
     }
   },
   "fuel": [
@@ -522,7 +534,7 @@ Contoh lengkap: [bensin](contoh/contoh-import-bensin.txt), [logbook](contoh/cont
 }
 ```
 
-`t` = jam, `odo` = odometer, `kwh` = sisa kWh di meter (setelah isi, untuk token), `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya potong rambut, pijet, servis, berobat, atau harga beli galon/gas, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`.
+`t` = jam, `odo` = odometer, `naik` = `ojek` kalau berangkat dari rumah atau dari parkiran naik ojek (kosong atau `motor` berarti kendaraan sendiri), `ojek` = `Gojek`, `Grab`, `Maxim`, `Opang`, atau `Lainnya`, `kendaraan` = `kereta` atau `mrt` saat naik kendaraan (kosong berarti bus; `mrt` tampil sebagai MRT/LRT), `bus` = kode dan nomor kendaraan, boleh kosong, `route` = rute, `kwh` = angka meter listrik dalam kWh (sisa prabayar, atau bacaan pascabayar; setelah isi token untuk prabayar), `meter` = `prabayar` atau `pascabayar` (kosong berarti prabayar), `sesi` = nomor sesi hitungan listrik, `awal` = sisa sebelum isi token, `tambah` = kWh token, `m3` = angka meter air (m³), `nama` = siapa yang potong rambut, dipijet, sakit, atau diukur, `barang` = `galon` atau `gas`, `beli` dan `pasang` = penanda galon atau gas, `dBeli` = tanggal beli, `dPasang` = tanggal pasang, `bb` = berat kg, `tb` = tinggi cm, `penyakit` = sakit apa, `tangan` = penanganan sakit (`tidak`, `obat`, `dokter`), `minum` = minum obat, `status` = `sakit` atau `sembuh`, `sembuh` = tanggal sembuh, `provider` = provider pulsa atau internet, `jenis` = `pulsa`, `paket`, atau `internet` (tagihan internet rumah, `nama` kosong), `jadi` = menghasilkan kuota data, `gb` = kuota dalam GB, `harga` = harga paket kalau pulsa dijadikan paket, `rp` = biaya ojek, potong rambut, pijet, servis, berobat, atau harga beli galon/gas, `ket` = catatan servis atau keterangan pijet, `v` = kendaraan, `tilawah` = bacaan Ramadhan (`j` = `juz`, `hal`, atau `surah`, dari `a` sampai `b`), `baru` = khatam baru dimulai di tanggal itu, `lok` = lokasi sahur atau berbuka (`rumah`, `kantor`, `jalan`, `bukber`), `seat` = 1 duduk atau 0 berdiri, `skip` = langkah dilewati, `istirahat` = menit, `bagian` = `pagi`, `kerja`, atau `malam`. Field lama tidak diganti nama.
 
 </details>
 
@@ -567,7 +579,7 @@ Tanpa kedua secret itu, Actions hanya mengecek apakah kodenya bisa di-build.
 
 ## Lisensi
 
-**Jejak Langkah tidak boleh dipakai untuk keperluan komersial.** Lisensinya [PolyForm Noncommercial 1.0.0](LICENSE), hak cipta © 2026 microsauruz.
+**Catet Aja! tidak boleh dipakai untuk keperluan komersial.** Lisensinya [PolyForm Noncommercial 1.0.0](LICENSE), hak cipta © 2026 microsauruz.
 
 | ✅ Boleh | ❌ Tidak boleh |
 |---|---|

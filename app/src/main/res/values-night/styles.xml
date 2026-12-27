@@ -1,6 +1,7 @@
 <resources>
     <color name="latar">#101716</color>
     <color name="header">#0C332E</color>
+    <color name="ikon_latar">#FFFFFF</color>
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/latar</item>
         <item name="android:statusBarColor">@color/header</item>
