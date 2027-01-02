@@ -234,6 +234,33 @@ dialog form{padding:20px 18px}dialog h2{font-size:20px;margin:0 0 14px}
 .rsatas{margin-bottom:6px}.rsatas .go{min-height:56px;font-size:19px}
 .svfilter .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
 .rmd{--c:#0f7d70}.pjt{--c:#a23d6c}.skt{--c:#b4532a}.plt{--c:#2f6f8f}.gln{--c:#0e7490}.bdn{--c:#5b4b8a}.uang{--c:#1c7a4a}
+.bdn-item{display:block;width:100%;text-align:left;padding:14px 16px;border-top:1px solid var(--line)}
+.bdn-item:first-child{border-top:0}
+.bdn-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.bdn-head b{font-size:16px}
+.bdn-vals{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
+.bdn-val{min-width:0}
+.bdn-lbl{display:block;font-size:12px;color:var(--mute);margin-bottom:2px;font-weight:500}
+.bdn-num{display:flex;align-items:baseline;gap:4px;line-height:1.1}
+.bdn-num strong{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.bdn-num small{font-size:14px;font-weight:500;color:var(--mute)}
+.bdn-diff{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;margin-left:6px}
+.bdn-up{color:var(--good)}.bdn-dn{color:var(--bad)}.bdn-eq{color:var(--mute);font-weight:500}
+.bdn-foot{margin-top:8px;font-size:13px;color:var(--mute)}
+.bdn-filter{display:flex;flex-wrap:wrap;gap:0 8px;margin-bottom:10px}
+.bdn-filter .chip{margin-top:0;margin-bottom:8px;font-weight:500}
+.bdn-filter .chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.bdn-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.bdn-box{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px}
+.bdn-box strong{display:flex;align-items:baseline;gap:4px;font-size:26px;font-weight:700;line-height:1.15;margin-top:2px}
+.bdn-box strong small{font-size:14px;font-weight:500;color:var(--mute)}
+.bdn-chart{width:100%;display:block;overflow:visible}
+.bdn-pt{cursor:pointer}
+.bdn-tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--field);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bdn-tip strong{font-size:20px;font-weight:700}
+.bdn-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.bdn-row:first-child{border-top:0}
+.bdn-row strong{font-size:20px;font-weight:700}
 .ugmode{grid-template-columns:1fr 1fr}.ugkec{width:14px;height:14px;flex:none;color:#8a4b00;margin-left:6px;vertical-align:-2px}
 .uglist{max-height:52vh;overflow:auto}.ugcek{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.ugcek:first-child{border-top:0}
 .ugcek input{margin-top:4px;width:20px;height:20px;flex:none}.ugorang{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -3540,23 +3567,144 @@ function bandingBadan(x, lalu) {
   bagian.push(`${hari} hari sejak ukur sebelumnya`);
   return bagian.join(" · ");
 }
+function panahUkur(selisih, satuan, tulis) {
+  if (selisih > 0) return `<span class="bdn-diff bdn-up" aria-label="naik ${tulis(selisih)} ${satuan}"><span aria-hidden="true">▲</span> ${tulis(selisih)} ${satuan}</span>`;
+  if (selisih < 0) return `<span class="bdn-diff bdn-dn" aria-label="turun ${tulis(-selisih)} ${satuan}"><span aria-hidden="true">▼</span> ${tulis(-selisih)} ${satuan}</span>`;
+  return `<span class="bdn-diff bdn-eq" aria-label="tetap">—</span>`;
+}
 function pernahBd() {
   const lihat = new Set(), o = [];
   for (const x of [...db.badan].sort(urutBd).reverse()) { if (lihat.has(kunciNama(x.nama))) continue; lihat.add(kunciNama(x.nama)); o.push(x.nama); }
   return o;
 }
+function badanSubTab(mode) {
+  return `<div class="seg lsmode bdn" role="tablist" aria-label="Menu tinggi dan berat badan">
+    <button type="button" role="tab" aria-selected="${mode === "catat"}" aria-pressed="${mode === "catat"}" data-bdmode="catat">Catat</button>
+    <button type="button" role="tab" aria-selected="${mode === "grafik"}" aria-pressed="${mode === "grafik"}" data-bdmode="grafik">Grafik</button>
+  </div>`;
+}
+function grafikBadanSvg(pts, tulis, satuan) {
+  const W = 340, H = 175, pl = 44, pr = 16, pt = 18, pb = 30;
+  const vals = pts.map(p => p.v);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if (min === max) { const pad = satuan === "kg" ? 1 : 2; min = Math.max(0, min - pad); max = max + pad; }
+  else { const pad = (max - min) * 0.16; min = Math.max(0, min - pad); max = max + pad; }
+  const span = max - min || 1;
+  const xAt = i => pts.length === 1 ? (pl + W - pr) / 2 : pl + (i / (pts.length - 1)) * (W - pl - pr);
+  const yAt = v => pt + (1 - (v - min) / span) * (H - pt - pb);
+  const grid = [max, (max + min) / 2, min].map(v => {
+    const y = yAt(v).toFixed(1);
+    return `<line x1="${pl}" y1="${y}" x2="${W - pr}" y2="${y}" stroke="var(--line)" stroke-width="1"/>
+      <text x="${pl - 6}" y="${(+y + 4).toFixed(1)}" text-anchor="end" fill="var(--mute)" font-size="11">${tulis(satuan === "kg" ? r2(v) : Math.round(v))}</text>`;
+  }).join("");
+  const coords = pts.map((p, i) => [xAt(i), yAt(p.v)]);
+  const line = coords.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join(" ");
+  const area = pts.length > 1
+    ? `<path d="${line} L${coords[coords.length - 1][0].toFixed(1)} ${(H - pb).toFixed(1)} L${coords[0][0].toFixed(1)} ${(H - pb).toFixed(1)} Z" fill="var(--c)" fill-opacity=".12"/>`
+    : "";
+  const idxs = pts.length <= 4 ? pts.map((_, i) => i) : [0, Math.floor((pts.length - 1) / 2), pts.length - 1];
+  const labels = [...new Set(idxs)].map(i => {
+    const tgl = asDate(pts[i].d).toLocaleDateString("id-ID", {day:"numeric", month:"short"});
+    return `<text x="${xAt(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 && pts.length > 1 ? "start" : i === pts.length - 1 && pts.length > 1 ? "end" : "middle"}" fill="var(--mute)" font-size="11">${tgl}</text>`;
+  }).join("");
+  const pilih = view.bdPilih != null && pts.some(p => p.id === view.bdPilih) ? view.bdPilih : pts[pts.length - 1].id;
+  const dots = pts.map((p, i) => {
+    const [x, y] = coords[i], aktif = p.id === pilih;
+    return `<circle class="bdn-pt" data-bdpt="${p.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${aktif ? 7 : 5}" fill="${aktif ? "var(--c)" : "var(--card)"}" stroke="var(--c)" stroke-width="${aktif ? 2.5 : 2}"/>`;
+  }).join("");
+  return `<svg class="bdn-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik perkembangan ${satuan === "kg" ? "berat badan" : "tinggi badan"}">
+    ${grid}${area}
+    ${pts.length > 1 ? `<path d="${line}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+    ${labels}${dots}
+  </svg>`;
+}
+function badanGrafikView(list) {
+  const semuaOrang = pernahBd();
+  if (!semuaOrang.length) return `<p class="card mute">Belum ada catatan tinggi atau berat badan untuk ditampilkan di grafik. Tambahkan catatan dulu di tab <b>Catat</b>.</p>`;
+  const orang = view.bdOrang && semuaOrang.some(n => kunciNama(n) === kunciNama(view.bdOrang))
+    ? semuaOrang.find(n => kunciNama(n) === kunciNama(view.bdOrang)) : semuaOrang[0];
+  const metrik = view.bdMetrik === "tb" ? "tb" : "bb";
+  const satuan = metrik === "bb" ? "kg" : "cm";
+  const tulis = metrik === "bb" ? n => fmt2(n) : n => String(n);
+  const labelMetrik = metrik === "bb" ? "Berat badan" : "Tinggi badan";
+  const pts = [...list].reverse().filter(x => kunciNama(x.nama) === kunciNama(orang) && x[metrik] != null).map(x => ({id:x.id, d:x.d, t:x.t, v:x[metrik]}));
+  let h = "";
+  if (semuaOrang.length > 1) {
+    h += `<div class="bdn-filter bdn" role="group" aria-label="Pilih orang">` +
+      semuaOrang.map(n => `<button type="button" class="chip" data-bdorang="${esc(n)}" aria-pressed="${kunciNama(n) === kunciNama(orang)}">${esc(n)}</button>`).join("") + `</div>`;
+  }
+  h += `<div class="seg lsmode bdn" role="group" aria-label="Pilih metrik">
+    <button type="button" data-bdmetrik="bb" aria-pressed="${metrik === "bb"}">Berat (kg)</button>
+    <button type="button" data-bdmetrik="tb" aria-pressed="${metrik === "tb"}">Tinggi (cm)</button>
+  </div>`;
+  if (!pts.length) {
+    return h + `<p class="card mute">Belum ada catatan ${labelMetrik.toLowerCase()} untuk <b>${esc(orang)}</b>.</p>`;
+  }
+  const akhir = pts[pts.length - 1], awal = pts[0], sebelum = pts.length > 1 ? pts[pts.length - 2] : null;
+  const diffTotal = metrik === "bb" ? r2(akhir.v - awal.v) : akhir.v - awal.v;
+  const diffAkhir = sebelum ? (metrik === "bb" ? r2(akhir.v - sebelum.v) : akhir.v - sebelum.v) : null;
+  const pilih = (view.bdPilih != null && pts.find(p => p.id === view.bdPilih)) || akhir;
+  const idxPilih = pts.findIndex(p => p.id === pilih.id);
+  const prevPilih = idxPilih > 0 ? pts[idxPilih - 1] : null;
+  const diffPilih = prevPilih ? (metrik === "bb" ? r2(pilih.v - prevPilih.v) : pilih.v - prevPilih.v) : null;
+  h += `<section class="card bdn">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <h2 style="font-size:17px;margin:0">${labelMetrik} · ${esc(orang)}</h2>
+      <span class="small mute num">${pts.length} data</span>
+    </div>
+    <div class="bdn-sum">
+      <div class="bdn-box">
+        <span class="bdn-lbl">Terbaru</span>
+        <strong class="num">${tulis(akhir.v)}<small>${satuan}</small></strong>
+        ${diffAkhir != null ? panahUkur(diffAkhir, satuan, tulis) : `<span class="small mute">Data pertama</span>`}
+      </div>
+      <div class="bdn-box">
+        <span class="bdn-lbl">Dari awal (${asDate(awal.d).toLocaleDateString("id-ID",{day:"numeric",month:"short"})})</span>
+        <strong class="num">${tulis(awal.v)}<small>${satuan}</small></strong>
+        ${pts.length > 1 ? panahUkur(diffTotal, satuan, tulis) : `<span class="small mute">Belum ada selisih</span>`}
+      </div>
+    </div>
+    ${grafikBadanSvg(pts, tulis, satuan)}
+    <div class="bdn-tip">
+      <span><span class="small mute">${asDate(pilih.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}${pilih.t ? ` · ${pilih.t}` : ""}</span></span>
+      <span style="display:flex;align-items:baseline;gap:6px"><strong class="num">${tulis(pilih.v)} <small class="small mute">${satuan}</small></strong>${diffPilih != null ? panahUkur(diffPilih, satuan, tulis) : ""}</span>
+    </div>
+  </section>`;
+  h += `<div class="bulan"><h2>Riwayat ${labelMetrik.toLowerCase()}</h2><span class="small mute num">${pts.length} kali</span></div>
+    <div class="card list bdn">` + [...pts].reverse().map((p, i, arr) => {
+    const prev = arr[i + 1];
+    const diff = prev ? (metrik === "bb" ? r2(p.v - prev.v) : p.v - prev.v) : null;
+    return `<button type="button" class="bdn-row num" data-bdedit="${p.id}">
+      <span style="text-align:left"><b style="display:block;font-size:15px">${asDate(p.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</b><span class="small mute">${p.t || "Tanpa jam"}</span></span>
+      <span style="text-align:right"><strong style="display:block;line-height:1.1">${tulis(p.v)} <small class="small mute">${satuan}</small></strong>${diff != null ? panahUkur(diff, satuan, tulis) : `<span class="small mute">Awal</span>`}</span>
+    </button>`;
+  }).join("") + `</div>`;
+  return h;
+}
 function badanView() {
-  const list = [...db.badan].sort(urutBd).reverse(), months = {}, lalu = new Map(), terakhir = {};
+  const mode = view.bdMode === "grafik" ? "grafik" : "catat";
+  const list = [...db.badan].sort(urutBd).reverse();
+  let h = badanSubTab(mode);
+  if (mode === "grafik") return h + badanGrafikView(list);
+  const months = {}, lalu = new Map(), terakhir = {};
   [...list].reverse().forEach(x => { const k = kunciNama(x.nama); if (terakhir[k]) lalu.set(x.id, terakhir[k]); terakhir[k] = x; });
   list.forEach(x => (months[x.d.slice(0,7)] ||= []).push(x));
-  let h = `<div class="rsatas bdn"><button class="go" data-bdadd>+ Catat ukur badan</button></div>`;
+  h += `<div class="rsatas bdn"><button class="go" data-bdadd>+ Catat ukur badan</button></div>`;
   if (!list.length) return h + `<p class="card mute" style="margin-top:12px">Belum ada catatan tinggi atau berat badan. Tekan tombol di atas setelah mengukur.</p>`;
   for (const m in months) {
     const xs = months[m];
     h += `<div class="bulan"><h2>${monthName(m)}</h2><span class="small mute num">${xs.length} kali</span></div>
-     <div class="card list">` + xs.map(x => `<button class="hari isi num" data-bdedit="${x.id}"><span><b>${esc(x.nama)}</b><span class="small mute">${jenisUkur(x)}</span>
-        <span class="small mute">${nilaiUkur(x)}</span>
-        <span class="small mute">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""} · ${bandingBadan(x, lalu.get(x.id))}</span></span></button>`).join("") + `</div>`;
+     <div class="card list bdn">` + xs.map(x => {
+      const prev = lalu.get(x.id);
+      const hari = prev ? Math.round((asDate(x.d) - asDate(prev.d)) / 864e5) : null;
+      const blokBb = x.bb != null ? `<div class="bdn-val"><span class="bdn-lbl">Berat badan</span><div class="bdn-num num"><strong>${fmt2(x.bb)}</strong><small>kg</small>${prev && prev.bb != null ? panahUkur(r2(x.bb - prev.bb), "kg", n => fmt2(n)) : ""}</div></div>` : "";
+      const blokTb = x.tb != null ? `<div class="bdn-val"><span class="bdn-lbl">Tinggi badan</span><div class="bdn-num num"><strong>${x.tb}</strong><small>cm</small>${prev && prev.tb != null ? panahUkur(x.tb - prev.tb, "cm", n => String(n)) : ""}</div></div>` : "";
+      return `<button class="bdn-item" data-bdedit="${x.id}">
+        <div class="bdn-head"><b>${esc(x.nama)}</b><span class="small mute num">${asDate(x.d).toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short"})}${x.t ? ` · ${x.t}` : ""}</span></div>
+        <div class="bdn-vals">${blokBb}${blokTb}</div>
+        <div class="bdn-foot">${hari != null ? `${hari} hari sejak ukur sebelumnya` : "Belum ada pembanding"}</div>
+      </button>`;
+    }).join("") + `</div>`;
   }
   return h;
 }
@@ -4414,6 +4562,8 @@ document.addEventListener("input", ev => { if (ev.target.name === "odo" || ev.ta
   else if (ev.target.closest(".waktu")) typeTime(ev.target, ev.inputType);
   else if (ev.target.name === "bus" && !ev.isComposing) { const el = ev.target, p = el.selectionStart, v = el.value.toUpperCase(); if (v !== el.value) { el.value = v; el.setSelectionRange(p,p); } } });
 document.addEventListener("click", ev => {
+  const pt = ev.target.closest("[data-bdpt]");
+  if (pt) { view.bdPilih = +pt.dataset.bdpt; render(); return; }
   const b = ev.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if (d.tab) { const harian = ["today","log"];
@@ -4472,6 +4622,9 @@ document.addEventListener("click", ev => {
   else if (d.gledit) openGalon(+d.gledit);
   else if ("bdadd" in d) openBadan(0);
   else if (d.bdedit) openBadan(+d.bdedit);
+  else if (d.bdmode) { view.bdMode = d.bdmode; render(); scrollTo(0,0); }
+  else if (d.bdorang) { view.bdOrang = d.bdorang; delete view.bdPilih; render(); }
+  else if (d.bdmetrik) { view.bdMetrik = d.bdmetrik; delete view.bdPilih; render(); }
   else if (d.ugmode) { view.mode = d.ugmode; render(); scrollTo(0,0); }
   else if (d.ugshift) { const k = shift(view.hari, +d.ugshift); if (k <= kalender()) { view.hari = k; render(); } }
   else if ("ugpilih" in d) pickDate(view.hari, k => db.uang.some(x => x.d === k), k => { view.hari = k; render(); });
